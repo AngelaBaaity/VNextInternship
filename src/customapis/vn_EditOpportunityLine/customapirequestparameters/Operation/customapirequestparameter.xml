@@ -1,0 +1,12 @@
+<customapirequestparameter uniquename="Operation">
+  <description default="Specifies the Opportunity Line operation: Add or Remove.">
+    <label description="Specifies the Opportunity Line operation: Add or Remove." languagecode="1033" />
+  </description>
+  <displayname default="Operation">
+    <label description="Operation" languagecode="1033" />
+  </displayname>
+  <iscustomizable>1</iscustomizable>
+  <isoptional>0</isoptional>
+  <name>Operation</name>
+  <type>10</type>
+</customapirequestparameter>

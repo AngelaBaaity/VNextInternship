@@ -1,0 +1,12 @@
+<customapirequestparameter uniquename="LossReason">
+  <description default="Specifies the approved loss reason choice value required when closing an Opportunity as Lost.">
+    <label description="Specifies the approved loss reason choice value required when closing an Opportunity as Lost." languagecode="1033" />
+  </description>
+  <displayname default="Loss Reason">
+    <label description="Loss Reason" languagecode="1033" />
+  </displayname>
+  <iscustomizable>1</iscustomizable>
+  <isoptional>1</isoptional>
+  <name>Loss Reason</name>
+  <type>7</type>
+</customapirequestparameter>

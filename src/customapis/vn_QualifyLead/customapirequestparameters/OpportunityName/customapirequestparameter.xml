@@ -1,0 +1,12 @@
+<customapirequestparameter uniquename="OpportunityName">
+  <description default="The name of the Opportunity to be created during Lead qualification. Must not be null, empty, or whitespace. The value is saved in the Opportunity's vn_name field.">
+    <label description="The name of the Opportunity to be created during Lead qualification. Must not be null, empty, or whitespace. The value is saved in the Opportunity's vn_name field." languagecode="1033" />
+  </description>
+  <displayname default="Opportunity Name">
+    <label description="Opportunity Name" languagecode="1033" />
+  </displayname>
+  <iscustomizable>1</iscustomizable>
+  <isoptional>0</isoptional>
+  <name>Opportunity Name</name>
+  <type>10</type>
+</customapirequestparameter>

@@ -1,0 +1,11 @@
+<customapiresponseproperty uniquename="WasAlreadyApplied">
+  <description default="Indicates whether the current saved state confirms that the requested operation was previously appli">
+    <label description="Indicates whether the current saved state confirms that the requested operation was previously appli" languagecode="1033" />
+  </description>
+  <displayname default="Was Already Applied">
+    <label description="Was Already Applied" languagecode="1033" />
+  </displayname>
+  <iscustomizable>1</iscustomizable>
+  <name>Was Already Applied</name>
+  <type>0</type>
+</customapiresponseproperty>

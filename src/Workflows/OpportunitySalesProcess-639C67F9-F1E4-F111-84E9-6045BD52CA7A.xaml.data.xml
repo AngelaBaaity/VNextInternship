@@ -1,0 +1,71 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Workflow WorkflowId="{639c67f9-f1e4-f111-84e9-6045bd52ca7a}" Name="Opportunity Sales Process" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <XamlFileName>/Workflows/OpportunitySalesProcess-639C67F9-F1E4-F111-84E9-6045BD52CA7A.xaml</XamlFileName>
+  <Type>1</Type>
+  <Subprocess>0</Subprocess>
+  <Category>4</Category>
+  <Mode>0</Mode>
+  <Scope>4</Scope>
+  <OnDemand>0</OnDemand>
+  <TriggerOnCreate>1</TriggerOnCreate>
+  <TriggerOnDelete>0</TriggerOnDelete>
+  <AsyncAutodelete>0</AsyncAutodelete>
+  <SyncWorkflowLogOnFailure>0</SyncWorkflowLogOnFailure>
+  <StateCode>1</StateCode>
+  <StatusCode>2</StatusCode>
+  <processorder>100</processorder>
+  <RunAs>1</RunAs>
+  <UniqueName>vn_opportunitysalesprocess</UniqueName>
+  <IsTransacted>1</IsTransacted>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <BusinessProcessType>0</BusinessProcessType>
+  <IsCustomProcessingStepAllowedForOtherPublishers>1</IsCustomProcessingStepAllowedForOtherPublishers>
+  <ProcessTriggerScope>1</ProcessTriggerScope>
+  <ModernFlowType>0</ModernFlowType>
+  <PrimaryEntity>vn_opportunity</PrimaryEntity>
+  <LocalizedNames>
+    <LocalizedName languagecode="1033" description="Opportunity Sales Process" />
+  </LocalizedNames>
+  <labels>
+    <steplabels id="{cd2e9ec0-ff02-427f-bdb7-29edbb5d7641}">
+      <label languagecode="1033" description="Qualify (10%)" />
+    </steplabels>
+    <steplabels id="{81a33c96-9840-4ffe-8be2-eaaadcdf8c6a}">
+      <label languagecode="1033" description="Decision Maker" />
+    </steplabels>
+    <steplabels id="{6bf4db42-5347-4acb-946f-5d2abd9bc1dd}">
+      <label languagecode="1033" description="Business Need" />
+    </steplabels>
+    <steplabels id="{c8abe845-f19f-420c-bf63-0aeb7c342756}">
+      <label languagecode="1033" description="Next Step" />
+    </steplabels>
+    <steplabels id="{43a4f886-0354-43fb-971e-79f7e4482018}">
+      <label languagecode="1033" description="Primary Contact" />
+    </steplabels>
+    <steplabels id="{f1a417d1-7802-404a-8d79-2d68642b3196}">
+      <label languagecode="1033" description="Develop (30%)" />
+    </steplabels>
+    <steplabels id="{99a98c21-f4a5-46d7-a262-e4e92eb40e67}">
+      <label languagecode="1033" description="Proposal Summary" />
+    </steplabels>
+    <steplabels id="{a40bbab4-c42d-479d-99a6-d2f92900ab03}">
+      <label languagecode="1033" description="Positive Total" />
+    </steplabels>
+    <steplabels id="{b63b3079-6b09-4b13-a977-e70bedd91465}">
+      <label languagecode="1033" description="Propose (60%)" />
+    </steplabels>
+    <steplabels id="{d03b87d3-04ad-433e-905d-c9d8ce1882f1}">
+      <label languagecode="1033" description="Expected Close Date" />
+    </steplabels>
+    <steplabels id="{8abbfc55-7557-4648-9ae0-cf50e85f303f}">
+      <label languagecode="1033" description="Next Step" />
+    </steplabels>
+    <steplabels id="{488cef8b-7070-4db3-9eef-d16d0e3168d6}">
+      <label languagecode="1033" description="Close (90%) " />
+    </steplabels>
+    <steplabels id="{a579eb0d-2ed3-4c23-87d7-cd4c78dd8025}">
+      <label languagecode="1033" description="Close Comments " />
+    </steplabels>
+  </labels>
+</Workflow>

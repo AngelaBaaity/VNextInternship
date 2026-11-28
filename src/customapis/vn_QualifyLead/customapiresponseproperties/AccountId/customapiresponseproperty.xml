@@ -1,0 +1,11 @@
+<customapiresponseproperty uniquename="AccountId">
+  <description default="ID of the reused or newly created Account.">
+    <label description="ID of the reused or newly created Account." languagecode="1033" />
+  </description>
+  <displayname default="Account Id">
+    <label description="Account Id" languagecode="1033" />
+  </displayname>
+  <iscustomizable>1</iscustomizable>
+  <name>Account Id</name>
+  <type>12</type>
+</customapiresponseproperty>

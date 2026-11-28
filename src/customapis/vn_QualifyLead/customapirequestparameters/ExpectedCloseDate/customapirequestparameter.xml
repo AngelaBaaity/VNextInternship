@@ -1,0 +1,12 @@
+<customapirequestparameter uniquename="ExpectedCloseDate">
+  <description default="The requested Expected Close Date for the new Opportunity.">
+    <label description="The requested Expected Close Date for the new Opportunity." languagecode="1033" />
+  </description>
+  <displayname default="Expected Close Date">
+    <label description="Expected Close Date" languagecode="1033" />
+  </displayname>
+  <iscustomizable>1</iscustomizable>
+  <isoptional>0</isoptional>
+  <name>Expected Close Date</name>
+  <type>1</type>
+</customapirequestparameter>

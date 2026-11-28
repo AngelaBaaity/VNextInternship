@@ -1,0 +1,12 @@
+<customapirequestparameter uniquename="ResponderEntraId">
+  <description default="Provides the responding Manager's Microsoft Entra ID for server-side identity verification through the restricted Worker path.">
+    <label description="Provides the responding Manager's Microsoft Entra ID for server-side identity verification through the restricted Worker path." languagecode="1033" />
+  </description>
+  <displayname default="Responder Entra Id">
+    <label description="Responder Entra Id" languagecode="1033" />
+  </displayname>
+  <iscustomizable>1</iscustomizable>
+  <isoptional>1</isoptional>
+  <name>Responder Entra Id</name>
+  <type>10</type>
+</customapirequestparameter>

@@ -1,0 +1,11 @@
+<customapiresponseproperty uniquename="CorrelationId">
+  <description default="Unique identifier used to trace the API execution and related errors.">
+    <label description="Unique identifier used to trace the API execution and related errors." languagecode="1033" />
+  </description>
+  <displayname default="Correlation Id">
+    <label description="Correlation Id" languagecode="1033" />
+  </displayname>
+  <iscustomizable>1</iscustomizable>
+  <name>Correlation Id</name>
+  <type>10</type>
+</customapiresponseproperty>

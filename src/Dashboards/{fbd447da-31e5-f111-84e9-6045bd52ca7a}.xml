@@ -1,0 +1,208 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Dashboard xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <LocalizedNames>
+    <LocalizedName description="Rep Workspace" languagecode="1033" />
+  </LocalizedNames>
+  <FormId>{fbd447da-31e5-f111-84e9-6045bd52ca7a}</FormId>
+  <IsCustomizable>1</IsCustomizable>
+  <IsDefault>0</IsDefault>
+  <FormXml>
+    <forms type="dashboard">
+      <form>
+        <tabs>
+          <tab showlabel="false" verticallayout="true" id="{281d4bbb-a504-45f9-9ccf-5015a9900074}">
+            <labels>
+              <label description="Tab" languagecode="1033" />
+            </labels>
+            <columns>
+              <column width="100%">
+                <sections>
+                  <section showlabel="false" showbar="false" columns="111" id="{91908a98-52e6-42e2-8d30-abd82dac8e57}">
+                    <labels>
+                      <label description="Section" languagecode="1033" />
+                    </labels>
+                    <rows>
+                      <row>
+                        <cell colspan="1" rowspan="12" showlabel="false" id="{5df19d0a-1df2-42f4-b92f-e539c82ad81d}" auto="false">
+                          <labels>
+                            <label description="Leads Due" languagecode="1033" />
+                          </labels>
+                          <control id="Component7049afc" uniqueid="{35584a82-5a89-33de-0abd-43322e2c6879}" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                            <parameters>
+                              <TargetEntityType>vn_lead</TargetEntityType>
+                              <ChartGridMode>Grid</ChartGridMode>
+                              <EnableQuickFind>true</EnableQuickFind>
+                              <EnableViewPicker>true</EnableViewPicker>
+                              <EnableJumpBar>true</EnableJumpBar>
+                              <RecordsPerPage>8</RecordsPerPage>
+                              <HeaderColorCode>#F3F3F3</HeaderColorCode>
+                              <ViewId>{74B18C69-1FE5-F111-84E9-6045BD52CA7A}</ViewId>
+                              <IsUserView>false</IsUserView>
+                              <ViewIds>{74B18C69-1FE5-F111-84E9-6045BD52CA7A}</ViewIds>
+                              <AutoExpand>Fixed</AutoExpand>
+                              <VisualizationId>{4FDBCC64-D88F-4337-98D8-AEBE8C2641F7}</VisualizationId>
+                              <IsUserChart>false</IsUserChart>
+                              <EnableChartPicker>false</EnableChartPicker>
+                              <RelationshipName />
+                            </parameters>
+                          </control>
+                        </cell>
+                        <cell colspan="1" rowspan="12" showlabel="false" id="{982aa6cf-df3e-4e99-8538-5a479f264590}" auto="false">
+                          <labels>
+                            <label description="Activities Due Today" languagecode="1033" />
+                          </labels>
+                          <control id="Componentcbc4d81" uniqueid="{09a7c463-36c6-0cd1-236a-5bccc9280674}" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                            <parameters>
+                              <TargetEntityType>activitypointer</TargetEntityType>
+                              <ChartGridMode>Grid</ChartGridMode>
+                              <EnableQuickFind>true</EnableQuickFind>
+                              <EnableViewPicker>true</EnableViewPicker>
+                              <EnableJumpBar>true</EnableJumpBar>
+                              <RecordsPerPage>8</RecordsPerPage>
+                              <HeaderColorCode>#F3F3F3</HeaderColorCode>
+                              <ViewId>{480E204C-32E5-F111-84E9-6045BD52CA7A}</ViewId>
+                              <IsUserView>false</IsUserView>
+                              <ViewIds>{480E204C-32E5-F111-84E9-6045BD52CA7A}</ViewIds>
+                              <AutoExpand>Fixed</AutoExpand>
+                              <VisualizationId>{EDF35649-5293-DE11-97D4-00155DA3B01E}</VisualizationId>
+                              <IsUserChart>false</IsUserChart>
+                              <EnableChartPicker>false</EnableChartPicker>
+                              <RelationshipName />
+                            </parameters>
+                          </control>
+                        </cell>
+                        <cell colspan="1" rowspan="12" showlabel="false" id="{b2bdc081-c083-4e48-a1c8-39c006c78587}" auto="false">
+                          <labels>
+                            <label description="Overdue Activities" languagecode="1033" />
+                          </labels>
+                          <control id="Component8bbf525" uniqueid="{0a36224d-0b2d-2844-7332-4eaa98438838}" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                            <parameters>
+                              <TargetEntityType>activitypointer</TargetEntityType>
+                              <ChartGridMode>Grid</ChartGridMode>
+                              <EnableQuickFind>true</EnableQuickFind>
+                              <EnableViewPicker>true</EnableViewPicker>
+                              <EnableJumpBar>true</EnableJumpBar>
+                              <RecordsPerPage>8</RecordsPerPage>
+                              <HeaderColorCode>#F3F3F3</HeaderColorCode>
+                              <ViewId>{10A7F294-2DE5-F111-84E9-6045BD52CA7A}</ViewId>
+                              <IsUserView>false</IsUserView>
+                              <ViewIds>{10A7F294-2DE5-F111-84E9-6045BD52CA7A}</ViewIds>
+                              <AutoExpand>Fixed</AutoExpand>
+                              <VisualizationId>{EDF35649-5293-DE11-97D4-00155DA3B01E}</VisualizationId>
+                              <IsUserChart>false</IsUserChart>
+                              <EnableChartPicker>false</EnableChartPicker>
+                              <RelationshipName />
+                            </parameters>
+                          </control>
+                        </cell>
+                      </row>
+                      <row />
+                      <row />
+                      <row />
+                      <row />
+                      <row />
+                      <row />
+                      <row />
+                      <row />
+                      <row />
+                      <row />
+                      <row />
+                      <row>
+                        <cell colspan="1" rowspan="12" showlabel="false" id="{f13d60b1-2971-438e-8011-35033af0efba}" auto="false">
+                          <labels>
+                            <label description="My Open Opportunities" languagecode="1033" />
+                          </labels>
+                          <control id="Componente5ba2a4" uniqueid="{81b3e704-28ad-5294-9d15-950c4838a03e}" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                            <parameters>
+                              <TargetEntityType>vn_opportunity</TargetEntityType>
+                              <ChartGridMode>Grid</ChartGridMode>
+                              <EnableQuickFind>true</EnableQuickFind>
+                              <EnableViewPicker>true</EnableViewPicker>
+                              <EnableJumpBar>true</EnableJumpBar>
+                              <RecordsPerPage>8</RecordsPerPage>
+                              <HeaderColorCode>#F3F3F3</HeaderColorCode>
+                              <ViewId>{09BD4E42-26E5-F111-84E9-6045BD52CA7A}</ViewId>
+                              <IsUserView>false</IsUserView>
+                              <ViewIds>{09BD4E42-26E5-F111-84E9-6045BD52CA7A}</ViewIds>
+                              <AutoExpand>Fixed</AutoExpand>
+                              <VisualizationId>{A6A4EA6E-9F05-413C-A586-253DBF050098}</VisualizationId>
+                              <IsUserChart>false</IsUserChart>
+                              <EnableChartPicker>false</EnableChartPicker>
+                              <RelationshipName />
+                            </parameters>
+                          </control>
+                        </cell>
+                        <cell colspan="1" rowspan="12" showlabel="false" id="{a7a2b008-c321-40f2-9bdb-c9affbbe1ef9}" auto="false">
+                          <labels>
+                            <label description="Lead" languagecode="1033" />
+                          </labels>
+                          <control id="Component686d547" uniqueid="{6217c537-7bc1-4a16-3cb0-5858b4ae1949}" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                            <parameters>
+                              <TargetEntityType>vn_lead</TargetEntityType>
+                              <ChartGridMode>Chart</ChartGridMode>
+                              <EnableQuickFind>false</EnableQuickFind>
+                              <EnableViewPicker>false</EnableViewPicker>
+                              <EnableJumpBar>false</EnableJumpBar>
+                              <RecordsPerPage>12</RecordsPerPage>
+                              <HeaderColorCode>#F3F3F3</HeaderColorCode>
+                              <ViewId>{13C29A26-1FE5-F111-84E9-6045BD52CA7A}</ViewId>
+                              <IsUserView>false</IsUserView>
+                              <ViewIds>{0022DC6F-5A11-4C05-9056-8860C391D04C},{13C29A26-1FE5-F111-84E9-6045BD52CA7A}</ViewIds>
+                              <AutoExpand>Fixed</AutoExpand>
+                              <VisualizationId>{4FDBCC64-D88F-4337-98D8-AEBE8C2641F7}</VisualizationId>
+                              <IsUserChart>false</IsUserChart>
+                              <EnableChartPicker>false</EnableChartPicker>
+                              <RelationshipName />
+                            </parameters>
+                          </control>
+                        </cell>
+                        <cell colspan="1" rowspan="12" showlabel="false" id="{5ef5df5c-abfc-4a04-a5b4-a291474d1383}" auto="false">
+                          <labels>
+                            <label description="Opportunity" languagecode="1033" />
+                          </labels>
+                          <control id="Component7c396df" uniqueid="{d22bb15a-ab26-6462-72dc-344e37d14801}" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                            <parameters>
+                              <TargetEntityType>vn_opportunity</TargetEntityType>
+                              <ChartGridMode>Chart</ChartGridMode>
+                              <EnableQuickFind>false</EnableQuickFind>
+                              <EnableViewPicker>false</EnableViewPicker>
+                              <EnableJumpBar>false</EnableJumpBar>
+                              <RecordsPerPage>12</RecordsPerPage>
+                              <HeaderColorCode>#F3F3F3</HeaderColorCode>
+                              <ViewId>{09BD4E42-26E5-F111-84E9-6045BD52CA7A}</ViewId>
+                              <IsUserView>false</IsUserView>
+                              <ViewIds>{B4447299-2AE5-435E-B69B-6CC7910F5508}</ViewIds>
+                              <AutoExpand>Fixed</AutoExpand>
+                              <VisualizationId>{A6A4EA6E-9F05-413C-A586-253DBF050098}</VisualizationId>
+                              <IsUserChart>false</IsUserChart>
+                              <EnableChartPicker>false</EnableChartPicker>
+                              <RelationshipName />
+                            </parameters>
+                          </control>
+                        </cell>
+                      </row>
+                      <row />
+                      <row />
+                      <row />
+                      <row />
+                      <row />
+                      <row />
+                      <row />
+                      <row />
+                      <row />
+                      <row />
+                      <row />
+                    </rows>
+                  </section>
+                </sections>
+              </column>
+            </columns>
+          </tab>
+        </tabs>
+        <controlDescriptions />
+      </form>
+    </forms>
+  </FormXml>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <IsTabletEnabled>0</IsTabletEnabled>
+</Dashboard>

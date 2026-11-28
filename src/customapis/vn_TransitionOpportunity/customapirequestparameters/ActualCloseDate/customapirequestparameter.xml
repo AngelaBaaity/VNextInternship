@@ -1,0 +1,12 @@
+<customapirequestparameter uniquename="ActualCloseDate">
+  <description default="Specifies the actual closing date, between the Opportunity creation date and current UTC date.">
+    <label description="Specifies the actual closing date, between the Opportunity creation date and current UTC date." languagecode="1033" />
+  </description>
+  <displayname default="Actual Close Date">
+    <label description="Actual Close Date" languagecode="1033" />
+  </displayname>
+  <iscustomizable>1</iscustomizable>
+  <isoptional>1</isoptional>
+  <name>Actual Close Date</name>
+  <type>1</type>
+</customapirequestparameter>

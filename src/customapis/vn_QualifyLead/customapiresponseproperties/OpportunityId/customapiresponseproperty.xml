@@ -1,0 +1,11 @@
+<customapiresponseproperty uniquename="OpportunityId">
+  <description default="ID of the newly created Opportunity.">
+    <label description="ID of the newly created Opportunity." languagecode="1033" />
+  </description>
+  <displayname default="Opportunity Id">
+    <label description="Opportunity Id" languagecode="1033" />
+  </displayname>
+  <iscustomizable>1</iscustomizable>
+  <name>Opportunity Id</name>
+  <type>12</type>
+</customapiresponseproperty>

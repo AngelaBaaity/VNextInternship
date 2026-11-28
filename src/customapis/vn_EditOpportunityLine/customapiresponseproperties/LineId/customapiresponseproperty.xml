@@ -1,0 +1,11 @@
+<customapiresponseproperty uniquename="LineId">
+  <description default="Returns the GUID of the Opportunity Line associated with the operation.">
+    <label description="Returns the GUID of the Opportunity Line associated with the operation." languagecode="1033" />
+  </description>
+  <displayname default="Line Id">
+    <label description="Line Id" languagecode="1033" />
+  </displayname>
+  <iscustomizable>1</iscustomizable>
+  <name>Line Id</name>
+  <type>12</type>
+</customapiresponseproperty>

@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{8f504a31-da0a-46c5-beb6-528d3476678e}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="new_event_id" select="1" icon="1" preview="1">
+        <row name="result" id="new_eventid">
+          <cell name="new_type" width="150" />
+          <cell name="new_datetime" width="150" />
+          <cell name="new_location" width="150" />
+          <cell name="new_organizer" width="150" />
+          <cell name="statecode" width="100" />
+          <cell name="statuscode" width="119" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="new_event">
+          <attribute name="new_eventid" />
+          <attribute name="createdon" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <attribute name="new_type" />
+          <attribute name="new_datetime" />
+          <attribute name="new_location" />
+          <attribute name="new_organizer" />
+          <attribute name="statuscode" />
+          <attribute name="statecode" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Active Events" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

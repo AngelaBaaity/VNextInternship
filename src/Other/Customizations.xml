@@ -1,0 +1,503 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ImportExportXml xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" OrganizationVersion="9.2.26111.149" OrganizationSchemaType="Standard" CRMServerServiceabilityVersion="9.2.26111.00149">
+  <Entities />
+  <Roles />
+  <Workflows />
+  <FieldSecurityProfiles />
+  <Templates />
+  <EntityMaps />
+  <EntityRelationships />
+  <OrganizationSettings />
+  <optionsets />
+  <Dashboards />
+  <CustomControls />
+  <SolutionPluginAssemblies />
+  <AppModuleSiteMaps />
+  <AppModules />
+  <EntityDataProviders />
+  <appaction_appactionrule_classicrulesset>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.Activate!vn_SalesApp!vn_opportunity!0" appactionruleid.uniquename="msdyn_Mscrm.CanWritePrimary!0">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.Activate!vn_SalesApp!vn_opportunity!0" appactionruleid.uniquename="msdyn_Mscrm.CanWritePrimary!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.Activate!vn_SalesApp!vn_opportunity!0" appactionruleid.uniquename="msdyn_Mscrm.OutlookRenderTypeWeb!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.Activate!vn_SalesApp!vn_opportunity!0" appactionruleid.uniquename="msdyn_Mscrm.PrimaryEntityHasStatecode!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.Activate!vn_SalesApp!vn_opportunity!0" appactionruleid.uniquename="msdyn_Mscrm.PrimaryIsInactive!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.Activate!vn_SalesApp!vn_opportunity!0" appactionruleid.uniquename="msdyn_Mscrm.PrimaryIsNotActivity!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.Activate!vn_SalesApp!vn_opportunityline!0" appactionruleid.uniquename="msdyn_Mscrm.CanWritePrimary!0">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.Activate!vn_SalesApp!vn_opportunityline!0" appactionruleid.uniquename="msdyn_Mscrm.CanWritePrimary!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.Activate!vn_SalesApp!vn_opportunityline!0" appactionruleid.uniquename="msdyn_Mscrm.OutlookRenderTypeWeb!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.Activate!vn_SalesApp!vn_opportunityline!0" appactionruleid.uniquename="msdyn_Mscrm.PrimaryEntityHasStatecode!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.Activate!vn_SalesApp!vn_opportunityline!0" appactionruleid.uniquename="msdyn_Mscrm.PrimaryIsInactive!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.Activate!vn_SalesApp!vn_opportunityline!0" appactionruleid.uniquename="msdyn_Mscrm.PrimaryIsNotActivity!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.Assign!vn_SalesApp!vn_opportunity!0" appactionruleid.uniquename="msdyn_Mscrm.AssignPrimaryPermission!0">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.Assign!vn_SalesApp!vn_opportunity!0" appactionruleid.uniquename="msdyn_Mscrm.AssignPrimaryPermission!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.Assign!vn_SalesApp!vn_opportunity!0" appactionruleid.uniquename="msdyn_Mscrm.FormStateNotNew!0">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.Assign!vn_SalesApp!vn_opportunity!0" appactionruleid.uniquename="msdyn_Mscrm.NotClosedActivity!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.Assign!vn_SalesApp!vn_opportunity!0" appactionruleid.uniquename="msdyn_Mscrm.NotOffline!0">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.Assign!vn_SalesApp!vn_opportunity!0" appactionruleid.uniquename="msdyn_Mscrm.OutlookRenderTypeWeb!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.Close!vn_SalesApp!vn_opportunityline!0" appactionruleid.uniquename="msdyn_Mscrm.CanWritePrimary!0">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.Close!vn_SalesApp!vn_opportunityline!0" appactionruleid.uniquename="msdyn_Mscrm.CanWritePrimary!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.Close!vn_SalesApp!vn_opportunityline!0" appactionruleid.uniquename="msdyn_Mscrm.OutlookRenderTypeWeb!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.Close!vn_SalesApp!vn_opportunityline!0" appactionruleid.uniquename="msdyn_Mscrm.PrimaryEntityHasStatecode!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.Close!vn_SalesApp!vn_opportunityline!0" appactionruleid.uniquename="msdyn_Mscrm.PrimaryIsActive!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.Close!vn_SalesApp!vn_opportunityline!0" appactionruleid.uniquename="msdyn_Mscrm.PrimaryIsActivity!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.Deactivate!vn_SalesApp!vn_opportunity!0" appactionruleid.uniquename="msdyn_Mscrm.CanWritePrimary!0">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.Deactivate!vn_SalesApp!vn_opportunity!0" appactionruleid.uniquename="msdyn_Mscrm.CanWritePrimary!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.Deactivate!vn_SalesApp!vn_opportunity!0" appactionruleid.uniquename="msdyn_Mscrm.OutlookRenderTypeWeb!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.Deactivate!vn_SalesApp!vn_opportunity!0" appactionruleid.uniquename="msdyn_Mscrm.PrimaryEntityHasStatecode!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.Deactivate!vn_SalesApp!vn_opportunity!0" appactionruleid.uniquename="msdyn_Mscrm.PrimaryIsActive!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.Deactivate!vn_SalesApp!vn_opportunity!0" appactionruleid.uniquename="msdyn_Mscrm.PrimaryIsNotActivity!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.Deactivate!vn_SalesApp!vn_opportunityline!0" appactionruleid.uniquename="msdyn_Mscrm.CanWritePrimary!0">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.Deactivate!vn_SalesApp!vn_opportunityline!0" appactionruleid.uniquename="msdyn_Mscrm.CanWritePrimary!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.Deactivate!vn_SalesApp!vn_opportunityline!0" appactionruleid.uniquename="msdyn_Mscrm.OutlookRenderTypeWeb!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.Deactivate!vn_SalesApp!vn_opportunityline!0" appactionruleid.uniquename="msdyn_Mscrm.PrimaryEntityHasStatecode!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.Deactivate!vn_SalesApp!vn_opportunityline!0" appactionruleid.uniquename="msdyn_Mscrm.PrimaryIsActive!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.Deactivate!vn_SalesApp!vn_opportunityline!0" appactionruleid.uniquename="msdyn_Mscrm.PrimaryIsNotActivity!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.Delete!vn_SalesApp!vn_opportunity!0" appactionruleid.uniquename="msdyn_Mscrm.CanDeletePrimary!0">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.Delete!vn_SalesApp!vn_opportunity!0" appactionruleid.uniquename="msdyn_Mscrm.DeletePrimaryEntityPermission!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.Delete!vn_SalesApp!vn_opportunity!0" appactionruleid.uniquename="msdyn_Mscrm.FormStateNotNew!0">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.Delete!vn_SalesApp!vn_opportunity!0" appactionruleid.uniquename="msdyn_Mscrm.IsEntityAvailableForUserInMocaOffline!0">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.Delete!vn_SalesApp!vn_opportunity!0" appactionruleid.uniquename="msdyn_Mscrm.OutlookRenderTypeWeb!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.Delete!vn_SalesApp!vn_opportunityline!0" appactionruleid.uniquename="msdyn_Mscrm.CanDeletePrimary!0">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.Delete!vn_SalesApp!vn_opportunityline!0" appactionruleid.uniquename="msdyn_Mscrm.DeletePrimaryEntityPermission!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.Delete!vn_SalesApp!vn_opportunityline!0" appactionruleid.uniquename="msdyn_Mscrm.FormStateNotNew!0">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.Delete!vn_SalesApp!vn_opportunityline!0" appactionruleid.uniquename="msdyn_Mscrm.IsEntityAvailableForUserInMocaOffline!0">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.Delete!vn_SalesApp!vn_opportunityline!0" appactionruleid.uniquename="msdyn_Mscrm.OutlookRenderTypeWeb!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.NewRecord!vn_SalesApp!vn_opportunity!0" appactionruleid.uniquename="msdyn_Mscrm.AvailableOnForm!0">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.NewRecord!vn_SalesApp!vn_opportunity!0" appactionruleid.uniquename="msdyn_Mscrm.CreatePrimaryEntityPermission!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.NewRecord!vn_SalesApp!vn_opportunity!0" appactionruleid.uniquename="msdyn_Mscrm.HideInLegacyRibbon!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.NewRecord!vn_SalesApp!vn_opportunity!0" appactionruleid.uniquename="msdyn_Mscrm.IsEntityAvailableForUserInMocaOffline!0">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.NewRecord!vn_SalesApp!vn_opportunity!0" appactionruleid.uniquename="msdyn_Mscrm.OutlookRenderTypeWeb!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.NewRecord!vn_SalesApp!vn_opportunity!0" appactionruleid.uniquename="msdyn_Mscrm.PrimaryEntityIsNotBPFEntity!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.NewRecord!vn_SalesApp!vn_opportunity!0" appactionruleid.uniquename="msdyn_Mscrm.PrimaryIsNotActivity!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.NewRecord!vn_SalesApp!vn_opportunityline!0" appactionruleid.uniquename="msdyn_Mscrm.AvailableOnForm!0">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.NewRecord!vn_SalesApp!vn_opportunityline!0" appactionruleid.uniquename="msdyn_Mscrm.CreatePrimaryEntityPermission!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.NewRecord!vn_SalesApp!vn_opportunityline!0" appactionruleid.uniquename="msdyn_Mscrm.HideInLegacyRibbon!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.NewRecord!vn_SalesApp!vn_opportunityline!0" appactionruleid.uniquename="msdyn_Mscrm.IsEntityAvailableForUserInMocaOffline!0">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.NewRecord!vn_SalesApp!vn_opportunityline!0" appactionruleid.uniquename="msdyn_Mscrm.OutlookRenderTypeWeb!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.NewRecord!vn_SalesApp!vn_opportunityline!0" appactionruleid.uniquename="msdyn_Mscrm.PrimaryEntityIsNotBPFEntity!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.NewRecord!vn_SalesApp!vn_opportunityline!0" appactionruleid.uniquename="msdyn_Mscrm.PrimaryIsNotActivity!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.NewRecordForBPFEntity!vn_SalesApp!vn_opportunity!0" appactionruleid.uniquename="msdyn_Mscrm.AvailableOnForm!0">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.NewRecordForBPFEntity!vn_SalesApp!vn_opportunity!0" appactionruleid.uniquename="msdyn_Mscrm.IsBPFEntityCustomizationFeatureEnabled!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.NewRecordForBPFEntity!vn_SalesApp!vn_opportunity!0" appactionruleid.uniquename="msdyn_Mscrm.IsEntityAvailableForUserInMocaOffline!0">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.NewRecordForBPFEntity!vn_SalesApp!vn_opportunity!0" appactionruleid.uniquename="msdyn_Mscrm.IsPUV2EntityCustomizationEnabled!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.NewRecordForBPFEntity!vn_SalesApp!vn_opportunity!0" appactionruleid.uniquename="msdyn_Mscrm.OutlookRenderTypeWeb!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.NewRecordForBPFEntity!vn_SalesApp!vn_opportunity!0" appactionruleid.uniquename="msdyn_Mscrm.PrimaryEntityIsBPFEntity!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.NewRecordForBPFEntity!vn_SalesApp!vn_opportunityline!0" appactionruleid.uniquename="msdyn_Mscrm.AvailableOnForm!0">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.NewRecordForBPFEntity!vn_SalesApp!vn_opportunityline!0" appactionruleid.uniquename="msdyn_Mscrm.IsBPFEntityCustomizationFeatureEnabled!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.NewRecordForBPFEntity!vn_SalesApp!vn_opportunityline!0" appactionruleid.uniquename="msdyn_Mscrm.IsEntityAvailableForUserInMocaOffline!0">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.NewRecordForBPFEntity!vn_SalesApp!vn_opportunityline!0" appactionruleid.uniquename="msdyn_Mscrm.IsPUV2EntityCustomizationEnabled!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.NewRecordForBPFEntity!vn_SalesApp!vn_opportunityline!0" appactionruleid.uniquename="msdyn_Mscrm.OutlookRenderTypeWeb!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.NewRecordForBPFEntity!vn_SalesApp!vn_opportunityline!0" appactionruleid.uniquename="msdyn_Mscrm.PrimaryEntityIsBPFEntity!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.OpenActiveStage!vn_SalesApp!vn_opportunityline!0" appactionruleid.uniquename="msdyn_Mscrm.FormStateNotNew!0">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.OpenActiveStage!vn_SalesApp!vn_opportunityline!0" appactionruleid.uniquename="msdyn_Mscrm.IsBPFEntityCustomizationFeatureEnabled!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.OpenActiveStage!vn_SalesApp!vn_opportunityline!0" appactionruleid.uniquename="msdyn_Mscrm.IsPUV2EntityCustomizationEnabled!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.OpenActiveStage!vn_SalesApp!vn_opportunityline!0" appactionruleid.uniquename="msdyn_Mscrm.OutlookRenderTypeWeb!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.OpenActiveStage!vn_SalesApp!vn_opportunityline!0" appactionruleid.uniquename="msdyn_Mscrm.PrimaryEntityIsBPFEntity!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.SaveAsComplete!vn_SalesApp!vn_opportunityline!0" appactionruleid.uniquename="msdyn_Mscrm.AvailableOnForm!0">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.SaveAsComplete!vn_SalesApp!vn_opportunityline!0" appactionruleid.uniquename="msdyn_Mscrm.CanSavePrimary!0">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.SaveAsComplete!vn_SalesApp!vn_opportunityline!0" appactionruleid.uniquename="msdyn_Mscrm.CanSavePrimaryEntityType!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.SaveAsComplete!vn_SalesApp!vn_opportunityline!0" appactionruleid.uniquename="msdyn_Mscrm.IsEntityAvailableForUserInMocaOffline!0">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.SaveAsComplete!vn_SalesApp!vn_opportunityline!0" appactionruleid.uniquename="msdyn_Mscrm.OutlookRenderTypeWeb!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.SaveAsComplete!vn_SalesApp!vn_opportunityline!0" appactionruleid.uniquename="msdyn_Mscrm.PrimaryIsActivity!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.SaveAsComplete!vn_SalesApp!vn_opportunityline!0" appactionruleid.uniquename="msdyn_Mscrm.ReadPrimaryPermission!0">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.HomepageGrid.{!EntityLogicalName}.Activate!vn_SalesApp!vn_opportunity!1" appactionruleid.uniquename="msdyn_Mscrm.CanWriteSelected!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.HomepageGrid.{!EntityLogicalName}.Activate!vn_SalesApp!vn_opportunity!1" appactionruleid.uniquename="msdyn_Mscrm.SelectedEntityHasStatecode!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.HomepageGrid.{!EntityLogicalName}.Activate!vn_SalesApp!vn_opportunity!1" appactionruleid.uniquename="msdyn_Mscrm.SelectionCountAtLeastOne!0">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.HomepageGrid.{!EntityLogicalName}.Activate!vn_SalesApp!vn_opportunity!1" appactionruleid.uniquename="msdyn_Mscrm.VisualizationPaneNotMaximized!0">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.HomepageGrid.{!EntityLogicalName}.Deactivate!vn_SalesApp!vn_opportunity!1" appactionruleid.uniquename="msdyn_Mscrm.CanWriteSelected!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.HomepageGrid.{!EntityLogicalName}.Deactivate!vn_SalesApp!vn_opportunity!1" appactionruleid.uniquename="msdyn_Mscrm.SelectedEntityHasStatecode!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.HomepageGrid.{!EntityLogicalName}.Deactivate!vn_SalesApp!vn_opportunity!1" appactionruleid.uniquename="msdyn_Mscrm.SelectionCountAtLeastOne!0">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.HomepageGrid.{!EntityLogicalName}.Deactivate!vn_SalesApp!vn_opportunity!1" appactionruleid.uniquename="msdyn_Mscrm.VisualizationPaneNotMaximized!0">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.HomepageGrid.{!EntityLogicalName}.NewRecord!vn_SalesApp!vn_opportunity!1" appactionruleid.uniquename="msdyn_Mscrm.CreateSelectedEntityPermission!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.HomepageGrid.{!EntityLogicalName}.NewRecord!vn_SalesApp!vn_opportunity!1" appactionruleid.uniquename="msdyn_Mscrm.HideAddressEntities!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.HomepageGrid.{!EntityLogicalName}.NewRecord!vn_SalesApp!vn_opportunity!1" appactionruleid.uniquename="msdyn_Mscrm.HideNewForChildEntities!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.HomepageGrid.{!EntityLogicalName}.NewRecord!vn_SalesApp!vn_opportunity!1" appactionruleid.uniquename="msdyn_Mscrm.IsEntityAvailableForUserInMocaOffline!0">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.HomepageGrid.{!EntityLogicalName}.NewRecord!vn_SalesApp!vn_opportunity!1" appactionruleid.uniquename="msdyn_Mscrm.IsNotActivityPointer!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.HomepageGrid.{!EntityLogicalName}.NewRecord!vn_SalesApp!vn_opportunity!1" appactionruleid.uniquename="msdyn_Mscrm.IsValidForHierarchyPageInUC!0">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.HomepageGrid.{!EntityLogicalName}.NewRecord!vn_SalesApp!vn_opportunity!1" appactionruleid.uniquename="msdyn_Mscrm.IsValidForHierarchyView!0">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.HomepageGrid.{!EntityLogicalName}.NewRecord!vn_SalesApp!vn_opportunity!1" appactionruleid.uniquename="msdyn_Mscrm.PrimaryIsNotActivityHomePageGrid!0">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.HomepageGrid.{!EntityLogicalName}.NewRecord!vn_SalesApp!vn_opportunity!1" appactionruleid.uniquename="msdyn_Mscrm.SelectedEntityIsNotBPFEntity!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.HomepageGrid.{!EntityLogicalName}.NewRecord!vn_SalesApp!vn_opportunity!1" appactionruleid.uniquename="msdyn_Mscrm.ShowForNonRelationshipBoundGrids!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.HomepageGrid.{!EntityLogicalName}.NewRecordForBPFEntity!vn_SalesApp!vn_opportunity!1" appactionruleid.uniquename="msdyn_Mscrm.CreateSelectedEntityPermission!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.HomepageGrid.{!EntityLogicalName}.NewRecordForBPFEntity!vn_SalesApp!vn_opportunity!1" appactionruleid.uniquename="msdyn_Mscrm.IsBPFEntityCustomizationFeatureEnabled!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.HomepageGrid.{!EntityLogicalName}.NewRecordForBPFEntity!vn_SalesApp!vn_opportunity!1" appactionruleid.uniquename="msdyn_Mscrm.IsEntityAvailableForUserInMocaOffline!0">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.HomepageGrid.{!EntityLogicalName}.NewRecordForBPFEntity!vn_SalesApp!vn_opportunity!1" appactionruleid.uniquename="msdyn_Mscrm.IsPUV2EntityCustomizationEnabled!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.HomepageGrid.{!EntityLogicalName}.NewRecordForBPFEntity!vn_SalesApp!vn_opportunity!1" appactionruleid.uniquename="msdyn_Mscrm.IsValidForHierarchyPageInUC!0">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.HomepageGrid.{!EntityLogicalName}.NewRecordForBPFEntity!vn_SalesApp!vn_opportunity!1" appactionruleid.uniquename="msdyn_Mscrm.IsValidForHierarchyView!0">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.HomepageGrid.{!EntityLogicalName}.NewRecordForBPFEntity!vn_SalesApp!vn_opportunity!1" appactionruleid.uniquename="msdyn_Mscrm.SelectedEntityIsBPFEntity!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.SubGrid.{!EntityLogicalName}.Activate!vn_SalesApp!vn_opportunity!2" appactionruleid.uniquename="msdyn_Mscrm.CanWriteSelected!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.SubGrid.{!EntityLogicalName}.Activate!vn_SalesApp!vn_opportunity!2" appactionruleid.uniquename="msdyn_Mscrm.SelectedEntityHasStatecode!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.SubGrid.{!EntityLogicalName}.Activate!vn_SalesApp!vn_opportunity!2" appactionruleid.uniquename="msdyn_Mscrm.SelectionCountAtLeastOne!0">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.SubGrid.{!EntityLogicalName}.Activate!vn_SalesApp!vn_opportunity!2" appactionruleid.uniquename="msdyn_Mscrm.VisualizationPaneNotMaximized!0">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.SubGrid.{!EntityLogicalName}.AddExistingStandard!vn_SalesApp!vn_opportunity!2" appactionruleid.uniquename="msdyn_Mscrm.AddExisting!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.SubGrid.{!EntityLogicalName}.AddExistingStandard!vn_SalesApp!vn_opportunity!2" appactionruleid.uniquename="msdyn_Mscrm.AppendSelected!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.SubGrid.{!EntityLogicalName}.AddExistingStandard!vn_SalesApp!vn_opportunity!2" appactionruleid.uniquename="msdyn_Mscrm.AppendToPrimary!0">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.SubGrid.{!EntityLogicalName}.AddExistingStandard!vn_SalesApp!vn_opportunity!2" appactionruleid.uniquename="msdyn_Mscrm.AppendToPrimary!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.SubGrid.{!EntityLogicalName}.AddExistingStandard!vn_SalesApp!vn_opportunity!2" appactionruleid.uniquename="msdyn_Mscrm.CanWriteSelected!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.SubGrid.{!EntityLogicalName}.AddExistingStandard!vn_SalesApp!vn_opportunity!2" appactionruleid.uniquename="msdyn_Mscrm.EntityFormIsEnabled!0">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.SubGrid.{!EntityLogicalName}.AddExistingStandard!vn_SalesApp!vn_opportunity!2" appactionruleid.uniquename="msdyn_Mscrm.IsEntityAvailableForUserInMocaOffline!0">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.SubGrid.{!EntityLogicalName}.AddExistingStandard!vn_SalesApp!vn_opportunity!2" appactionruleid.uniquename="msdyn_Mscrm.IsRelationshipEnabledInMocaOffline!0">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.SubGrid.{!EntityLogicalName}.AddExistingStandard!vn_SalesApp!vn_opportunity!2" appactionruleid.uniquename="msdyn_Mscrm.ShowForOneToManyGrids!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.SubGrid.{!EntityLogicalName}.AddNewStandard!vn_SalesApp!vn_opportunity!2" appactionruleid.uniquename="msdyn_Mscrm.AppendSelected!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.SubGrid.{!EntityLogicalName}.AddNewStandard!vn_SalesApp!vn_opportunity!2" appactionruleid.uniquename="msdyn_Mscrm.AppendToPrimary!0">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.SubGrid.{!EntityLogicalName}.AddNewStandard!vn_SalesApp!vn_opportunity!2" appactionruleid.uniquename="msdyn_Mscrm.AppendToPrimary!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.SubGrid.{!EntityLogicalName}.AddNewStandard!vn_SalesApp!vn_opportunity!2" appactionruleid.uniquename="msdyn_Mscrm.CreateSelectedEntityPermission!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.SubGrid.{!EntityLogicalName}.AddNewStandard!vn_SalesApp!vn_opportunity!2" appactionruleid.uniquename="msdyn_Mscrm.EntityFormIsEnabled!0">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.SubGrid.{!EntityLogicalName}.AddNewStandard!vn_SalesApp!vn_opportunity!2" appactionruleid.uniquename="msdyn_Mscrm.HideAddNewForChildEntities!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.SubGrid.{!EntityLogicalName}.AddNewStandard!vn_SalesApp!vn_opportunity!2" appactionruleid.uniquename="msdyn_Mscrm.IsEntityAvailableForUserInMocaOffline!0">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.SubGrid.{!EntityLogicalName}.AddNewStandard!vn_SalesApp!vn_opportunity!2" appactionruleid.uniquename="msdyn_Mscrm.ShowForOneToManyGrids!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.SubGrid.{!EntityLogicalName}.Assign!vn_SalesApp!vn_opportunity!2" appactionruleid.uniquename="msdyn_Mscrm.AssignSelectedEntityPermission!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.SubGrid.{!EntityLogicalName}.Assign!vn_SalesApp!vn_opportunity!2" appactionruleid.uniquename="msdyn_Mscrm.IsValidForHierarchyPageInUC!0">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.SubGrid.{!EntityLogicalName}.Assign!vn_SalesApp!vn_opportunity!2" appactionruleid.uniquename="msdyn_Mscrm.IsValidForHierarchyView!0">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.SubGrid.{!EntityLogicalName}.Assign!vn_SalesApp!vn_opportunity!2" appactionruleid.uniquename="msdyn_Mscrm.NotOffline!0">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.SubGrid.{!EntityLogicalName}.Assign!vn_SalesApp!vn_opportunity!2" appactionruleid.uniquename="msdyn_Mscrm.SelectionCountAtLeastOne!0">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.SubGrid.{!EntityLogicalName}.Assign!vn_SalesApp!vn_opportunity!2" appactionruleid.uniquename="msdyn_Mscrm.VisualizationPaneNotMaximized!0">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.SubGrid.{!EntityLogicalName}.Deactivate!vn_SalesApp!vn_opportunity!2" appactionruleid.uniquename="msdyn_Mscrm.CanWriteSelected!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.SubGrid.{!EntityLogicalName}.Deactivate!vn_SalesApp!vn_opportunity!2" appactionruleid.uniquename="msdyn_Mscrm.SelectedEntityHasStatecode!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.SubGrid.{!EntityLogicalName}.Deactivate!vn_SalesApp!vn_opportunity!2" appactionruleid.uniquename="msdyn_Mscrm.SelectionCountAtLeastOne!0">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.SubGrid.{!EntityLogicalName}.Deactivate!vn_SalesApp!vn_opportunity!2" appactionruleid.uniquename="msdyn_Mscrm.VisualizationPaneNotMaximized!0">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.SubGrid.{!EntityLogicalName}.Delete!vn_SalesApp!vn_opportunity!2" appactionruleid.uniquename="msdyn_Mscrm.DeleteSelectedEntityPermission!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.SubGrid.{!EntityLogicalName}.Delete!vn_SalesApp!vn_opportunity!2" appactionruleid.uniquename="msdyn_Mscrm.IsEntityAvailableForUserInMocaOffline!0">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.SubGrid.{!EntityLogicalName}.Delete!vn_SalesApp!vn_opportunity!2" appactionruleid.uniquename="msdyn_Mscrm.NotShowForManyToManyGrids!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.SubGrid.{!EntityLogicalName}.Delete!vn_SalesApp!vn_opportunity!2" appactionruleid.uniquename="msdyn_Mscrm.SelectionCountAtLeastOne!0">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.SubGrid.{!EntityLogicalName}.Delete!vn_SalesApp!vn_opportunity!2" appactionruleid.uniquename="msdyn_Mscrm.VisualizationPaneNotMaximized!0">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.SubGrid.{!EntityLogicalName}.NewRecord!vn_SalesApp!vn_opportunity!2" appactionruleid.uniquename="msdyn_Mscrm.CreateSelectedEntityPermission!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.SubGrid.{!EntityLogicalName}.NewRecord!vn_SalesApp!vn_opportunity!2" appactionruleid.uniquename="msdyn_Mscrm.HideAddressEntities!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.SubGrid.{!EntityLogicalName}.NewRecord!vn_SalesApp!vn_opportunity!2" appactionruleid.uniquename="msdyn_Mscrm.HideNewForChildEntities!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.SubGrid.{!EntityLogicalName}.NewRecord!vn_SalesApp!vn_opportunity!2" appactionruleid.uniquename="msdyn_Mscrm.IsEntityAvailableForUserInMocaOffline!0">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.SubGrid.{!EntityLogicalName}.NewRecord!vn_SalesApp!vn_opportunity!2" appactionruleid.uniquename="msdyn_Mscrm.IsNotActivityPointer!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.SubGrid.{!EntityLogicalName}.NewRecord!vn_SalesApp!vn_opportunity!2" appactionruleid.uniquename="msdyn_Mscrm.IsValidForHierarchyPageInUC!0">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.SubGrid.{!EntityLogicalName}.NewRecord!vn_SalesApp!vn_opportunity!2" appactionruleid.uniquename="msdyn_Mscrm.IsValidForHierarchyView!0">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.SubGrid.{!EntityLogicalName}.NewRecord!vn_SalesApp!vn_opportunity!2" appactionruleid.uniquename="msdyn_Mscrm.PrimaryIsNotActivityHomePageGrid!0">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.SubGrid.{!EntityLogicalName}.NewRecord!vn_SalesApp!vn_opportunity!2" appactionruleid.uniquename="msdyn_Mscrm.SelectedEntityIsNotBPFEntity!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.SubGrid.{!EntityLogicalName}.NewRecord!vn_SalesApp!vn_opportunity!2" appactionruleid.uniquename="msdyn_Mscrm.ShowForNonRelationshipBoundGrids!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.SubGrid.{!EntityLogicalName}.Remove!vn_SalesApp!vn_opportunity!2" appactionruleid.uniquename="msdyn_Mscrm.AppendToPrimary!0">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.SubGrid.{!EntityLogicalName}.Remove!vn_SalesApp!vn_opportunity!2" appactionruleid.uniquename="msdyn_Mscrm.AppendToPrimary!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.SubGrid.{!EntityLogicalName}.Remove!vn_SalesApp!vn_opportunity!2" appactionruleid.uniquename="msdyn_Mscrm.SelectionCountAtLeastOne!0">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.SubGrid.{!EntityLogicalName}.Remove!vn_SalesApp!vn_opportunity!2" appactionruleid.uniquename="msdyn_Mscrm.ShowForManyToManyGrids!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.SubGrid.{!EntityLogicalName}.Remove!vn_SalesApp!vn_opportunity!2" appactionruleid.uniquename="msdyn_Mscrm.VisualizationPaneNotMaximized!0">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+  </appaction_appactionrule_classicrulesset>
+  <Languages>
+    <Language>1033</Language>
+  </Languages>
+</ImportExportXml>

@@ -1,0 +1,12 @@
+<customapirequestparameter uniquename="TargetStage">
+  <description default="Specifies the next adjacent Opportunity stage when provided for the Advance command.">
+    <label description="Specifies the next adjacent Opportunity stage when provided for the Advance command." languagecode="1033" />
+  </description>
+  <displayname default="Target Stage">
+    <label description="Target Stage" languagecode="1033" />
+  </displayname>
+  <iscustomizable>1</iscustomizable>
+  <isoptional>1</isoptional>
+  <name>Target Stage</name>
+  <type>7</type>
+</customapirequestparameter>

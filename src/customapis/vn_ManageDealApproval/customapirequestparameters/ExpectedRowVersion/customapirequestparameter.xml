@@ -1,0 +1,12 @@
+<customapirequestparameter uniquename="ExpectedRowVersion">
+  <description default="Specifies the last-read Opportunity RowVersion required for Submit and Cancel operations.">
+    <label description="Specifies the last-read Opportunity RowVersion required for Submit and Cancel operations." languagecode="1033" />
+  </description>
+  <displayname default="Expected Row Version">
+    <label description="Expected Row Version" languagecode="1033" />
+  </displayname>
+  <iscustomizable>1</iscustomizable>
+  <isoptional>1</isoptional>
+  <name>Expected Row Version</name>
+  <type>10</type>
+</customapirequestparameter>

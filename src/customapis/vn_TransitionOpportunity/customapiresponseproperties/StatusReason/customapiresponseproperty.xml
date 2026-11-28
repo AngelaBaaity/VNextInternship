@@ -1,0 +1,11 @@
+<customapiresponseproperty uniquename="StatusReason">
+  <description default="Returns the resulting Opportunity status reason choice value.">
+    <label description="Returns the resulting Opportunity status reason choice value." languagecode="1033" />
+  </description>
+  <displayname default="Status Reason">
+    <label description="Status Reason" languagecode="1033" />
+  </displayname>
+  <iscustomizable>1</iscustomizable>
+  <name>Status Reason</name>
+  <type>7</type>
+</customapiresponseproperty>

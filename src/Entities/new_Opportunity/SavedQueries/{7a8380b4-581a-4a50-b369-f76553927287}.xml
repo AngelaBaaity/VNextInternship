@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{7a8380b4-581a-4a50-b369-f76553927287}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="new_opportuntiy_id" select="1" icon="1" preview="1">
+        <row name="result" id="new_opportunityid">
+          <cell name="new_opportuntiy_id" width="300" />
+          <cell name="new_topic" width="150" />
+          <cell name="new_account" width="150" />
+          <cell name="new_contact" width="150" />
+          <cell name="new_estimatedrevenue" width="150" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="new_opportunity">
+          <attribute name="new_opportunityid" />
+          <attribute name="new_opportuntiy_id" />
+          <attribute name="createdon" />
+          <order attribute="new_opportuntiy_id" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <attribute name="new_topic" />
+          <attribute name="new_account" />
+          <attribute name="new_contact" />
+          <attribute name="new_estimatedrevenue" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Active Opportunities" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

@@ -1,0 +1,12 @@
+<customapirequestparameter uniquename="Quantity">
+  <description default="Specifies a positive Product quantity up to 10,000 with a maximum of three decimal places.">
+    <label description="Specifies a positive Product quantity up to 10,000 with a maximum of three decimal places." languagecode="1033" />
+  </description>
+  <displayname default="Quantity">
+    <label description="Quantity" languagecode="1033" />
+  </displayname>
+  <iscustomizable>1</iscustomizable>
+  <isoptional>1</isoptional>
+  <name>Quantity</name>
+  <type>2</type>
+</customapirequestparameter>

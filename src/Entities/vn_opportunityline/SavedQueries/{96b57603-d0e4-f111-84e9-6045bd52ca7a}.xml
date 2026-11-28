@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{96b57603-d0e4-f111-84e9-6045bd52ca7a}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="vn_name" select="1" icon="1" preview="1">
+        <row name="result" id="vn_opportunitylineid">
+          <cell name="vn_name" width="200" />
+          <cell name="vn_product" width="100" />
+          <cell name="vn_snapshotsku" width="115" />
+          <cell name="vn_unitprice" width="100" />
+          <cell name="vn_quantity" width="100" />
+          <cell name="vn_discountamount" width="140" />
+          <cell name="vn_grossamount" width="123" />
+          <cell name="vn_netamount" width="110" />
+          <cell name="vn_discountamount_base" width="180" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical">
+        <entity name="vn_opportunityline">
+          <attribute name="vn_name" />
+          <attribute name="vn_opportunitylineid" />
+          <attribute name="vn_product" />
+          <attribute name="vn_snapshotsku" />
+          <attribute name="vn_unitprice" />
+          <attribute name="vn_quantity" />
+          <attribute name="vn_discountamount" />
+          <attribute name="vn_grossamount" />
+          <attribute name="vn_netamount" />
+          <attribute name="vn_discountamount_base" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Opportunity Line - Read-Only" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

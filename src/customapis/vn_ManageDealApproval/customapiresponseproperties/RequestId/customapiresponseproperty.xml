@@ -1,0 +1,11 @@
+<customapiresponseproperty uniquename="RequestId">
+  <description default="Returns the GUID of the Approval Request associated with the operation.">
+    <label description="Returns the GUID of the Approval Request associated with the operation." languagecode="1033" />
+  </description>
+  <displayname default="Request Id">
+    <label description="Request Id" languagecode="1033" />
+  </displayname>
+  <iscustomizable>1</iscustomizable>
+  <name>Request Id</name>
+  <type>12</type>
+</customapiresponseproperty>

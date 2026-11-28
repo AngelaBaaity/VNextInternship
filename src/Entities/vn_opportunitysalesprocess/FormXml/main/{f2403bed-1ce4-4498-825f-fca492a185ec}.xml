@@ -1,0 +1,165 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{f2403bed-1ce4-4498-825f-fca492a185ec}</formid>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab verticallayout="true" id="{cd2e9ec0-ff02-427f-bdb7-29edbb5d7641}" name="StageStep3" locklevel="0" expanded="true" visible="false" labelid="{b938d39e-7ba9-4b59-a10f-b2be6dee44a2}">
+          <labels>
+            <label description="Qualify (10%)" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showbar="false" columns="1" id="{dd8fcedf-ea08-d870-1dbd-c5ca49046a90}" name="StageStep3_section1" labelid="{45260917-dd9f-4e96-b122-3a6c2b987dc6}">
+                  <labels>
+                    <label description="Qualify (10%)" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{81a33c96-9840-4ffe-8be2-eaaadcdf8c6a}" showlabel="true" visible="true" labelid="{4f0e2b4a-24a6-4255-abc5-1a63bcc155b9}">
+                        <labels>
+                          <label description="Decision Maker" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_vn_opportunity_vn_opportunitysalesprocess:vn_decisionmaker" classid="{4273edbd-ac1d-40d3-9fb2-095c621b552d}" datafieldname="vn_decisionmaker" disabled="false" relationship="bpf_vn_opportunity_vn_opportunitysalesprocess" isrequired="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{6bf4db42-5347-4acb-946f-5d2abd9bc1dd}" showlabel="true" visible="true" labelid="{03b65931-1882-46d0-82de-04e862f72ed9}">
+                        <labels>
+                          <label description="Business Need" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_vn_opportunity_vn_opportunitysalesprocess:vn_need" classid="{4273edbd-ac1d-40d3-9fb2-095c621b552d}" datafieldname="vn_need" disabled="false" relationship="bpf_vn_opportunity_vn_opportunitysalesprocess" isrequired="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{c8abe845-f19f-420c-bf63-0aeb7c342756}" showlabel="true" visible="true" labelid="{a456276d-3f63-423a-8ccd-71b13aa0e82b}">
+                        <labels>
+                          <label description="Next Step" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_vn_opportunity_vn_opportunitysalesprocess:vn_nextstep" classid="{4273edbd-ac1d-40d3-9fb2-095c621b552d}" datafieldname="vn_nextstep" disabled="false" relationship="bpf_vn_opportunity_vn_opportunitysalesprocess" isrequired="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{43a4f886-0354-43fb-971e-79f7e4482018}" showlabel="true" visible="true" labelid="{77279d9e-5a94-4ad6-870c-36e71995d6bd}">
+                        <labels>
+                          <label description="Primary Contact" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_vn_opportunity_vn_opportunitysalesprocess:vn_primarycontact" classid="{270bd3db-d9af-4782-9025-509e298dec0a}" datafieldname="vn_primarycontact" relationship="bpf_vn_opportunity_vn_opportunitysalesprocess" isrequired="false" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab verticallayout="true" id="{f1a417d1-7802-404a-8d79-2d68642b3196}" name="StageStep13" locklevel="0" expanded="true" visible="false" labelid="{f35dc476-c396-4607-8624-5ab8d0e1b792}">
+          <labels>
+            <label description="Develop (30%)" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showbar="false" columns="1" id="{79306acb-f55c-1197-243c-26b11137e244}" name="StageStep13_section1" labelid="{a2b24da0-86bf-489c-b7fa-1a1fc74497a1}">
+                  <labels>
+                    <label description="Develop (30%)" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{99a98c21-f4a5-46d7-a262-e4e92eb40e67}" showlabel="true" visible="true" labelid="{c1b663f1-88f3-482c-91bf-7426703bd22f}">
+                        <labels>
+                          <label description="Proposal Summary" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_vn_opportunity_vn_opportunitysalesprocess:vn_proposalsummary" classid="{4273edbd-ac1d-40d3-9fb2-095c621b552d}" datafieldname="vn_proposalsummary" disabled="false" relationship="bpf_vn_opportunity_vn_opportunitysalesprocess" isrequired="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{a40bbab4-c42d-479d-99a6-d2f92900ab03}" showlabel="true" visible="true" labelid="{ef3079dc-70a9-4738-b3fb-25cb93926782}">
+                        <labels>
+                          <label description="Positive Total" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_vn_opportunity_vn_opportunitysalesprocess:vn_total" classid="{533b9e00-756b-4312-95a0-dc888637ac78}" datafieldname="vn_total" relationship="bpf_vn_opportunity_vn_opportunitysalesprocess" isrequired="true" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab verticallayout="true" id="{b63b3079-6b09-4b13-a977-e70bedd91465}" name="StageStep19" locklevel="0" expanded="true" visible="false" labelid="{ecc4dffd-bb16-4912-bce6-58f936bb837c}">
+          <labels>
+            <label description="Propose (60%)" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showbar="false" columns="1" id="{e16d0308-f17b-84c9-c1f0-785003c1397d}" name="StageStep19_section1" labelid="{257cf936-aade-49eb-b30e-7a4f1d75c372}">
+                  <labels>
+                    <label description="Propose (60%)" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{d03b87d3-04ad-433e-905d-c9d8ce1882f1}" showlabel="true" visible="true" labelid="{69efa9ad-bc20-4f27-b044-2c201c0cfcee}">
+                        <labels>
+                          <label description="Expected Close Date" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_vn_opportunity_vn_opportunitysalesprocess:vn_expectedclosedate" classid="{5b773807-9fb2-42db-97c3-7a91eff8adff}" datafieldname="vn_expectedclosedate" disabled="false" relationship="bpf_vn_opportunity_vn_opportunitysalesprocess" isrequired="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{8abbfc55-7557-4648-9ae0-cf50e85f303f}" showlabel="true" visible="true" labelid="{f78d020c-1c5c-48c8-8a01-0ba599832fd2}">
+                        <labels>
+                          <label description="Next Step" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_vn_opportunity_vn_opportunitysalesprocess:vn_nextstep" classid="{4273edbd-ac1d-40d3-9fb2-095c621b552d}" datafieldname="vn_nextstep" disabled="false" relationship="bpf_vn_opportunity_vn_opportunitysalesprocess" isrequired="true" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab verticallayout="true" id="{488cef8b-7070-4db3-9eef-d16d0e3168d6}" name="StageStep25" locklevel="0" expanded="true" visible="false" labelid="{9fefa506-7624-4acf-82e8-a1b5737399e0}">
+          <labels>
+            <label description="Close (90%) " languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showbar="false" columns="1" id="{9441227a-0715-afbb-a86b-3bb7de13df70}" name="StageStep25_section1" labelid="{8c57ab14-f971-47ae-827f-03783b87c1d7}">
+                  <labels>
+                    <label description="Close (90%) " languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{a579eb0d-2ed3-4c23-87d7-cd4c78dd8025}" showlabel="true" visible="true" labelid="{a2a25c31-7413-46c2-a6b2-7f28361db61f}">
+                        <labels>
+                          <label description="Close Comments " languagecode="1033" />
+                        </labels>
+                        <control id="bpf_vn_opportunity_vn_opportunitysalesprocess:vn_closecomments" classid="{4273edbd-ac1d-40d3-9fb2-095c621b552d}" datafieldname="vn_closecomments" disabled="false" relationship="bpf_vn_opportunity_vn_opportunitysalesprocess" isrequired="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Information" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="A form for this entity." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

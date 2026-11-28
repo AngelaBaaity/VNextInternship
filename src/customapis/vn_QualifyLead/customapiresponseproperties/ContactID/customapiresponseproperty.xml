@@ -1,0 +1,11 @@
+<customapiresponseproperty uniquename="ContactID">
+  <description default="ID of the reused or newly created Contact.">
+    <label description="ID of the reused or newly created Contact." languagecode="1033" />
+  </description>
+  <displayname default="Contact ID">
+    <label description="Contact ID" languagecode="1033" />
+  </displayname>
+  <iscustomizable>1</iscustomizable>
+  <name>Contact ID</name>
+  <type>12</type>
+</customapiresponseproperty>

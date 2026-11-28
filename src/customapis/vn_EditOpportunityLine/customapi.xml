@@ -1,0 +1,16 @@
+<customapi uniquename="vn_EditOpportunityLine">
+  <allowedcustomprocessingsteptype>0</allowedcustomprocessingsteptype>
+  <bindingtype>1</bindingtype>
+  <boundentitylogicalname>vn_opportunity</boundentitylogicalname>
+  <description default="Add or remove an Opportunity Line, recalculate authoritative totals and invalidate the current approval when the commercial scope changes.">
+    <label description="Add or remove an Opportunity Line, recalculate authoritative totals and invalidate the current approval when the commercial scope changes." languagecode="1033" />
+  </description>
+  <displayname default="Edit Opportunity Line">
+    <label description="Edit Opportunity Line" languagecode="1033" />
+  </displayname>
+  <iscustomizable>1</iscustomizable>
+  <isfunction>0</isfunction>
+  <isprivate>0</isprivate>
+  <name>Edit Opportunity Line</name>
+  <workflowsdkstepenabled>0</workflowsdkstepenabled>
+</customapi>

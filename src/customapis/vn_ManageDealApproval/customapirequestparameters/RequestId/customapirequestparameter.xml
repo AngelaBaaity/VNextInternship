@@ -1,0 +1,12 @@
+<customapirequestparameter uniquename="RequestId">
+  <description default="Identifies the current Approval Request for RecordDecision or Cancel.">
+    <label description="Identifies the current Approval Request for RecordDecision or Cancel." languagecode="1033" />
+  </description>
+  <displayname default="Request Id">
+    <label description="Request Id" languagecode="1033" />
+  </displayname>
+  <iscustomizable>1</iscustomizable>
+  <isoptional>1</isoptional>
+  <name>Request Id</name>
+  <type>12</type>
+</customapirequestparameter>

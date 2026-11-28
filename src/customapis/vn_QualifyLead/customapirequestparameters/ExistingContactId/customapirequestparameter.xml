@@ -1,0 +1,12 @@
+<customapirequestparameter uniquename="ExistingContactId">
+  <description default="The ID of an explicitly selected existing native Contact to reuse during Lead qualification. When provided, the Contact must exist, be active, accessible to the caller, and belong to the Account specified by ExistingAccountId.">
+    <label description="The ID of an explicitly selected existing native Contact to reuse during Lead qualification. When provided, the Contact must exist, be active, accessible to the caller, and belong to the Account specified by ExistingAccountId." languagecode="1033" />
+  </description>
+  <displayname default="Existing Contact ID">
+    <label description="Existing Contact ID" languagecode="1033" />
+  </displayname>
+  <iscustomizable>1</iscustomizable>
+  <isoptional>1</isoptional>
+  <name>Existing Contact ID</name>
+  <type>12</type>
+</customapirequestparameter>

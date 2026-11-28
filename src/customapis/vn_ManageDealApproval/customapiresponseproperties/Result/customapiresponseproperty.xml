@@ -1,0 +1,11 @@
+<customapiresponseproperty uniquename="Result">
+  <description default="Returns the stored Approval Request result choice value">
+    <label description="Returns the stored Approval Request result choice value" languagecode="1033" />
+  </description>
+  <displayname default="Result">
+    <label description="Result" languagecode="1033" />
+  </displayname>
+  <iscustomizable>1</iscustomizable>
+  <name>Result</name>
+  <type>7</type>
+</customapiresponseproperty>

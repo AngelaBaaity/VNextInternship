@@ -1,0 +1,11 @@
+<customapiresponseproperty uniquename="CorrelationId">
+  <description default="Returns the correlation identifier used for operation tracing and troubleshooting.">
+    <label description="Returns the correlation identifier used for operation tracing and troubleshooting." languagecode="1033" />
+  </description>
+  <displayname default="Correlation Id">
+    <label description="Correlation Id" languagecode="1033" />
+  </displayname>
+  <iscustomizable>1</iscustomizable>
+  <name>Correlation Id</name>
+  <type>10</type>
+</customapiresponseproperty>

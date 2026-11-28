@@ -1,0 +1,16 @@
+<customapi uniquename="vn_TransitionOpportunity">
+  <allowedcustomprocessingsteptype>0</allowedcustomprocessingsteptype>
+  <bindingtype>1</bindingtype>
+  <boundentitylogicalname>vn_opportunity</boundentitylogicalname>
+  <description default="Transition an Open Opportunity to its next adjacent stage or close it as Won or Lost.">
+    <label description="Transition an Open Opportunity to its next adjacent stage or close it as Won or Lost." languagecode="1033" />
+  </description>
+  <displayname default="Transition Opportunity">
+    <label description="Transition Opportunity" languagecode="1033" />
+  </displayname>
+  <iscustomizable>1</iscustomizable>
+  <isfunction>0</isfunction>
+  <isprivate>0</isprivate>
+  <name>Transition Opportunity</name>
+  <workflowsdkstepenabled>0</workflowsdkstepenabled>
+</customapi>

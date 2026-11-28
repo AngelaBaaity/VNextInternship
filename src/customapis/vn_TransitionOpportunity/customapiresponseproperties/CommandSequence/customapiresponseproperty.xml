@@ -1,0 +1,11 @@
+<customapiresponseproperty uniquename="CommandSequence">
+  <description default="Returns the resulting Opportunity command sequence after the operation.">
+    <label description="Returns the resulting Opportunity command sequence after the operation." languagecode="1033" />
+  </description>
+  <displayname default="Command Sequence">
+    <label description="Command Sequence" languagecode="1033" />
+  </displayname>
+  <iscustomizable>1</iscustomizable>
+  <name>Command Sequence</name>
+  <type>7</type>
+</customapiresponseproperty>

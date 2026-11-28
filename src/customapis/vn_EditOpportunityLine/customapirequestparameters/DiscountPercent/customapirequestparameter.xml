@@ -1,0 +1,12 @@
+<customapirequestparameter uniquename="DiscountPercent">
+  <description default="Specifies the Line discount percentage between 0 and 30 with a maximum of two decimal places.">
+    <label description="Specifies the Line discount percentage between 0 and 30 with a maximum of two decimal places." languagecode="1033" />
+  </description>
+  <displayname default="Discount Percent">
+    <label description="Discount Percent" languagecode="1033" />
+  </displayname>
+  <iscustomizable>1</iscustomizable>
+  <isoptional>1</isoptional>
+  <name>Discount Percent</name>
+  <type>2</type>
+</customapirequestparameter>

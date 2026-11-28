@@ -1,0 +1,16 @@
+<customapi uniquename="vn_ManageDealApproval">
+  <allowedcustomprocessingsteptype>0</allowedcustomprocessingsteptype>
+  <bindingtype>1</bindingtype>
+  <boundentitylogicalname>vn_opportunity</boundentitylogicalname>
+  <description default="Submit an eligible Opportunity for approval, record a verified Manager decision or cancel a current Pending Approval Request.">
+    <label description="Submit an eligible Opportunity for approval, record a verified Manager decision or cancel a current Pending Approval Request." languagecode="1033" />
+  </description>
+  <displayname default="Manage Deal Approval">
+    <label description="Manage Deal Approval" languagecode="1033" />
+  </displayname>
+  <iscustomizable>1</iscustomizable>
+  <isfunction>0</isfunction>
+  <isprivate>0</isprivate>
+  <name>Manage Deal Approval</name>
+  <workflowsdkstepenabled>0</workflowsdkstepenabled>
+</customapi>

@@ -1,0 +1,11 @@
+<customapiresponseproperty uniquename="Total">
+  <description default="Returns the authoritative Opportunity Total after the operation.">
+    <label description="Returns the authoritative Opportunity Total after the operation." languagecode="1033" />
+  </description>
+  <displayname default="Total">
+    <label description="Total" languagecode="1033" />
+  </displayname>
+  <iscustomizable>1</iscustomizable>
+  <name>Total</name>
+  <type>2</type>
+</customapiresponseproperty>
