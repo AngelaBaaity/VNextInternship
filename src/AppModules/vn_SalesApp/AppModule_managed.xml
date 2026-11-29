@@ -59,6 +59,15 @@
   <LocalizedNames>
     <LocalizedName description="Sales App" languagecode="1033" />
   </LocalizedNames>
+  <appelements>
+    <appelement uniquename="vn_vn_SalesApp_canvasappid_vn_salesappdefaultcommandlibrary_dcad1">
+      <canvasappid>
+        <name>vn_salesappdefaultcommandlibrary_dcad1</name>
+      </canvasappid>
+      <iscustomizable>1</iscustomizable>
+      <name>vn_vn_SalesApp_canvasappid_vn_salesappdefaultcommandlibrary_dcad1</name>
+    </appelement>
+  </appelements>
   <appsettings>
     <appsetting settingdefinitionid.uniquename="AppChannel">
       <iscustomizable>1</iscustomizable>

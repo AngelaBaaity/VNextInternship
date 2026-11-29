@@ -20,6 +20,14 @@
                   </labels>
                   <rows>
                     <row>
+                      <cell id="{E9F4550C-D872-4B01-BD3B-DC5B93DE6CAF}" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Topic" languagecode="1033" />
+                        </labels>
+                        <control id="header_vn_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="vn_name" />
+                      </cell>
+                    </row>
+                    <row>
                       <cell id="{ccb033f6-06e4-4c69-b50a-9d2a8bc1da8c}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
                           <label description="Need" languagecode="1033" />
@@ -119,6 +127,14 @@
                         <control id="vn_email" classid="{ADA2203E-B4CD-49BE-9DDF-234642B43B52}" datafieldname="vn_email" disabled="false" />
                       </cell>
                     </row>
+                    <row>
+                      <cell id="{b3aa0ac8-899f-4bb3-a873-380ae3ce2300}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Status Reason" languagecode="1033" />
+                        </labels>
+                        <control id="statuscode" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="statuscode" disabled="true" />
+                      </cell>
+                    </row>
                   </rows>
                 </section>
               </sections>
@@ -137,11 +153,11 @@
                         </labels>
                         <control id="vn_account" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="vn_account" disabled="true" />
                       </cell>
-                      <cell id="{97ac3e07-b4df-4ec9-8841-f8c143a1653c}" locklevel="0" colspan="1" rowspan="1">
+                      <cell id="{5319554c-3c00-44a9-9a4e-dda00b4b77bf}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="Disqualification Reason " languagecode="1033" />
+                          <label description="Opportunity" languagecode="1033" />
                         </labels>
-                        <control id="vn_disqualificationreason" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="vn_disqualificationreason" disabled="false" />
+                        <control id="vn_opportunity" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="vn_opportunity" disabled="true" />
                       </cell>
                     </row>
                     <row>
@@ -151,6 +167,19 @@
                         </labels>
                         <control id="vn_contact" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="vn_contact" disabled="true" />
                       </cell>
+                      <cell id="{97ac3e07-b4df-4ec9-8841-f8c143a1653c}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Disqualification Reason " languagecode="1033" />
+                        </labels>
+                        <control id="vn_disqualificationreason" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="vn_disqualificationreason" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell locklevel="0" id="{049e6c94-5278-48e0-864e-22ee4d41eced}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
                       <cell id="{3a7a552b-2e39-44ca-a027-c408ba580be7}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
                           <label description="Disqualified on" languagecode="1033" />
@@ -159,11 +188,11 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{ee026125-af91-4663-9768-47e1dc9f7483}" locklevel="0" colspan="1" rowspan="1">
+                      <cell id="{dfc045d8-3686-4e69-b0d6-8902739f583a}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="Opportunity" languagecode="1033" />
+                          <label description="Qualified on" languagecode="1033" />
                         </labels>
-                        <control id="vn_opportunity" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="vn_opportunity" disabled="true" />
+                        <control id="vn_qualifiedon" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="vn_qualifiedon" disabled="true" />
                       </cell>
                       <cell id="{e9e6e645-0cfa-4deb-8fe4-817c637c1099}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
@@ -173,11 +202,10 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{dfc045d8-3686-4e69-b0d6-8902739f583a}" locklevel="0" colspan="1" rowspan="1">
+                      <cell locklevel="0" id="{c43fdf90-85e2-4e2a-8209-44f51c3abec4}">
                         <labels>
-                          <label description="Qualified on" languagecode="1033" />
+                          <label description="" languagecode="1033" />
                         </labels>
-                        <control id="vn_qualifiedon" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="vn_qualifiedon" disabled="true" />
                       </cell>
                       <cell id="{6c30cd56-d9d2-41be-8be0-f465a3f2d2f6}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
@@ -248,11 +276,10 @@
               </labels>
               <control id="header_statecode" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="statecode" disabled="false" />
             </cell>
-            <cell id="{E9F4550C-D872-4B01-BD3B-DC5B93DE6CAF}" colspan="1" rowspan="1">
+            <cell locklevel="0" id="{20b1d5ff-fa2d-44d5-8390-f2345fde57c5}">
               <labels>
-                <label description="Topic" languagecode="1033" />
+                <label description="" languagecode="1033" />
               </labels>
-              <control id="header_vn_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="vn_name" />
             </cell>
             <cell id="{d7a89da9-dbe0-4ce8-baf1-08a563206723}" locklevel="0" colspan="1" rowspan="1">
               <labels>

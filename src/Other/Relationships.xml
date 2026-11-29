@@ -75,7 +75,7 @@
   <EntityRelationship Name="vn_lead_account_account" />
   <EntityRelationship Name="vn_lead_contact_contact" />
   <EntityRelationship Name="vn_lead_duplicateof_vn_lead" />
-  <EntityRelationship Name="vn_lead_opportunity_new_opportunity" />
+  <EntityRelationship Name="vn_lead_Opportunity_vn_opportunity" />
   <EntityRelationship Name="vn_opportunity_CurrentApproval_vn_approvalrequest" />
   <EntityRelationship Name="vn_opportunity_OriginatingLead_vn_lead" />
   <EntityRelationship Name="vn_opportunityline_Opportunity_vn_opportunity" />

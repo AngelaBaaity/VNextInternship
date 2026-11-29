@@ -1,12 +1,12 @@
 <customapirequestparameter uniquename="ExistingAccountId">
-  <description default="When provided, the Account must exist, be active, accessible to the caller, and satisfy the required parent and authorization rules.">
-    <label description="When provided, the Account must exist, be active, accessible to the caller, and satisfy the required parent and authorization rules." languagecode="1033" />
+  <description default="ExistingAccountId">
+    <label description="ExistingAccountId" languagecode="1033" />
   </description>
-  <displayname default="Existing Account ID">
-    <label description="Existing Account ID" languagecode="1033" />
+  <displayname default="Existing Account Id">
+    <label description="Existing Account Id" languagecode="1033" />
   </displayname>
   <iscustomizable>1</iscustomizable>
   <isoptional>1</isoptional>
-  <name>Existing Account ID</name>
+  <name>ExistingAccountId</name>
   <type>12</type>
 </customapirequestparameter>

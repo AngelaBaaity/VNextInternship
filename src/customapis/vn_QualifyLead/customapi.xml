@@ -12,5 +12,8 @@
   <isfunction>0</isfunction>
   <isprivate>0</isprivate>
   <name>Qualify Lead</name>
+  <plugintypeid>
+    <plugintypeexportkey>f2662904-c081-4edc-901f-c4d2b1695808</plugintypeexportkey>
+  </plugintypeid>
   <workflowsdkstepenabled>0</workflowsdkstepenabled>
 </customapi>

@@ -1,0 +1,331 @@
+var VNEXT = window.VNEXT || {};
+VNEXT.Lead = VNEXT.Lead || {};
+
+(function (ns) {
+  "use strict";
+
+  const LEAD_STATE_ACTIVE = 0;
+  const LEAD_STATUS_NEW = 100000000;
+  const LEAD_STATUS_CONTACTED = 100000001;
+
+  function cleanGuid(raw) {
+    if (!raw) return null;
+    const cleaned = String(raw).replace(/[{}]/g, "").trim();
+    const guidRegex =
+      /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/;
+    return guidRegex.test(cleaned) ? cleaned.toLowerCase() : null;
+  }
+
+  function formatDateInput(dateObj) {
+    return dateObj.toISOString().slice(0, 10);
+  }
+
+  ns.onMarkContactedClick = async function (primaryControl) {
+    const formContext = primaryControl;
+    if (!formContext || !formContext.data || !formContext.data.entity) {
+      return;
+    }
+
+    const leadId = cleanGuid(formContext.data.entity.getId());
+    if (!leadId) {
+      await Xrm.Navigation.openAlertDialog({
+        text: "Save the Lead record before marking it as Contacted.",
+      });
+      return;
+    }
+
+    const stateAttr = formContext.getAttribute("statecode");
+    const statusAttr = formContext.getAttribute("statuscode");
+
+    if (stateAttr && stateAttr.getValue() !== LEAD_STATE_ACTIVE) {
+      await Xrm.Navigation.openAlertDialog({
+        text: "Only active Leads can be marked as Contacted.",
+      });
+      return;
+    }
+    if (statusAttr && statusAttr.getValue() === LEAD_STATUS_CONTACTED) {
+      await Xrm.Navigation.openAlertDialog({
+        text: "This Lead is already in Contacted status.",
+      });
+      return;
+    }
+    if (statusAttr && statusAttr.getValue() !== LEAD_STATUS_NEW) {
+      await Xrm.Navigation.openAlertDialog({
+        text: "Only Leads in New status can be marked as Contacted.",
+      });
+      return;
+    }
+
+    if (formContext.data.entity.getIsDirty()) {
+      try {
+        await formContext.data.save();
+      } catch (saveErr) {
+        await Xrm.Navigation.openAlertDialog({
+          title: "Save Required",
+          text: "Please complete required fields and save the Lead before marking it Contacted.",
+        });
+        return;
+      }
+    }
+
+    Xrm.Utility.showProgressIndicator("Updating Lead status to Contacted...");
+
+    try {
+      await Xrm.WebApi.updateRecord("vn_lead", leadId, {
+        statuscode: LEAD_STATUS_CONTACTED,
+      });
+
+      Xrm.Utility.closeProgressIndicator();
+      await formContext.data.refresh(false);
+    } catch (err) {
+      Xrm.Utility.closeProgressIndicator();
+      await Xrm.Navigation.openAlertDialog({
+        title: "Unable to Mark Contacted",
+        text:
+          err?.message || "An error occurred while updating the Lead status.",
+      });
+    }
+  };
+
+  ns.onQualifyClick = async function (primaryControl) {
+    const formContext = primaryControl;
+    if (!formContext || !formContext.data || !formContext.data.entity) {
+      return;
+    }
+
+    const leadId = cleanGuid(formContext.data.entity.getId());
+    if (!leadId) {
+      await Xrm.Navigation.openAlertDialog({
+        text: "Save the Lead record before qualifying.",
+      });
+      return;
+    }
+
+    const stateAttr = formContext.getAttribute("statecode");
+    const statusAttr = formContext.getAttribute("statuscode");
+    if (
+      (stateAttr && stateAttr.getValue() !== LEAD_STATE_ACTIVE) ||
+      (statusAttr && statusAttr.getValue() !== LEAD_STATUS_CONTACTED)
+    ) {
+      await Xrm.Navigation.openAlertDialog({
+        text: "Only active Leads in Contacted status can be qualified.",
+      });
+      return;
+    }
+
+    if (formContext.data.entity.getIsDirty()) {
+      try {
+        await formContext.data.save();
+      } catch (saveErr) {
+        await Xrm.Navigation.openAlertDialog({
+          title: "Save Required",
+          text: "Please fix validation errors and save the Lead before qualifying.",
+        });
+        return;
+      }
+    }
+
+    const clientUrl = Xrm.Utility.getGlobalContext().getClientUrl();
+    const apiBase = `${clientUrl}/api/data/v9.2`;
+
+    let leadData;
+    try {
+      const leadRes = await fetch(
+        `${apiBase}/vn_leads(${leadId})?$select=vn_leadid,statecode,statuscode`,
+        {
+          headers: {
+            Accept: "application/json",
+            "OData-MaxVersion": "4.0",
+            "OData-Version": "4.0",
+          },
+        },
+      );
+
+      if (!leadRes.ok) {
+        throw new Error("Unable to retrieve current Lead version.");
+      }
+      leadData = await leadRes.json();
+    } catch (fetchErr) {
+      await Xrm.Navigation.openAlertDialog({
+        title: "Qualification Error",
+        text: fetchErr?.message || "Unable to verify Lead status.",
+      });
+      return;
+    }
+
+    if (
+      leadData.statecode !== LEAD_STATE_ACTIVE ||
+      leadData.statuscode !== LEAD_STATUS_CONTACTED
+    ) {
+      await Xrm.Navigation.openAlertDialog({
+        text: "Only active Leads in Contacted status can be qualified.",
+      });
+      return;
+    }
+
+    const versionMatch = /^W\/"(\d+)"$/.exec(leadData["@odata.etag"] || "");
+    if (!versionMatch) {
+      await Xrm.Navigation.openAlertDialog({
+        text: "Could not read the Lead version. Refresh the Lead and try again.",
+      });
+      return;
+    }
+    const expectedRowVersion = versionMatch[1];
+
+    const companyName =
+      formContext.getAttribute("vn_companyname")?.getValue() || "New Account";
+    const defaultOppName = `${companyName} - Opportunity`;
+
+    const buyingTarget = formContext
+      .getAttribute("vn_buyingtargetdate")
+      ?.getValue();
+    const defaultCloseDate =
+      buyingTarget instanceof Date
+        ? formatDateInput(buyingTarget)
+        : formatDateInput(new Date(Date.now() + 30 * 86400000));
+
+    const oppNameInput = window.prompt(
+      "Opportunity Name (required):",
+      defaultOppName,
+    );
+    if (oppNameInput === null) return;
+    const opportunityName = oppNameInput.trim();
+    if (!opportunityName) {
+      await Xrm.Navigation.openAlertDialog({
+        text: "Opportunity Name is required.",
+      });
+      return;
+    }
+
+    const closeDateInput = window.prompt(
+      "Expected Close Date (YYYY-MM-DD, today or later):",
+      defaultCloseDate,
+    );
+    if (closeDateInput === null) return;
+    const parsedClose = new Date(`${closeDateInput.trim()}T00:00:00Z`);
+    if (Number.isNaN(parsedClose.getTime())) {
+      await Xrm.Navigation.openAlertDialog({
+        text: "Invalid date format. Use YYYY-MM-DD.",
+      });
+      return;
+    }
+
+    let existingAccountId = null;
+    let existingContactId = null;
+
+    try {
+      if (window.confirm("Reuse an existing Account?")) {
+        const accounts = await Xrm.Utility.lookupObjects({
+          entityTypes: ["account"],
+          allowMultiSelect: false,
+          disableMru: true,
+          filters: [
+            {
+              entityLogicalName: "account",
+              filterXml:
+                '<filter><condition attribute="statecode" operator="eq" value="0" /></filter>',
+            },
+          ],
+        });
+        existingAccountId = cleanGuid(accounts?.[0]?.id);
+        if (!existingAccountId) return;
+
+        if (window.confirm("Reuse an existing Contact under this Account?")) {
+          const contacts = await Xrm.Utility.lookupObjects({
+            entityTypes: ["contact"],
+            allowMultiSelect: false,
+            disableMru: true,
+            filters: [
+              {
+                entityLogicalName: "contact",
+                filterXml:
+                  '<filter><condition attribute="statecode" operator="eq" value="0" />' +
+                  '<condition attribute="parentcustomerid" operator="eq" value="' +
+                  existingAccountId +
+                  '" /></filter>',
+              },
+            ],
+          });
+          existingContactId = cleanGuid(contacts?.[0]?.id);
+          if (!existingContactId) return;
+        }
+      }
+
+      if (!existingContactId) {
+        const message = existingAccountId
+          ? "Create a new Contact under the selected Account?"
+          : "Create a new Account and Contact from this Lead?";
+        if (!window.confirm(message)) return;
+      }
+    } catch (error) {
+      await Xrm.Navigation.openAlertDialog({
+        title: "Customer Selection Error",
+        text: error?.message || "Could not open the customer lookup.",
+      });
+      return;
+    }
+
+    Xrm.Utility.showProgressIndicator("Qualifying Lead...");
+
+    try {
+      // Omit ExistingAccountId / ExistingContactId when null so Dataverse does not coerce them to Guid.Empty
+      const payload = {
+        ExpectedRowVersion: expectedRowVersion,
+        OpportunityName: opportunityName,
+        ExpectedCloseDate: parsedClose.toISOString(),
+      };
+
+      if (existingAccountId) {
+        payload.ExistingAccountId = existingAccountId;
+      }
+      if (existingContactId) {
+        payload.ExistingContactId = existingContactId;
+      }
+
+      const actionRes = await fetch(
+        `${apiBase}/vn_leads(${leadId})/Microsoft.Dynamics.CRM.vn_QualifyLead`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json; charset=utf-8",
+            Accept: "application/json",
+            "OData-MaxVersion": "4.0",
+            "OData-Version": "4.0",
+          },
+          body: JSON.stringify(payload),
+        },
+      );
+
+      const resultBody = await actionRes.json();
+      Xrm.Utility.closeProgressIndicator();
+
+      if (!actionRes.ok) {
+        const errMsg =
+          resultBody?.error?.message || "Lead qualification failed.";
+        await Xrm.Navigation.openAlertDialog({
+          title: "Qualification Blocked",
+          text: errMsg,
+        });
+        return;
+      }
+
+      const opportunityId = cleanGuid(resultBody.OpportunityId);
+      if (opportunityId) {
+        await Xrm.Navigation.openForm({
+          entityName: "vn_opportunity",
+          entityId: opportunityId,
+        });
+      } else {
+        await formContext.data.refresh(false);
+      }
+    } catch (err) {
+      Xrm.Utility.closeProgressIndicator();
+      await Xrm.Navigation.openAlertDialog({
+        title: "Qualification Error",
+        text:
+          err?.message ||
+          "An unexpected error occurred while qualifying the Lead.",
+      });
+    }
+  };
+})(VNEXT.Lead);

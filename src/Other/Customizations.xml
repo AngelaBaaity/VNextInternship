@@ -15,6 +15,7 @@
   <AppModuleSiteMaps />
   <AppModules />
   <EntityDataProviders />
+  <CanvasApps />
   <appaction_appactionrule_classicrulesset>
     <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.Activate!vn_SalesApp!vn_opportunity!0" appactionruleid.uniquename="msdyn_Mscrm.CanWritePrimary!0">
       <iscustomizable>1</iscustomizable>

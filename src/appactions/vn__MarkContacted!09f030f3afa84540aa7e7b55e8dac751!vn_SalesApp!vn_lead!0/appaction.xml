@@ -16,10 +16,10 @@
   <isgrouptitlehidden>0</isgrouptitlehidden>
   <location>0</location>
   <name>MarkContacted!09f030f3afa84540aa7e7b55e8dac751</name>
-  <onclickeventjavascriptfunctionname>VNEXT.markContacted</onclickeventjavascriptfunctionname>
+  <onclickeventjavascriptfunctionname>VNEXT.Lead.onMarkContactedClick</onclickeventjavascriptfunctionname>
   <onclickeventjavascriptparameters>[{"type":5}]</onclickeventjavascriptparameters>
   <onclickeventjavascriptwebresourceid>
-    <webresourceid>96bd0701-43eb-f111-84ec-6045bd52ca7a</webresourceid>
+    <webresourceid>59d6693e-fbeb-f111-84ec-6045bd52ca7a</webresourceid>
   </onclickeventjavascriptwebresourceid>
   <onclickeventtype>2</onclickeventtype>
   <origin>0</origin>

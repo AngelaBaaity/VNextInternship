@@ -1,0 +1,36 @@
+<appaction uniquename="vn__Qualify!dc75c034535c4d8a993170ca67cba7e5!vn_SalesApp!vn_lead!0">
+  <appmoduleid>
+    <uniquename>vn_SalesApp</uniquename>
+  </appmoduleid>
+  <buttonlabeltext default="Qualify">
+    <label description="Qualify" languagecode="1033" />
+  </buttonlabeltext>
+  <context>1</context>
+  <contextentity>
+    <logicalname>vn_lead</logicalname>
+  </contextentity>
+  <contextvalue>vn_lead</contextvalue>
+  <hidden>0</hidden>
+  <iscustomizable>1</iscustomizable>
+  <isdisabled>0</isdisabled>
+  <isgrouptitlehidden>0</isgrouptitlehidden>
+  <location>0</location>
+  <name>Qualify!dc75c034535c4d8a993170ca67cba7e5</name>
+  <onclickeventjavascriptfunctionname>VNEXT.Lead.onQualifyClick</onclickeventjavascriptfunctionname>
+  <onclickeventjavascriptparameters>[{"type":5}]</onclickeventjavascriptparameters>
+  <onclickeventjavascriptwebresourceid>
+    <webresourceid>59d6693e-fbeb-f111-84ec-6045bd52ca7a</webresourceid>
+  </onclickeventjavascriptwebresourceid>
+  <onclickeventtype>2</onclickeventtype>
+  <origin>0</origin>
+  <sequence>100100012.5000000000</sequence>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+  <type>0</type>
+  <visibilityformulacomponentlibraryid>
+    <name>vn_salesappdefaultcommandlibrary_dcad1</name>
+  </visibilityformulacomponentlibraryid>
+  <visibilityformulacomponentname>4ee987043a63464cbf12e1b5771d2705</visibilityformulacomponentname>
+  <visibilityformulafunctionname>Visible</visibilityformulafunctionname>
+  <visibilitytype>1</visibilitytype>
+</appaction>
