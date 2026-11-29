@@ -1,0 +1,173 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{e8d0d521-d1c9-4fea-a11a-fe5501c99ade}</formid>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form headerdensity="HighWithControls">
+      <tabs>
+        <tab verticallayout="true" id="{46964F51-0CE3-4C5A-B584-1E3AB8463953}" IsUserDefined="1" name="gen">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showlabel="false" showbar="false" IsUserDefined="0" id="{85E47C17-6762-40BF-A37A-CF59096DB8DE}">
+                  <labels>
+                    <label description="General" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{03E85115-BEAC-4662-AEA3-424C696FDEF8}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="new_event_id" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="new_Event_id" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{2A1BDC4B-7BA4-4199-BB47-9E6DE0E56415}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{84bdb69d-a702-44ec-a5d2-b24942be4746}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="new_type" classid="{3ef39988-22bb-4f0b-bbbe-64b5a3748aee}" datafieldname="new_type" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{a3591cf5-1e63-42bd-bcdf-e50cf3300912}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="new_datetime" classid="{5b773807-9fb2-42db-97c3-7a91eff8adff}" datafieldname="new_datetime" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{2468bc2b-5220-40a3-9b1b-b48eebe11e27}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="new_location" classid="{3ef39988-22bb-4f0b-bbbe-64b5a3748aee}" datafieldname="new_location" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{73a4ad71-033e-4821-a7be-844aedaf9e62}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="new_organizer" classid="{270bd3db-d9af-4782-9025-509e298dec0a}" datafieldname="new_organizer" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{14cb2ec0-99e4-421b-810b-0c05e04d2717}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="statuscode" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="statuscode" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="null_section_3" id="e8605437-83c1-4e27-b59d-e9297e7189a0" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Attendees" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row />
+                    <row>
+                      <cell locklevel="0" id="{13ba740e-d794-453b-afe6-b8d885157ab7}" rowspan="4" colspan="1" auto="false">
+                        <labels>
+                          <label description="contact view" languagecode="1033" />
+                        </labels>
+                        <control indicationOfSubgrid="true" id="Subgrid_new_1" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}">
+                          <parameters>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>true</EnableChartPicker>
+                            <ChartGridMode>All</ChartGridMode>
+                            <RelationshipName>new_Event_Contact_Contact</RelationshipName>
+                            <TargetEntityType>contact</TargetEntityType>
+                            <ViewId>{00000000-0000-0000-00AA-000010001003}</ViewId>
+                            <ViewIds>{00000000-0000-0000-00AA-000010001003}</ViewIds>
+                            <VisualizationId>{E365462F-1DB9-46A8-928D-BEAB1A7A2375}</VisualizationId>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <header id="{91ffd3e2-e522-46ac-a48d-8cdb7e793c18}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{12806fdc-0f39-4338-a1da-2434106a3711}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{58439eeb-d982-4e76-bd08-02696faceb47}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{83082982-6ed4-4b63-a8ec-ec38ab9452e1}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </header>
+      <footer id="{0bab2da0-8f64-4dec-bead-e142a5abe308}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{40c58300-ad8f-4fd3-a20f-37daf5d2abe3}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{9a63a424-f0cc-4e94-9cec-a7b89c70d8aa}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{3f01df83-5b18-4323-ac8d-cc8006a9da31}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </footer>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Information" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="A form for this entity." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

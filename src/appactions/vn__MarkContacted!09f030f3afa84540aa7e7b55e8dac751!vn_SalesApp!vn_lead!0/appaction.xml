@@ -1,0 +1,31 @@
+<appaction uniquename="vn__MarkContacted!09f030f3afa84540aa7e7b55e8dac751!vn_SalesApp!vn_lead!0">
+  <appmoduleid>
+    <uniquename>vn_SalesApp</uniquename>
+  </appmoduleid>
+  <buttonlabeltext default="Mark Contacted">
+    <label description="Mark Contacted" languagecode="1033" />
+  </buttonlabeltext>
+  <context>1</context>
+  <contextentity>
+    <logicalname>vn_lead</logicalname>
+  </contextentity>
+  <contextvalue>vn_lead</contextvalue>
+  <hidden>0</hidden>
+  <iscustomizable>1</iscustomizable>
+  <isdisabled>0</isdisabled>
+  <isgrouptitlehidden>0</isgrouptitlehidden>
+  <location>0</location>
+  <name>MarkContacted!09f030f3afa84540aa7e7b55e8dac751</name>
+  <onclickeventjavascriptfunctionname>VNEXT.markContacted</onclickeventjavascriptfunctionname>
+  <onclickeventjavascriptparameters>[{"type":5}]</onclickeventjavascriptparameters>
+  <onclickeventjavascriptwebresourceid>
+    <webresourceid>96bd0701-43eb-f111-84ec-6045bd52ca7a</webresourceid>
+  </onclickeventjavascriptwebresourceid>
+  <onclickeventtype>2</onclickeventtype>
+  <origin>0</origin>
+  <sequence>100100015.0000000000</sequence>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+  <type>0</type>
+  <visibilitytype>0</visibilitytype>
+</appaction>

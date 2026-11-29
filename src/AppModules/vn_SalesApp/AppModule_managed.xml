@@ -1,0 +1,68 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<AppModule>
+  <UniqueName>vn_SalesApp</UniqueName>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <WebResourceId>953b9fac-1e5e-e611-80d6-00155ded156f</WebResourceId>
+  <OptimizedFor></OptimizedFor>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+  <FormFactor>1</FormFactor>
+  <ClientType>4</ClientType>
+  <NavigationType>0</NavigationType>
+  <AppModuleComponents>
+    <AppModuleComponent type="1" schemaName="account" />
+    <AppModuleComponent type="1" schemaName="activitypointer" />
+    <AppModuleComponent type="1" schemaName="contact" />
+    <AppModuleComponent type="1" schemaName="expiredprocess" />
+    <AppModuleComponent type="1" schemaName="knowledgearticle" />
+    <AppModuleComponent type="1" schemaName="phonecall" />
+    <AppModuleComponent type="1" schemaName="task" />
+    <AppModuleComponent type="1" schemaName="vn_approvalrequest" />
+    <AppModuleComponent type="1" schemaName="vn_lead" />
+    <AppModuleComponent type="1" schemaName="vn_opportunity" />
+    <AppModuleComponent type="1" schemaName="vn_opportunityline" />
+    <AppModuleComponent type="1" schemaName="vn_opportunitysalesprocess" />
+    <AppModuleComponent type="1" schemaName="vn_product" />
+    <AppModuleComponent type="26" id="{00000000-0000-0000-00aa-000010001002}" />
+    <AppModuleComponent type="26" id="{00000000-0000-0000-00aa-000010001004}" />
+    <AppModuleComponent type="26" id="{13c29a26-1fe5-f111-84e9-6045bd52ca7a}" />
+    <AppModuleComponent type="26" id="{74b18c69-1fe5-f111-84e9-6045bd52ca7a}" />
+    <AppModuleComponent type="26" id="{5a82b681-22e5-f111-84e9-6045bd52ca7a}" />
+    <AppModuleComponent type="26" id="{09bd4e42-26e5-f111-84e9-6045bd52ca7a}" />
+    <AppModuleComponent type="26" id="{b95bd9ec-26e5-f111-84e9-6045bd52ca7a}" />
+    <AppModuleComponent type="26" id="{b5f9ea84-27e5-f111-84e9-6045bd52ca7a}" />
+    <AppModuleComponent type="26" id="{53b47b20-28e5-f111-84e9-6045bd52ca7a}" />
+    <AppModuleComponent type="26" id="{2996a86f-2fe5-f111-84e9-6045bd52ca7a}" />
+    <AppModuleComponent type="26" id="{f6a2f891-6846-4b21-b922-712695afd65c}" />
+    <AppModuleComponent type="26" id="{b7214693-a70f-40b6-97a2-b73b78824495}" />
+    <AppModuleComponent type="26" id="{3086eab3-eeb8-42ec-93f0-c1db8b9c7064}" />
+    <AppModuleComponent type="26" id="{2b5f5a5d-2d23-4fe7-aa58-e77995368ae7}" />
+    <AppModuleComponent type="29" id="{639c67f9-f1e4-f111-84e9-6045bd52ca7a}" />
+    <AppModuleComponent type="59" id="{4fdbcc64-d88f-4337-98d8-aebe8c2641f7}" />
+    <AppModuleComponent type="60" id="{e2020734-16f7-4008-94e8-297e7c572dc1}" />
+    <AppModuleComponent type="60" id="{a91390a5-99bb-4d10-9eee-3a5c87f841f1}" />
+    <AppModuleComponent type="60" id="{fbd447da-31e5-f111-84e9-6045bd52ca7a}" />
+    <AppModuleComponent type="60" id="{78d82a45-33e5-f111-84e9-6045bd52ca7a}" />
+    <AppModuleComponent type="60" id="{ed89eb79-2bd7-467a-9c89-a2040a92d101}" />
+    <AppModuleComponent type="60" id="{09c37267-1410-4ae5-9180-a8977b9aa202}" />
+    <AppModuleComponent type="60" id="{43d560d0-a147-4d60-893c-b41c65360daf}" />
+    <AppModuleComponent type="60" id="{16654191-19ad-48ca-9e46-c4b4fbdad76f}" />
+    <AppModuleComponent type="60" id="{16951274-4556-4621-97bb-dc89af5bf1a3}" />
+    <AppModuleComponent type="60" id="{1fed44d1-ae68-4a41-bd2b-f13acac4acfa}" />
+    <AppModuleComponent type="60" id="{8448b78f-8f42-454e-8e2a-f8196b0419af}" />
+    <AppModuleComponent type="62" schemaName="vn_SalesApp" />
+  </AppModuleComponents>
+  <AppModuleRoleMaps>
+    <Role id="{627090ff-40a3-4053-8790-584edc5be201}" />
+    <Role id="{119f245c-3cc8-4b62-b31c-d1a046ced15d}" />
+  </AppModuleRoleMaps>
+  <LocalizedNames>
+    <LocalizedName description="Sales App" languagecode="1033" />
+  </LocalizedNames>
+  <appsettings>
+    <appsetting settingdefinitionid.uniquename="AppChannel">
+      <iscustomizable>1</iscustomizable>
+      <value>1</value>
+    </appsetting>
+  </appsettings>
+</AppModule>

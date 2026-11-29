@@ -1,0 +1,51 @@
+var VNEXT = VNEXT || {};
+
+VNEXT.markContacted = async function (primaryControl) {
+    const formContext = primaryControl;
+
+    try {
+        const leadId = formContext.data.entity
+            .getId().replace(/[{}]/g, "");
+
+        if (!leadId) {
+            throw new Error("Please save the Lead first.");
+        }
+
+        const nextStep = formContext
+            .getAttribute("vn_nextstep").getValue();
+
+        const followUp = formContext
+            .getAttribute("vn_nextfollowupdate").getValue();
+
+        if (!nextStep || !nextStep.trim()) {
+            throw new Error("Next Step is required.");
+        }
+
+        if (!followUp) {
+            throw new Error("Next Follow-up Date is required.");
+        }
+
+        // Save any pending form changes
+        if (formContext.data.entity.getIsDirty()) {
+            await formContext.data.save();
+        }
+
+        // Request the status transition
+        await Xrm.WebApi.updateRecord("vn_lead", leadId, {
+            statecode: 0,
+            statuscode: 100000001
+        });
+
+        await formContext.data.refresh(false);
+
+        await Xrm.Navigation.openAlertDialog({
+            text: "Lead successfully marked as Contacted."
+        });
+
+    } catch (error) {
+        await Xrm.Navigation.openAlertDialog({
+            title: "Mark Contacted failed",
+            text: error.message
+        });
+    }
+};

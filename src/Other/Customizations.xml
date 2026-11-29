@@ -10,8 +10,8 @@
   <OrganizationSettings />
   <optionsets />
   <Dashboards />
+  <WebResources />
   <CustomControls />
-  <SolutionPluginAssemblies />
   <AppModuleSiteMaps />
   <AppModules />
   <EntityDataProviders />

@@ -280,40 +280,6 @@
             <Description description="Enter the user or team who is assigned to manage the record. This field is updated every time the record is assigned to a different user." languagecode="1033" />
           </Descriptions>
         </attribute>
-        <attribute PhysicalName="PrimaryContactId" unmodified="1">
-          <Type>lookup</Type>
-          <Name>primarycontactid</Name>
-          <LogicalName>primarycontactid</LogicalName>
-          <RequiredLevel>none</RequiredLevel>
-          <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
-          <ImeMode>auto</ImeMode>
-          <ValidForUpdateApi>1</ValidForUpdateApi>
-          <ValidForReadApi>1</ValidForReadApi>
-          <ValidForCreateApi>1</ValidForCreateApi>
-          <IsCustomField>0</IsCustomField>
-          <IsAuditEnabled>1</IsAuditEnabled>
-          <IsSecured>0</IsSecured>
-          <IntroducedVersion>5.0.0.0</IntroducedVersion>
-          <SourceType>0</SourceType>
-          <IsGlobalFilterEnabled>1</IsGlobalFilterEnabled>
-          <IsSortableEnabled>1</IsSortableEnabled>
-          <IsDataSourceSecret>0</IsDataSourceSecret>
-          <AutoNumberFormat></AutoNumberFormat>
-          <IsSearchable>0</IsSearchable>
-          <IsFilterable>0</IsFilterable>
-          <IsRetrievable>1</IsRetrievable>
-          <IsLocalizable>0</IsLocalizable>
-          <LookupStyle>single</LookupStyle>
-          <LookupTypes>
-            <LookupType id="00000000-0000-0000-0000-000000000000">2</LookupType>
-          </LookupTypes>
-          <displaynames>
-            <displayname description="Primary Contact" languagecode="1033" />
-          </displaynames>
-          <Descriptions>
-            <Description description="Choose the primary contact for the account to provide quick access to contact details." languagecode="1033" />
-          </Descriptions>
-        </attribute>
         <attribute PhysicalName="StateCode">
           <Type>state</Type>
           <Name>statecode</Name>

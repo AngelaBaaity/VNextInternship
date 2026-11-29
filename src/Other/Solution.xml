@@ -7,7 +7,7 @@
     </LocalizedNames>
     <Descriptions />
     <Version>1.0.0.1</Version>
-    <Managed>0</Managed>
+    <Managed>2</Managed>
     <Publisher>
       <UniqueName>VNEXT</UniqueName>
       <LocalizedNames>
@@ -96,15 +96,11 @@
       <RootComponent type="29" id="{e96b5fb6-ade6-f111-84e9-6045bd52ca7a}" behavior="0" />
       <RootComponent type="60" id="{78d82a45-33e5-f111-84e9-6045bd52ca7a}" behavior="0" />
       <RootComponent type="60" id="{fbd447da-31e5-f111-84e9-6045bd52ca7a}" behavior="0" />
+      <RootComponent type="61" schemaName="vn_LeadCommands" behavior="0" />
       <RootComponent type="62" schemaName="vn_SalesApp" behavior="0" />
       <RootComponent type="80" schemaName="vn_SalesApp" behavior="0" />
-      <RootComponent type="91" id="{bb7163cb-b696-4ab5-bfb6-520c3701a6aa}" schemaName="VNEXT.CRM.Plugins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=276da27e3fb25de8" behavior="0" />
     </RootComponents>
     <MissingDependencies>
-      <MissingDependency>
-        <Required type="1" schemaName="activitypointer" displayName="ActivityPointer" parentSchemaName="" solution="EmailDescriptionBlobStore_XRM (1.8)" />
-        <Dependent type="1" schemaName="activitypointer" displayName="ActivityPointer" />
-      </MissingDependency>
       <MissingDependency>
         <Required type="1" schemaName="adx_externalidentity" displayName="External Identity" solution="PowerPages_RuntimeCore (1.0.2609.1)">
           <package appName="Power Pages Core Package" version="1.1.2610.280">PowerPages_Core (1.1.2610.280)</package>
@@ -124,10 +120,6 @@
         <Dependent type="1" schemaName="contact" displayName="Contact" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="1" schemaName="phonecall" displayName="PhoneCall" parentSchemaName="" solution="Active (1.0)" />
-        <Dependent type="1" schemaName="phonecall" displayName="PhoneCall" />
-      </MissingDependency>
-      <MissingDependency>
         <Required type="1" schemaName="powerpagessiteaifeedback" displayName="Power Pages Site AI Feedback" solution="PowerPages_RuntimeExtensions (1.1.2610.4)">
           <package appName="Power Pages Core Package" version="1.1.2610.280">PowerPages_Core (1.1.2610.280)</package>
         </Required>
@@ -138,14 +130,6 @@
           <package appName="Power Pages Core Package" version="1.1.2610.280">PowerPages_Core (1.1.2610.280)</package>
         </Required>
         <Dependent type="1" schemaName="contact" displayName="Contact" />
-      </MissingDependency>
-      <MissingDependency>
-        <Required type="1" schemaName="systemuser" displayName="SystemUser" parentSchemaName="" solution="msdyn_PowerAdminSettingsEmail (2.2.3602.3)" />
-        <Dependent type="1" schemaName="systemuser" displayName="SystemUser" />
-      </MissingDependency>
-      <MissingDependency>
-        <Required type="1" schemaName="task" displayName="Task" parentSchemaName="" solution="Active (1.0)" />
-        <Dependent type="1" schemaName="task" displayName="Task" />
       </MissingDependency>
       <MissingDependency>
         <Required type="10" schemaName="adx_invitation_invitecontacts" displayName="adx_invitation_invitecontacts" parentSchemaName="adx_invitation" parentDisplayName="Invitation" solution="PowerPages_RuntimeCore (1.0.2609.1)">
@@ -176,14 +160,6 @@
           <package appName="Power Pages Core Package" version="1.1.2610.280">PowerPages_Core (1.1.2610.280)</package>
         </Required>
         <Dependent type="2" schemaName="adx_identity_accessfailedcount" displayName="Access Failed Count" parentSchemaName="contact" parentDisplayName="Contact" />
-      </MissingDependency>
-      <MissingDependency>
-        <Required type="2" schemaName="primarycontactid" displayName="primarycontactid" parentSchemaName="account" solution="System (5.0)" />
-        <Dependent type="2" schemaName="primarycontactid" displayName="primarycontactid" />
-      </MissingDependency>
-      <MissingDependency>
-        <Required type="2" schemaName="regardingobjectid" displayName="regardingobjectid" parentSchemaName="phonecall" solution="System (5.0)" />
-        <Dependent type="2" schemaName="regardingobjectid" displayName="regardingobjectid" />
       </MissingDependency>
       <MissingDependency>
         <Required type="60" displayName="Task" parentDisplayName="Task" solution="msdynce_Activities (9.0.1.2033)" id="{16654191-19ad-48ca-9e46-c4b4fbdad76f}">
