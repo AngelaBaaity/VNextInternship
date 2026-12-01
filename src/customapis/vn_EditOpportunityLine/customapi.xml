@@ -12,5 +12,8 @@
   <isfunction>0</isfunction>
   <isprivate>0</isprivate>
   <name>Edit Opportunity Line</name>
+  <plugintypeid>
+    <plugintypeexportkey>489160e3-ab2d-436b-8ba0-4d6f7787b9ca</plugintypeexportkey>
+  </plugintypeid>
   <workflowsdkstepenabled>0</workflowsdkstepenabled>
 </customapi>

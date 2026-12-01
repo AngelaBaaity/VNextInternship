@@ -410,6 +410,17 @@
       <DisplayConditions Order="0" FallbackForm="true">
         <Everyone />
       </DisplayConditions>
+      <formLibraries>
+        <Library name="vn_lead_qualify" libraryUniqueId="{f03eed29-5462-4678-8848-6e15bc64527f}" />
+        <Library name="vn_BPFGuard" libraryUniqueId="{37c1ebd4-d7f7-409b-96ba-535a93d1a0db}" />
+      </formLibraries>
+      <events>
+        <event name="onload" application="false" active="false">
+          <Handlers>
+            <Handler functionName="VNEXT.BPF.onLoad" libraryName="vn_BPFGuard" handlerUniqueId="{9f2d77c0-2239-43c9-848f-ef74e0f5742d}" enabled="true" parameters="" passExecutionContext="true" />
+          </Handlers>
+        </event>
+      </events>
     </form>
     <IsCustomizable>1</IsCustomizable>
     <CanBeDeleted>1</CanBeDeleted>

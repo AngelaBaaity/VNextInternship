@@ -82,7 +82,6 @@
       <RootComponent type="1" schemaName="activitypointer" behavior="1" />
       <RootComponent type="1" schemaName="contact" behavior="0" />
       <RootComponent type="1" schemaName="new_event" behavior="0" />
-      <RootComponent type="1" schemaName="new_opportunity" behavior="0" />
       <RootComponent type="1" schemaName="phonecall" behavior="2" />
       <RootComponent type="1" schemaName="systemuser" behavior="1" />
       <RootComponent type="1" schemaName="task" behavior="2" />
@@ -93,11 +92,17 @@
       <RootComponent type="1" schemaName="vn_opportunitysalesprocess" behavior="0" />
       <RootComponent type="1" schemaName="vn_product" behavior="0" />
       <RootComponent type="29" id="{639c67f9-f1e4-f111-84e9-6045bd52ca7a}" behavior="0" />
+      <RootComponent type="29" id="{7e5ef698-8ded-f111-84ec-6045bd52ca7a}" behavior="0" />
+      <RootComponent type="29" id="{c75a5b52-8ced-f111-84ec-6045bd52ca7a}" behavior="0" />
       <RootComponent type="29" id="{e96b5fb6-ade6-f111-84e9-6045bd52ca7a}" behavior="0" />
       <RootComponent type="300" schemaName="vn_salesappdefaultcommandlibrary_dcad1" behavior="0" />
       <RootComponent type="60" id="{78d82a45-33e5-f111-84e9-6045bd52ca7a}" behavior="0" />
       <RootComponent type="60" id="{fbd447da-31e5-f111-84e9-6045bd52ca7a}" behavior="0" />
+      <RootComponent type="61" schemaName="vn_addline" behavior="0" />
+      <RootComponent type="61" schemaName="vn_advancedstage" behavior="0" />
+      <RootComponent type="61" schemaName="vn_BPFGuard" behavior="0" />
       <RootComponent type="61" schemaName="vn_lead_qualify" behavior="0" />
+      <RootComponent type="61" schemaName="vn_vn_opportunity_commands" behavior="0" />
       <RootComponent type="62" schemaName="vn_SalesApp" behavior="0" />
       <RootComponent type="80" schemaName="vn_SalesApp" behavior="0" />
     </RootComponents>
@@ -118,6 +123,10 @@
         <Required type="1" schemaName="adx_webformsession" displayName="Multistep Form Session" solution="PowerPages_RuntimeCore (1.0.2609.1)">
           <package appName="Power Pages Core Package" version="1.1.2610.280">PowerPages_Core (1.1.2610.280)</package>
         </Required>
+        <Dependent type="1" schemaName="contact" displayName="Contact" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="1" schemaName="new_opportunity" displayName="Opportunity" solution="Active" />
         <Dependent type="1" schemaName="contact" displayName="Contact" />
       </MissingDependency>
       <MissingDependency>
@@ -195,6 +204,14 @@
       <MissingDependency>
         <Required type="90" schemaName="VNEXT.CRM.Plugins.CustomAPIs.QualifyLeadPlugin, VNEXT.CRMPlugins.VNEXTCRMPlugins, Version=0.1.0.0, Culture=neutral, PublicKeyToken=2bd05962159bc00c" displayName="VNEXT.CRM.Plugins.CustomAPIs.QualifyLeadPlugin" solution="Active" id="{f2662904-c081-4edc-901f-c4d2b1695808}" />
         <Dependent type="CustomAPI" displayName="vn_QualifyLead" id.uniquename="vn_QualifyLead" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="90" schemaName="VNEXT.CRM.Plugins.EditOpportunityLinePlugin, VNEXT.CRMPlugins.VNEXTCRMPlugins, Version=0.1.0.0, Culture=neutral, PublicKeyToken=2bd05962159bc00c" displayName="VNEXT.CRM.Plugins.EditOpportunityLinePlugin" solution="Active" id="{489160e3-ab2d-436b-8ba0-4d6f7787b9ca}" />
+        <Dependent type="CustomAPI" displayName="vn_EditOpportunityLine" id.uniquename="vn_EditOpportunityLine" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="90" schemaName="VNEXT.CRM.Plugins.TransitionOpportunityPlugin, VNEXT.CRMPlugins.VNEXTCRMPlugins, Version=0.1.0.0, Culture=neutral, PublicKeyToken=2bd05962159bc00c" displayName="VNEXT.CRM.Plugins.TransitionOpportunityPlugin" solution="Active" id="{c4c92ea1-c664-4870-a938-3cd1b312a66c}" />
+        <Dependent type="CustomAPI" displayName="vn_TransitionOpportunity" id.uniquename="vn_TransitionOpportunity" />
       </MissingDependency>
       <MissingDependency>
         <Required type="appactionrule" displayName="msdyn_Mscrm.AddExisting!1" solution="msdyn_SystemAppActions (9.1.0.57)" id.uniquename="msdyn_Mscrm.AddExisting!1">
@@ -296,6 +313,12 @@
         <Required type="appactionrule" displayName="msdyn_Mscrm.AvailableOnForm!0" solution="msdyn_SystemAppActions (9.1.0.57)" id.uniquename="msdyn_Mscrm.AvailableOnForm!0">
           <package appName="PowerAppsActions Package" version="9.1.0.57">PowerAppsActions_Anchor (9.1.0.57)</package>
         </Required>
+        <Dependent type="appaction_appactionrule_classicrules" displayName="appactionid.uniquename=vn__Mscrm.Form.%7B!EntityLogicalName%7D.Save!vn_SalesApp!vn_opportunity!0,appactionruleid.uniquename=msdyn_Mscrm.AvailableOnForm!0" id.appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.Save!vn_SalesApp!vn_opportunity!0" id.appactionruleid.uniquename="msdyn_Mscrm.AvailableOnForm!0" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="appactionrule" displayName="msdyn_Mscrm.AvailableOnForm!0" solution="msdyn_SystemAppActions (9.1.0.57)" id.uniquename="msdyn_Mscrm.AvailableOnForm!0">
+          <package appName="PowerAppsActions Package" version="9.1.0.57">PowerAppsActions_Anchor (9.1.0.57)</package>
+        </Required>
         <Dependent type="appaction_appactionrule_classicrules" displayName="appactionid.uniquename=vn__Mscrm.Form.%7B!EntityLogicalName%7D.SaveAsComplete!vn_SalesApp!vn_opportunityline!0,appactionruleid.uniquename=msdyn_Mscrm.AvailableOnForm!0" id.appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.SaveAsComplete!vn_SalesApp!vn_opportunityline!0" id.appactionruleid.uniquename="msdyn_Mscrm.AvailableOnForm!0" />
       </MissingDependency>
       <MissingDependency>
@@ -314,7 +337,19 @@
         <Required type="appactionrule" displayName="msdyn_Mscrm.CanSavePrimary!0" solution="msdyn_SystemAppActions (9.1.0.57)" id.uniquename="msdyn_Mscrm.CanSavePrimary!0">
           <package appName="PowerAppsActions Package" version="9.1.0.57">PowerAppsActions_Anchor (9.1.0.57)</package>
         </Required>
+        <Dependent type="appaction_appactionrule_classicrules" displayName="appactionid.uniquename=vn__Mscrm.Form.%7B!EntityLogicalName%7D.Save!vn_SalesApp!vn_opportunity!0,appactionruleid.uniquename=msdyn_Mscrm.CanSavePrimary!0" id.appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.Save!vn_SalesApp!vn_opportunity!0" id.appactionruleid.uniquename="msdyn_Mscrm.CanSavePrimary!0" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="appactionrule" displayName="msdyn_Mscrm.CanSavePrimary!0" solution="msdyn_SystemAppActions (9.1.0.57)" id.uniquename="msdyn_Mscrm.CanSavePrimary!0">
+          <package appName="PowerAppsActions Package" version="9.1.0.57">PowerAppsActions_Anchor (9.1.0.57)</package>
+        </Required>
         <Dependent type="appaction_appactionrule_classicrules" displayName="appactionid.uniquename=vn__Mscrm.Form.%7B!EntityLogicalName%7D.SaveAsComplete!vn_SalesApp!vn_opportunityline!0,appactionruleid.uniquename=msdyn_Mscrm.CanSavePrimary!0" id.appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.SaveAsComplete!vn_SalesApp!vn_opportunityline!0" id.appactionruleid.uniquename="msdyn_Mscrm.CanSavePrimary!0" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="appactionrule" displayName="msdyn_Mscrm.CanSavePrimaryEntityType!1" solution="msdyn_SystemAppActions (9.1.0.57)" id.uniquename="msdyn_Mscrm.CanSavePrimaryEntityType!1">
+          <package appName="PowerAppsActions Package" version="9.1.0.57">PowerAppsActions_Anchor (9.1.0.57)</package>
+        </Required>
+        <Dependent type="appaction_appactionrule_classicrules" displayName="appactionid.uniquename=vn__Mscrm.Form.%7B!EntityLogicalName%7D.Save!vn_SalesApp!vn_opportunity!0,appactionruleid.uniquename=msdyn_Mscrm.CanSavePrimaryEntityType!1" id.appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.Save!vn_SalesApp!vn_opportunity!0" id.appactionruleid.uniquename="msdyn_Mscrm.CanSavePrimaryEntityType!1" />
       </MissingDependency>
       <MissingDependency>
         <Required type="appactionrule" displayName="msdyn_Mscrm.CanSavePrimaryEntityType!1" solution="msdyn_SystemAppActions (9.1.0.57)" id.uniquename="msdyn_Mscrm.CanSavePrimaryEntityType!1">
@@ -545,6 +580,12 @@
         <Dependent type="appaction_appactionrule_classicrules" displayName="appactionid.uniquename=vn__Mscrm.SubGrid.%7B!EntityLogicalName%7D.NewRecord!vn_SalesApp!vn_opportunity!2,appactionruleid.uniquename=msdyn_Mscrm.HideNewForChildEntities!1" id.appactionid.uniquename="vn__Mscrm.SubGrid.{!EntityLogicalName}.NewRecord!vn_SalesApp!vn_opportunity!2" id.appactionruleid.uniquename="msdyn_Mscrm.HideNewForChildEntities!1" />
       </MissingDependency>
       <MissingDependency>
+        <Required type="appactionrule" displayName="msdyn_Mscrm.IsAutoSaveDisable!0" solution="msdyn_SystemAppActions (9.1.0.57)" id.uniquename="msdyn_Mscrm.IsAutoSaveDisable!0">
+          <package appName="PowerAppsActions Package" version="9.1.0.57">PowerAppsActions_Anchor (9.1.0.57)</package>
+        </Required>
+        <Dependent type="appaction_appactionrule_classicrules" displayName="appactionid.uniquename=vn__Mscrm.Form.%7B!EntityLogicalName%7D.Save!vn_SalesApp!vn_opportunity!0,appactionruleid.uniquename=msdyn_Mscrm.IsAutoSaveDisable!0" id.appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.Save!vn_SalesApp!vn_opportunity!0" id.appactionruleid.uniquename="msdyn_Mscrm.IsAutoSaveDisable!0" />
+      </MissingDependency>
+      <MissingDependency>
         <Required type="appactionrule" displayName="msdyn_Mscrm.IsBPFEntityCustomizationFeatureEnabled!1" solution="msdyn_SystemAppActions (9.1.0.57)" id.uniquename="msdyn_Mscrm.IsBPFEntityCustomizationFeatureEnabled!1">
           <package appName="PowerAppsActions Package" version="9.1.0.57">PowerAppsActions_Anchor (9.1.0.57)</package>
         </Required>
@@ -603,6 +644,12 @@
           <package appName="PowerAppsActions Package" version="9.1.0.57">PowerAppsActions_Anchor (9.1.0.57)</package>
         </Required>
         <Dependent type="appaction_appactionrule_classicrules" displayName="appactionid.uniquename=vn__Mscrm.Form.%7B!EntityLogicalName%7D.NewRecordForBPFEntity!vn_SalesApp!vn_opportunityline!0,appactionruleid.uniquename=msdyn_Mscrm.IsEntityAvailableForUserInMocaOffline!0" id.appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.NewRecordForBPFEntity!vn_SalesApp!vn_opportunityline!0" id.appactionruleid.uniquename="msdyn_Mscrm.IsEntityAvailableForUserInMocaOffline!0" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="appactionrule" displayName="msdyn_Mscrm.IsEntityAvailableForUserInMocaOffline!0" solution="msdyn_SystemAppActions (9.1.0.57)" id.uniquename="msdyn_Mscrm.IsEntityAvailableForUserInMocaOffline!0">
+          <package appName="PowerAppsActions Package" version="9.1.0.57">PowerAppsActions_Anchor (9.1.0.57)</package>
+        </Required>
+        <Dependent type="appaction_appactionrule_classicrules" displayName="appactionid.uniquename=vn__Mscrm.Form.%7B!EntityLogicalName%7D.Save!vn_SalesApp!vn_opportunity!0,appactionruleid.uniquename=msdyn_Mscrm.IsEntityAvailableForUserInMocaOffline!0" id.appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.Save!vn_SalesApp!vn_opportunity!0" id.appactionruleid.uniquename="msdyn_Mscrm.IsEntityAvailableForUserInMocaOffline!0" />
       </MissingDependency>
       <MissingDependency>
         <Required type="appactionrule" displayName="msdyn_Mscrm.IsEntityAvailableForUserInMocaOffline!0" solution="msdyn_SystemAppActions (9.1.0.57)" id.uniquename="msdyn_Mscrm.IsEntityAvailableForUserInMocaOffline!0">
@@ -842,6 +889,12 @@
         <Required type="appactionrule" displayName="msdyn_Mscrm.OutlookRenderTypeWeb!1" solution="msdyn_SystemAppActions (9.1.0.57)" id.uniquename="msdyn_Mscrm.OutlookRenderTypeWeb!1">
           <package appName="PowerAppsActions Package" version="9.1.0.57">PowerAppsActions_Anchor (9.1.0.57)</package>
         </Required>
+        <Dependent type="appaction_appactionrule_classicrules" displayName="appactionid.uniquename=vn__Mscrm.Form.%7B!EntityLogicalName%7D.Save!vn_SalesApp!vn_opportunity!0,appactionruleid.uniquename=msdyn_Mscrm.OutlookRenderTypeWeb!1" id.appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.Save!vn_SalesApp!vn_opportunity!0" id.appactionruleid.uniquename="msdyn_Mscrm.OutlookRenderTypeWeb!1" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="appactionrule" displayName="msdyn_Mscrm.OutlookRenderTypeWeb!1" solution="msdyn_SystemAppActions (9.1.0.57)" id.uniquename="msdyn_Mscrm.OutlookRenderTypeWeb!1">
+          <package appName="PowerAppsActions Package" version="9.1.0.57">PowerAppsActions_Anchor (9.1.0.57)</package>
+        </Required>
         <Dependent type="appaction_appactionrule_classicrules" displayName="appactionid.uniquename=vn__Mscrm.Form.%7B!EntityLogicalName%7D.SaveAsComplete!vn_SalesApp!vn_opportunityline!0,appactionruleid.uniquename=msdyn_Mscrm.OutlookRenderTypeWeb!1" id.appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.SaveAsComplete!vn_SalesApp!vn_opportunityline!0" id.appactionruleid.uniquename="msdyn_Mscrm.OutlookRenderTypeWeb!1" />
       </MissingDependency>
       <MissingDependency>
@@ -993,6 +1046,12 @@
           <package appName="PowerAppsActions Package" version="9.1.0.57">PowerAppsActions_Anchor (9.1.0.57)</package>
         </Required>
         <Dependent type="appaction_appactionrule_classicrules" displayName="appactionid.uniquename=vn__Mscrm.SubGrid.%7B!EntityLogicalName%7D.NewRecord!vn_SalesApp!vn_opportunity!2,appactionruleid.uniquename=msdyn_Mscrm.PrimaryIsNotActivityHomePageGrid!0" id.appactionid.uniquename="vn__Mscrm.SubGrid.{!EntityLogicalName}.NewRecord!vn_SalesApp!vn_opportunity!2" id.appactionruleid.uniquename="msdyn_Mscrm.PrimaryIsNotActivityHomePageGrid!0" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="appactionrule" displayName="msdyn_Mscrm.ReadPrimaryPermission!0" solution="msdyn_SystemAppActions (9.1.0.57)" id.uniquename="msdyn_Mscrm.ReadPrimaryPermission!0">
+          <package appName="PowerAppsActions Package" version="9.1.0.57">PowerAppsActions_Anchor (9.1.0.57)</package>
+        </Required>
+        <Dependent type="appaction_appactionrule_classicrules" displayName="appactionid.uniquename=vn__Mscrm.Form.%7B!EntityLogicalName%7D.Save!vn_SalesApp!vn_opportunity!0,appactionruleid.uniquename=msdyn_Mscrm.ReadPrimaryPermission!0" id.appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.Save!vn_SalesApp!vn_opportunity!0" id.appactionruleid.uniquename="msdyn_Mscrm.ReadPrimaryPermission!0" />
       </MissingDependency>
       <MissingDependency>
         <Required type="appactionrule" displayName="msdyn_Mscrm.ReadPrimaryPermission!0" solution="msdyn_SystemAppActions (9.1.0.57)" id.uniquename="msdyn_Mscrm.ReadPrimaryPermission!0">

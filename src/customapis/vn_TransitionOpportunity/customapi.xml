@@ -12,5 +12,8 @@
   <isfunction>0</isfunction>
   <isprivate>0</isprivate>
   <name>Transition Opportunity</name>
+  <plugintypeid>
+    <plugintypeexportkey>c4c92ea1-c664-4870-a938-3cd1b312a66c</plugintypeexportkey>
+  </plugintypeid>
   <workflowsdkstepenabled>0</workflowsdkstepenabled>
 </customapi>

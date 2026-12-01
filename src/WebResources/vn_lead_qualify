@@ -1,5 +1,6 @@
 var VNEXT = window.VNEXT || {};
 VNEXT.Lead = VNEXT.Lead || {};
+VNEXT.Opportunity = VNEXT.Opportunity || {};
 
 (function (ns) {
   "use strict";
@@ -329,3 +330,172 @@ VNEXT.Lead = VNEXT.Lead || {};
     }
   };
 })(VNEXT.Lead);
+
+(function (oppNs) {
+  "use strict";
+
+  const OPP_STATE_OPEN = 0;
+
+  function cleanGuid(raw) {
+    if (!raw) return null;
+    const cleaned = String(raw).replace(/[{}]/g, "").trim();
+    const guidRegex =
+      /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/;
+    return guidRegex.test(cleaned) ? cleaned.toLowerCase() : null;
+  }
+
+  // Lock Stage/Probability fields and block manual stage jumps in the BPF UI
+  oppNs.lockStageAndBpf = function (executionContext) {
+    const formContext = executionContext.getFormContext();
+    if (!formContext) return;
+
+    // Adjust field names if your Opportunity stage/probability logical names differ
+    ["vn_stage", "vn_probability", "stage", "probability"].forEach(
+      function (fieldName) {
+        const attr = formContext.getAttribute(fieldName);
+        if (attr && attr.controls) {
+          attr.controls.forEach(function (ctrl) {
+            ctrl.setDisabled(true);
+          });
+        }
+      },
+    );
+
+    if (formContext.data && formContext.data.process) {
+      formContext.data.process.addOnPreStageChange(function (stageArgs) {
+        if (stageArgs && typeof stageArgs.getPreventDefault === "function") {
+          stageArgs.getPreventDefault();
+        }
+      });
+    }
+  };
+
+  // Normal adjacent advance command: Qualify -> Develop -> Propose -> Close
+  oppNs.onAdvanceStageClick = async function (primaryControl) {
+    const formContext = primaryControl;
+    if (!formContext || !formContext.data || !formContext.data.entity) {
+      return;
+    }
+
+    const opportunityId = cleanGuid(formContext.data.entity.getId());
+    if (!opportunityId) {
+      await Xrm.Navigation.openAlertDialog({
+        text: "Save the Opportunity before advancing its stage.",
+      });
+      return;
+    }
+
+    const stateAttr = formContext.getAttribute("statecode");
+    if (stateAttr && stateAttr.getValue() !== OPP_STATE_OPEN) {
+      await Xrm.Navigation.openAlertDialog({
+        title: "Stage Change Blocked",
+        text: "Closed Opportunities cannot advance stages.",
+      });
+      return;
+    }
+
+    if (formContext.data.entity.getIsDirty()) {
+      try {
+        await formContext.data.save();
+      } catch (saveErr) {
+        await Xrm.Navigation.openAlertDialog({
+          title: "Save Required",
+          text: "Please fix validation errors and save the Opportunity before advancing.",
+        });
+        return;
+      }
+    }
+
+    const clientUrl = Xrm.Utility.getGlobalContext().getClientUrl();
+    const apiBase = `${clientUrl}/api/data/v9.2`;
+
+    let expectedRowVersion = null;
+    try {
+      const oppRes = await fetch(
+        `${apiBase}/vn_opportunities(${opportunityId})?$select=vn_opportunityid,statecode`,
+        {
+          headers: {
+            Accept: "application/json",
+            "OData-MaxVersion": "4.0",
+            "OData-Version": "4.0",
+          },
+        },
+      );
+
+      if (oppRes.ok) {
+        const oppData = await oppRes.json();
+        if (
+          oppData.statecode !== undefined &&
+          oppData.statecode !== OPP_STATE_OPEN
+        ) {
+          await Xrm.Navigation.openAlertDialog({
+            title: "Stage Change Blocked",
+            text: "Closed Opportunities cannot advance stages.",
+          });
+          return;
+        }
+        const versionMatch = /^W\/"(\d+)"$/.exec(oppData["@odata.etag"] || "");
+        if (versionMatch) {
+          expectedRowVersion = versionMatch[1];
+        }
+      }
+    } catch (_) {
+      // Server plugin remains the authoritative validator if read is skipped
+    }
+
+    Xrm.Utility.showProgressIndicator("Advancing Opportunity stage...");
+
+    try {
+    
+      const payload = expectedRowVersion
+        ? { ExpectedRowVersion: expectedRowVersion }
+        : {};
+
+      const actionRes = await fetch(
+        `${apiBase}/vn_opportunities(${opportunityId})/Microsoft.Dynamics.CRM.vn_TransitionOpportunity`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json; charset=utf-8",
+            Accept: "application/json",
+            "OData-MaxVersion": "4.0",
+            "OData-Version": "4.0",
+          },
+          body: JSON.stringify(payload),
+        },
+      );
+
+      let resultBody = null;
+      try {
+        resultBody = await actionRes.json();
+      } catch (_) {
+        resultBody = null;
+      }
+
+      Xrm.Utility.closeProgressIndicator();
+
+      if (!actionRes.ok) {
+        const errMsg =
+          resultBody?.error?.message || "Unable to advance Opportunity stage.";
+        await Xrm.Navigation.openAlertDialog({
+          title: "Stage Advance Blocked",
+          text: errMsg,
+        });
+        await formContext.data.refresh(false);
+        return;
+      }
+
+      await formContext.data.refresh(false);
+      oppNs.lockStageAndBpf({ getFormContext: () => formContext });
+    } catch (err) {
+      Xrm.Utility.closeProgressIndicator();
+      await Xrm.Navigation.openAlertDialog({
+        title: "Stage Advance Error",
+        text:
+          err?.message ||
+          "An unexpected error occurred while advancing the Opportunity stage.",
+      });
+      await formContext.data.refresh(false);
+    }
+  };
+})(VNEXT.Opportunity);

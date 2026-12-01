@@ -248,6 +248,27 @@
     <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.OpenActiveStage!vn_SalesApp!vn_opportunityline!0" appactionruleid.uniquename="msdyn_Mscrm.PrimaryEntityIsBPFEntity!1">
       <iscustomizable>1</iscustomizable>
     </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.Save!vn_SalesApp!vn_opportunity!0" appactionruleid.uniquename="msdyn_Mscrm.AvailableOnForm!0">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.Save!vn_SalesApp!vn_opportunity!0" appactionruleid.uniquename="msdyn_Mscrm.CanSavePrimary!0">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.Save!vn_SalesApp!vn_opportunity!0" appactionruleid.uniquename="msdyn_Mscrm.CanSavePrimaryEntityType!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.Save!vn_SalesApp!vn_opportunity!0" appactionruleid.uniquename="msdyn_Mscrm.IsAutoSaveDisable!0">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.Save!vn_SalesApp!vn_opportunity!0" appactionruleid.uniquename="msdyn_Mscrm.IsEntityAvailableForUserInMocaOffline!0">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.Save!vn_SalesApp!vn_opportunity!0" appactionruleid.uniquename="msdyn_Mscrm.OutlookRenderTypeWeb!1">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
+    <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.Save!vn_SalesApp!vn_opportunity!0" appactionruleid.uniquename="msdyn_Mscrm.ReadPrimaryPermission!0">
+      <iscustomizable>1</iscustomizable>
+    </appaction_appactionrule_classicrules>
     <appaction_appactionrule_classicrules appactionid.uniquename="vn__Mscrm.Form.{!EntityLogicalName}.SaveAsComplete!vn_SalesApp!vn_opportunityline!0" appactionruleid.uniquename="msdyn_Mscrm.AvailableOnForm!0">
       <iscustomizable>1</iscustomizable>
     </appaction_appactionrule_classicrules>

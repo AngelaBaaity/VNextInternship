@@ -1,0 +1,37 @@
+<appaction uniquename="vn__AdvanceStage!e36dd474810c4939b54d899e7f8e0034!vn_SalesApp!vn_opportunity!0">
+  <appmoduleid>
+    <uniquename>vn_SalesApp</uniquename>
+  </appmoduleid>
+  <buttonlabeltext default="Advance Stage">
+    <label description="Advance Stage" languagecode="1033" />
+  </buttonlabeltext>
+  <context>1</context>
+  <contextentity>
+    <logicalname>vn_opportunity</logicalname>
+  </contextentity>
+  <contextvalue>vn_opportunity</contextvalue>
+  <fonticon>Forward</fonticon>
+  <hidden>0</hidden>
+  <iscustomizable>1</iscustomizable>
+  <isdisabled>0</isdisabled>
+  <isgrouptitlehidden>0</isgrouptitlehidden>
+  <location>0</location>
+  <name>AdvanceStage!e36dd474810c4939b54d899e7f8e0034</name>
+  <onclickeventjavascriptfunctionname>VNEXT.Opportunity.onAdvanceStageClick</onclickeventjavascriptfunctionname>
+  <onclickeventjavascriptparameters>[{"type":5}]</onclickeventjavascriptparameters>
+  <onclickeventjavascriptwebresourceid>
+    <webresourceid>9df7c050-0bed-f111-84ec-6045bd52ca7a</webresourceid>
+  </onclickeventjavascriptwebresourceid>
+  <onclickeventtype>2</onclickeventtype>
+  <origin>0</origin>
+  <sequence>100100015.0000000000</sequence>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+  <type>0</type>
+  <visibilityformulacomponentlibraryid>
+    <name>vn_salesappdefaultcommandlibrary_dcad1</name>
+  </visibilityformulacomponentlibraryid>
+  <visibilityformulacomponentname>37f9541defff49c5b3bb564ece0d0217</visibilityformulacomponentname>
+  <visibilityformulafunctionname>Visible</visibilityformulafunctionname>
+  <visibilitytype>1</visibilitytype>
+</appaction>

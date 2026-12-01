@@ -1,0 +1,292 @@
+var VNEXT = VNEXT || {};
+VNEXT.OpportunityCommands = VNEXT.OpportunityCommands || (function () {
+    "use strict";
+
+    var STAGE = {
+        Qualify: 100000000,
+        Develop: 100000001,
+        Propose: 100000002,
+        Close: 100000003
+    };
+
+    var STATE = {
+        Active: 0,
+        Inactive: 1
+    };
+
+    var STATUS = {
+        Open: 127440003,
+        Won: 127440001,
+        Lost: 127440002
+    };
+
+    function getCleanId(primaryControl) {
+        var rawId = primaryControl.data.entity.getId();
+        return rawId ? rawId.replace(/[{}]/g, "") : "";
+    }
+
+    function normalizeRowVersion(etag) {
+        if (!etag || typeof etag !== "string") return "";
+        var trimmed = etag.trim();
+        if (trimmed.indexOf('W/"') === 0 && trimmed.lastIndexOf('"') === trimmed.length - 1 && trimmed.length > 4) {
+            return trimmed.slice(3, -1);
+        }
+        return trimmed.replace(/^"+|"+$/g, "");
+    }
+
+    function toUtcIsoDate(dateInput) {
+        if (!dateInput) {
+            var now = new Date();
+            return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), 0, 0, 0)).toISOString();
+        }
+        if (dateInput instanceof Date) {
+            return new Date(Date.UTC(dateInput.getUTCFullYear(), dateInput.getUTCMonth(), dateInput.getUTCDate(), 0, 0, 0)).toISOString();
+        }
+        var str = String(dateInput).trim();
+        if (/^\d{4}-\d{2}-\d{2}$/.test(str)) {
+            return str + "T00:00:00Z";
+        }
+        var parsed = new Date(str);
+        if (isNaN(parsed.getTime())) {
+            return null;
+        }
+        return new Date(Date.UTC(parsed.getUTCFullYear(), parsed.getUTCMonth(), parsed.getUTCDate(), 0, 0, 0)).toISOString();
+    }
+
+    async function showAlert(title, message) {
+        await Xrm.Navigation.openAlertDialog({
+            title: title || "Notice",
+            text: message || "An unexpected error occurred."
+        });
+    }
+
+    async function invokeTransition(primaryControl, payload) {
+        var oppId = getCleanId(primaryControl);
+        if (!oppId) {
+            await showAlert("Missing Record", "Save the Opportunity before running this command.");
+            return;
+        }
+
+        if (primaryControl.data.entity.getIsDirty()) {
+            var saved = await primaryControl.data.save();
+            if (saved === false) {
+                return;
+            }
+        }
+
+        var oppRow = await Xrm.WebApi.retrieveRecord(
+            "vn_opportunity",
+            oppId,
+            "?$select=vn_opportunityid,vn_stage,statecode,statuscode"
+        );
+
+        var rowVersion = normalizeRowVersion(oppRow["@odata.etag"]);
+        if (!rowVersion) {
+            await showAlert("Row Version Unavailable", "Refresh the record and try again.");
+            return;
+        }
+
+        var body = {
+            Command: payload.Command,
+            ExpectedRowVersion: rowVersion
+        };
+
+        if (payload.TargetStage !== undefined && payload.TargetStage !== null) {
+            body.TargetStage = payload.TargetStage;
+        }
+        if (payload.Comments !== undefined && payload.Comments !== null) {
+            body.Comments = payload.Comments;
+        }
+        if (payload.ActualCloseDate !== undefined && payload.ActualCloseDate !== null) {
+            body.ActualCloseDate = payload.ActualCloseDate;
+        }
+        if (payload.LossReason !== undefined && payload.LossReason !== null) {
+            body.LossReason = payload.LossReason;
+        }
+
+        var clientUrl = Xrm.Utility.getGlobalContext().getClientUrl();
+        var endpoint = clientUrl + "/api/data/v9.2/vn_opportunities(" + oppId + ")/Microsoft.Dynamics.CRM.vn_TransitionOpportunity";
+
+        Xrm.Utility.showProgressIndicator("Processing " + payload.Command + "...");
+        try {
+            var response = await fetch(endpoint, {
+                method: "POST",
+                headers: {
+                    "OData-MaxVersion": "4.0",
+                    "OData-Version": "4.0",
+                    "Accept": "application/json",
+                    "Content-Type": "application/json; charset=utf-8"
+                },
+                body: JSON.stringify(body)
+            });
+
+            var rawText = await response.text();
+            var parsed = null;
+            try {
+                parsed = rawText ? JSON.parse(rawText) : null;
+            } catch (e) {
+                parsed = null;
+            }
+
+            if (!response.ok) {
+                var errMsg = (parsed && parsed.error && parsed.error.message)
+                    ? parsed.error.message
+                    : ("Request failed with HTTP " + response.status);
+                await showAlert("Command Failed (" + payload.Command + ")", errMsg);
+                return;
+            }
+
+            await primaryControl.data.refresh(false);
+            var seq = parsed && parsed.CommandSequence !== undefined ? " (Seq #" + parsed.CommandSequence + ")" : "";
+            primaryControl.ui.setFormNotification(
+                "Command '" + payload.Command + "' completed" + seq + ".",
+                "INFO",
+                "vn_transition_status"
+            );
+            setTimeout(function () {
+                primaryControl.ui.clearFormNotification("vn_transition_status");
+            }, 5000);
+        } catch (err) {
+            await showAlert("Command Error", err && err.message ? err.message : String(err));
+        } finally {
+            Xrm.Utility.closeProgressIndicator();
+        }
+    }
+
+    async function advanceOpportunity(primaryControl) {
+        await invokeTransition(primaryControl, {
+            Command: "Advance"
+        });
+    }
+
+    async function closeWonOpportunity(primaryControl) {
+        var defaultDate = new Date().toISOString().slice(0, 10);
+        var dateInput = window.prompt("Actual Close Date (YYYY-MM-DD, UTC):", defaultDate);
+        if (dateInput === null) return;
+
+        var isoDate = toUtcIsoDate(dateInput);
+        if (!isoDate) {
+            await showAlert("Invalid Date", "Enter a valid date in YYYY-MM-DD format.");
+            return;
+        }
+
+        var comments = window.prompt("Closing Comments (required):", "");
+        if (comments === null) return;
+        comments = comments.trim();
+        if (!comments) {
+            await showAlert("Comments Required", "Closing comments are required to close as Won.");
+            return;
+        }
+
+        await invokeTransition(primaryControl, {
+            Command: "Won",
+            ActualCloseDate: isoDate,
+            Comments: comments
+        });
+    }
+
+    async function closeLostOpportunity(primaryControl) {
+        var reasonPrompt = window.prompt(
+            "Loss Reason code:\n" +
+            "100000000 = Price\n" +
+            "100000001 = Timing\n" +
+            "100000002 = Competitor\n" +
+            "100000003 = No Budget\n" +
+            "100000004 = No Decision\n" +
+            "100000005 = Other",
+            "100000001"
+        );
+        if (reasonPrompt === null) return;
+
+        var lossReason = parseInt(reasonPrompt.trim(), 10);
+        var validReasons = [100000000, 100000001, 100000002, 100000003, 100000004, 100000005];
+        if (validReasons.indexOf(lossReason) === -1) {
+            await showAlert("Invalid Loss Reason", "Select one of the valid Loss Reason codes (100000000–100000005).");
+            return;
+        }
+
+        var defaultDate = new Date().toISOString().slice(0, 10);
+        var dateInput = window.prompt("Actual Close Date (YYYY-MM-DD, UTC):", defaultDate);
+        if (dateInput === null) return;
+
+        var isoDate = toUtcIsoDate(dateInput);
+        if (!isoDate) {
+            await showAlert("Invalid Date", "Enter a valid date in YYYY-MM-DD format.");
+            return;
+        }
+
+        var comments = window.prompt("Closing Comments (required):", "");
+        if (comments === null) return;
+        comments = comments.trim();
+        if (!comments) {
+            await showAlert("Comments Required", "Closing comments are required to close as Lost.");
+            return;
+        }
+
+        await invokeTransition(primaryControl, {
+            Command: "Lost",
+            LossReason: lossReason,
+            ActualCloseDate: isoDate,
+            Comments: comments
+        });
+    }
+
+    function canAdvance(primaryControl) {
+        if (!primaryControl || !primaryControl.data || !primaryControl.data.entity) return false;
+        var id = getCleanId(primaryControl);
+        if (!id) return false;
+
+        var stateAttr = primaryControl.getAttribute("statecode");
+        var statusAttr = primaryControl.getAttribute("statuscode");
+        var stageAttr = primaryControl.getAttribute("vn_stage");
+
+        var stateVal = stateAttr ? stateAttr.getValue() : STATE.Active;
+        var statusVal = statusAttr ? statusAttr.getValue() : STATUS.Open;
+        var stageVal = stageAttr ? stageAttr.getValue() : null;
+
+        return stateVal === STATE.Active &&
+            statusVal === STATUS.Open &&
+            (stageVal === STAGE.Qualify || stageVal === STAGE.Develop || stageVal === STAGE.Propose);
+    }
+
+    function canCloseWon(primaryControl) {
+        if (!primaryControl || !primaryControl.data || !primaryControl.data.entity) return false;
+        var id = getCleanId(primaryControl);
+        if (!id) return false;
+
+        var stateAttr = primaryControl.getAttribute("statecode");
+        var statusAttr = primaryControl.getAttribute("statuscode");
+        var stageAttr = primaryControl.getAttribute("vn_stage");
+
+        var stateVal = stateAttr ? stateAttr.getValue() : STATE.Active;
+        var statusVal = statusAttr ? statusAttr.getValue() : STATUS.Open;
+        var stageVal = stageAttr ? stageAttr.getValue() : null;
+
+        return stateVal === STATE.Active &&
+            statusVal === STATUS.Open &&
+            stageVal === STAGE.Close;
+    }
+
+    function canCloseLost(primaryControl) {
+        if (!primaryControl || !primaryControl.data || !primaryControl.data.entity) return false;
+        var id = getCleanId(primaryControl);
+        if (!id) return false;
+
+        var stateAttr = primaryControl.getAttribute("statecode");
+        var statusAttr = primaryControl.getAttribute("statuscode");
+
+        var stateVal = stateAttr ? stateAttr.getValue() : STATE.Active;
+        var statusVal = statusAttr ? statusAttr.getValue() : STATUS.Open;
+
+        return stateVal === STATE.Active && statusVal === STATUS.Open;
+    }
+
+    return {
+        advanceOpportunity: advanceOpportunity,
+        closeWonOpportunity: closeWonOpportunity,
+        closeLostOpportunity: closeLostOpportunity,
+        canAdvance: canAdvance,
+        canCloseWon: canCloseWon,
+        canCloseLost: canCloseLost
+    };
+})();

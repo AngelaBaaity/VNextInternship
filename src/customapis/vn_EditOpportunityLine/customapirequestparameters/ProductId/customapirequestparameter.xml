@@ -1,6 +1,6 @@
 <customapirequestparameter uniquename="ProductId">
-  <description default="Identifies the active Product to be added to the Opportunity.">
-    <label description="Identifies the active Product to be added to the Opportunity." languagecode="1033" />
+  <description default="Product Id">
+    <label description="Product Id" languagecode="1033" />
   </description>
   <displayname default="Product Id">
     <label description="Product Id" languagecode="1033" />
@@ -8,5 +8,5 @@
   <iscustomizable>1</iscustomizable>
   <isoptional>1</isoptional>
   <name>Product Id</name>
-  <type>2</type>
+  <type>12</type>
 </customapirequestparameter>

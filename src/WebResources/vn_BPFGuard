@@ -1,0 +1,50 @@
+window.VNEXT = window.VNEXT || {};
+
+VNEXT.BPF = {
+
+    onLoad: function (executionContext) {
+
+        var formContext = executionContext.getFormContext();
+
+        if (!formContext.data.process) {
+            return;
+        }
+
+        // Prevent duplicate event registration
+        formContext.data.process.removeOnPreStageChange(
+            VNEXT.BPF.preventNavigation
+        );
+
+        // Register the stage navigation guard
+        formContext.data.process.addOnPreStageChange(
+            VNEXT.BPF.preventNavigation
+        );
+    },
+
+    preventNavigation: function (executionContext) {
+
+        var eventArgs = executionContext.getEventArgs();
+        var direction = eventArgs.getDirection();
+
+        // Cancel native BPF navigation
+        eventArgs.preventDefault();
+
+        if (direction === "Previous") {
+
+            Xrm.Navigation.openAlertDialog({
+                title: "Backward navigation restricted",
+                text: "Returning to a previous stage is not allowed.",
+                confirmButtonLabel: "OK"
+            });
+
+        } else {
+
+            Xrm.Navigation.openAlertDialog({
+                title: "Stage navigation restricted",
+                text: "Please use the Advance command to move to the next stage.",
+                confirmButtonLabel: "OK"
+            });
+
+        }
+    }
+};
