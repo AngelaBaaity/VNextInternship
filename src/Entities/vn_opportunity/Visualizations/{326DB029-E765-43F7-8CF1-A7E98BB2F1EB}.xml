@@ -7,7 +7,7 @@
         <fetch version="1.0" output-format="xml" mapping="logical" aggregate="true">
           <entity name="vn_opportunity">
             <attribute name="ownerid" alias="ownerid_0" groupby="true" />
-            <attribute name="vn_total" aggregate="avg" alias="vn_total_0_agg" />
+            <attribute name="vn_total" aggregate="sum" alias="vn_total_0_agg" />
           </entity>
         </fetch>
       </fetchcollection>

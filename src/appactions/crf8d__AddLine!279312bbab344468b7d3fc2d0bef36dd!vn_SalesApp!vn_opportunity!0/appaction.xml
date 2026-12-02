@@ -1,0 +1,32 @@
+<appaction uniquename="crf8d__AddLine!279312bbab344468b7d3fc2d0bef36dd!vn_SalesApp!vn_opportunity!0">
+  <appmoduleid>
+    <uniquename>vn_SalesApp</uniquename>
+  </appmoduleid>
+  <buttonlabeltext default="Add Line">
+    <label description="Add Line" languagecode="1033" />
+  </buttonlabeltext>
+  <context>1</context>
+  <contextentity>
+    <logicalname>vn_opportunity</logicalname>
+  </contextentity>
+  <contextvalue>vn_opportunity</contextvalue>
+  <fonticon>$clientsvg:AddToQueue</fonticon>
+  <hidden>0</hidden>
+  <iscustomizable>1</iscustomizable>
+  <isdisabled>0</isdisabled>
+  <isgrouptitlehidden>0</isgrouptitlehidden>
+  <location>0</location>
+  <name>AddLine!279312bbab344468b7d3fc2d0bef36dd</name>
+  <onclickeventjavascriptfunctionname>VNEXT.OpportunityLines.addLine</onclickeventjavascriptfunctionname>
+  <onclickeventjavascriptparameters>[{"type":5}]</onclickeventjavascriptparameters>
+  <onclickeventjavascriptwebresourceid>
+    <webresourceid>d553d2af-a7ed-f111-84ec-6045bd52ca7a</webresourceid>
+  </onclickeventjavascriptwebresourceid>
+  <onclickeventtype>2</onclickeventtype>
+  <origin>0</origin>
+  <sequence>100100013.1250000000</sequence>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+  <type>0</type>
+  <visibilitytype>0</visibilitytype>
+</appaction>

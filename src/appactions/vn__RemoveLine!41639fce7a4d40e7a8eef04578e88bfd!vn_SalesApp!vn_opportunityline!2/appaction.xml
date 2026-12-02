@@ -1,0 +1,32 @@
+<appaction uniquename="vn__RemoveLine!41639fce7a4d40e7a8eef04578e88bfd!vn_SalesApp!vn_opportunityline!2">
+  <appmoduleid>
+    <uniquename>vn_SalesApp</uniquename>
+  </appmoduleid>
+  <buttonlabeltext default="Remove Line">
+    <label description="Remove Line" languagecode="1033" />
+  </buttonlabeltext>
+  <context>1</context>
+  <contextentity>
+    <logicalname>vn_opportunityline</logicalname>
+  </contextentity>
+  <contextvalue>vn_opportunityline</contextvalue>
+  <fonticon>$clientsvg:DeactivateOrders</fonticon>
+  <hidden>0</hidden>
+  <iscustomizable>1</iscustomizable>
+  <isdisabled>0</isdisabled>
+  <isgrouptitlehidden>0</isgrouptitlehidden>
+  <location>2</location>
+  <name>RemoveLine!41639fce7a4d40e7a8eef04578e88bfd</name>
+  <onclickeventjavascriptfunctionname>VNEXT.OpportunityLines.removeSelectedLine</onclickeventjavascriptfunctionname>
+  <onclickeventjavascriptparameters>[{"type":12}]</onclickeventjavascriptparameters>
+  <onclickeventjavascriptwebresourceid>
+    <webresourceid>04dcbe58-42ee-f111-84ec-6045bd52ca7a</webresourceid>
+  </onclickeventjavascriptwebresourceid>
+  <onclickeventtype>2</onclickeventtype>
+  <origin>0</origin>
+  <sequence>100100015.0000000000</sequence>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+  <type>0</type>
+  <visibilitytype>0</visibilitytype>
+</appaction>

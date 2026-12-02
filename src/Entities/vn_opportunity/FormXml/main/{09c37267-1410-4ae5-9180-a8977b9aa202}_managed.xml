@@ -160,7 +160,7 @@
                   <rows>
                     <row />
                     <row>
-                      <cell locklevel="0" id="{ac9d53b9-9a51-4813-bc8d-b4692500ec26}" rowspan="4" colspan="1" auto="false">
+                      <cell locklevel="0" id="{ac9d53b9-9a51-4813-bc8d-b4692500ec26}" rowspan="4" colspan="1" auto="false" showlabel="true">
                         <labels>
                           <label description="" languagecode="1033" />
                         </labels>
@@ -186,7 +186,7 @@
                     <row>
                       <cell id="{888164fb-26c0-4408-9d24-dc27783d3be1}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Total " languagecode="1033" />
                         </labels>
                         <control id="vn_total_base" classid="{533B9E00-756B-4312-95A0-DC888637AC78}" datafieldname="vn_total_base" disabled="true" />
                       </cell>
@@ -382,6 +382,18 @@
                 <label description="" languagecode="1033" />
               </labels>
               <control id="header_vn_total" classid="{533B9E00-756B-4312-95A0-DC888637AC78}" datafieldname="vn_total" disabled="true" />
+            </cell>
+            <cell id="{323ba06d-10cf-44a4-9fb3-16eb0c9ad2b6}" locklevel="0" colspan="1" rowspan="1">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+              <control id="header_statuscode" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="statuscode" disabled="true" />
+            </cell>
+            <cell id="{38abaa61-ddfe-49e7-863f-6c64b127e9a0}" locklevel="0" colspan="1" rowspan="1">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+              <control id="header_statecode" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="statecode" disabled="false" />
             </cell>
           </row>
         </rows>

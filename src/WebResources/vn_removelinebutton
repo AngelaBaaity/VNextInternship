@@ -1,0 +1,181 @@
+var VNEXT = window.VNEXT = window.VNEXT || {};
+VNEXT.OpportunityLines = VNEXT.OpportunityLines || {};
+
+(function (lines) {
+    "use strict";
+
+    const opportunityTable = "vn_opportunity";
+    const lineTable = "vn_opportunityline";
+
+    function cleanGuid(value) {
+        const id = String(value || "").replace(/[{}]/g, "").trim().toLowerCase();
+        return /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(id) &&
+            id !== "00000000-0000-0000-0000-000000000000" ? id : null;
+    }
+
+    async function showMessage(title, text) {
+        await Xrm.Navigation.openAlertDialog({ title, text });
+    }
+
+    function selectedLineId(gridContext) {
+        if (!gridContext || typeof gridContext.getGrid !== "function") {
+            return null;
+        }
+
+        const rows = gridContext.getGrid().getSelectedRows();
+        if (rows.getLength() !== 1) {
+            return null;
+        }
+
+        const entity = rows.get(0).getData().getEntity();
+        if (entity.getEntityName() !== lineTable) {
+            return null;
+        }
+
+        return cleanGuid(entity.getId());
+    }
+
+    async function getOpportunityVersion(opportunityId) {
+        const opportunity = await Xrm.WebApi.retrieveRecord(
+            opportunityTable,
+            opportunityId,
+            "?$select=statecode,statuscode"
+        );
+
+        if (opportunity.statecode !== 0 || opportunity.statuscode !== 127440003) {
+            throw new Error("Lines can only be removed from an Open Opportunity.");
+        }
+
+        const match = /^W\/"(\d+)"$/.exec(opportunity["@odata.etag"] || "");
+        if (!match || /^0+$/.test(match[1])) {
+            throw new Error("The Opportunity version is unavailable. Refresh and try again.");
+        }
+        return match[1];
+    }
+
+    async function refreshAfterRemoval(primaryControl, gridContext) {
+        if (gridContext && typeof gridContext.refresh === "function") {
+            gridContext.refresh();
+        }
+
+        if (primaryControl?.data && typeof primaryControl.data.refresh === "function") {
+            try {
+                await primaryControl.data.refresh(false);
+            } catch (_) {
+                await showMessage(
+                    "Line removed",
+                    "The line was removed. Refresh the Opportunity to see its updated totals."
+                );
+            }
+            return;
+        }
+
+        await showMessage(
+            "Line removed",
+            "The line was removed. Refresh the Opportunity to see its updated totals."
+        );
+    }
+
+    lines.removeSelectedLine = async function (primaryControl, gridContext) {
+        const lineId = selectedLineId(gridContext);
+        if (!lineId) {
+            await showMessage("Select one line", "Select exactly one Opportunity Line, then choose Remove Line.");
+            return;
+        }
+
+        try {
+            const line = await Xrm.WebApi.retrieveRecord(
+                lineTable,
+                lineId,
+                "?$select=vn_name,_vn_opportunity_value"
+            );
+            const opportunityId = cleanGuid(line._vn_opportunity_value);
+            if (!opportunityId) {
+                throw new Error("The selected line has no valid parent Opportunity.");
+            }
+
+            const confirmation = await Xrm.Navigation.openConfirmDialog({
+                title: "Remove Opportunity Line",
+                text: "Remove " + (line.vn_name || "this line") + " from the Opportunity? Its totals will be recalculated.",
+                confirmButtonLabel: "Remove",
+                cancelButtonLabel: "Cancel"
+            });
+            if (!confirmation.confirmed) {
+                return;
+            }
+
+            const rowVersion = await getOpportunityVersion(opportunityId);
+            const metadata = await Xrm.Utility.getEntityMetadata(opportunityTable);
+            if (!metadata.EntitySetName) {
+                throw new Error("The Opportunity API endpoint is unavailable.");
+            }
+
+            const clientUrl = Xrm.Utility.getGlobalContext().getClientUrl();
+            const url = clientUrl + "/api/data/v9.2/" +
+                metadata.EntitySetName + "(" + opportunityId +
+                ")/Microsoft.Dynamics.CRM.vn_EditOpportunityLine";
+
+            let response;
+            try {
+                response = await fetch(url, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json; charset=utf-8",
+                        "Accept": "application/json",
+                        "OData-MaxVersion": "4.0",
+                        "OData-Version": "4.0"
+                    },
+                    body: JSON.stringify({
+                        Operation: "Remove",
+                        ExpectedRowVersion: rowVersion,
+                        LineId: lineId
+                    })
+                });
+            } catch (_) {
+                const fetchXml =
+                    "<fetch top='1'><entity name='vn_opportunityline'>" +
+                    "<attribute name='vn_opportunitylineid' /><filter>" +
+                    "<condition attribute='vn_opportunitylineid' operator='eq' value='" +
+                    lineId + "' /></filter></entity></fetch>";
+                let check;
+                try {
+                    const readback = await Xrm.WebApi.retrieveMultipleRecords(
+                        lineTable,
+                        "?fetchXml=" + fetchXml
+                    );
+                    check = readback.entities.length === 0 ? "absent" : "present";
+                } catch (_) {
+                    check = "unknown";
+                }
+
+                if (check === "absent") {
+                    await refreshAfterRemoval(primaryControl, gridContext);
+                    await showMessage(
+                        "Line is no longer present",
+                        "Refresh the Opportunity to verify the updated totals."
+                    );
+                    return;
+                }
+
+                await showMessage(
+                    "Removal outcome uncertain",
+                    "The line is still present. Refresh the Opportunity and try Remove Line again."
+                );
+                return;
+            }
+
+            const responseText = await response.text();
+            if (!response.ok) {
+                await showMessage(
+                    "Remove Line blocked",
+                    responseText || "Dataverse rejected the request (HTTP " + response.status + "). Refresh and try again."
+                );
+                return;
+            }
+
+            await refreshAfterRemoval(primaryControl, gridContext);
+        } catch (error) {
+            await showMessage("Remove Line", error.message || String(error));
+        }
+    };
+})(VNEXT.OpportunityLines);

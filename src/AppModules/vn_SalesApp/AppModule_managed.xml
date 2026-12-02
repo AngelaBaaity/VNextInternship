@@ -55,6 +55,10 @@
   <AppModuleRoleMaps>
     <Role id="{627090ff-40a3-4053-8790-584edc5be201}" />
     <Role id="{119f245c-3cc8-4b62-b31c-d1a046ced15d}" />
+    <Role id="{418ba226-f8eb-f111-84ec-6045bd52ca7a}" />
+    <Role id="{0543ee9b-18e8-f111-84ec-6045bd52ca7a}" />
+    <Role id="{fec3677d-18e8-f111-84ec-6045bd52ca7a}" />
+    <Role id="{9690c643-18e8-f111-84ec-6045bd52ca7a}" />
   </AppModuleRoleMaps>
   <LocalizedNames>
     <LocalizedName description="Sales App" languagecode="1033" />
