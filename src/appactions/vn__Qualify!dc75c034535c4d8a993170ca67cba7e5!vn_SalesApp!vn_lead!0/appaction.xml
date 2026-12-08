@@ -10,6 +10,7 @@
     <logicalname>vn_lead</logicalname>
   </contextentity>
   <contextvalue>vn_lead</contextvalue>
+  <fonticon>$clientsvg:FollowUser</fonticon>
   <hidden>0</hidden>
   <iscustomizable>1</iscustomizable>
   <isdisabled>0</isdisabled>
@@ -27,10 +28,5 @@
   <statecode>0</statecode>
   <statuscode>1</statuscode>
   <type>0</type>
-  <visibilityformulacomponentlibraryid>
-    <name>vn_salesappdefaultcommandlibrary_dcad1</name>
-  </visibilityformulacomponentlibraryid>
-  <visibilityformulacomponentname>4ee987043a63464cbf12e1b5771d2705</visibilityformulacomponentname>
-  <visibilityformulafunctionname>Visible</visibilityformulafunctionname>
-  <visibilitytype>1</visibilitytype>
+  <visibilitytype>0</visibilitytype>
 </appaction>

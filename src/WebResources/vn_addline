@@ -1,4 +1,3 @@
-var VNEXT = window.VNEXT || {};
 var VNEXT = window.VNEXT = window.VNEXT || {};
 VNEXT.OpportunityLines = VNEXT.OpportunityLines || {};
 

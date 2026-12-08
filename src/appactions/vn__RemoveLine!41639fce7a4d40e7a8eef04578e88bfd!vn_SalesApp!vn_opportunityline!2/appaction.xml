@@ -18,7 +18,7 @@
   <location>2</location>
   <name>RemoveLine!41639fce7a4d40e7a8eef04578e88bfd</name>
   <onclickeventjavascriptfunctionname>VNEXT.OpportunityLines.removeSelectedLine</onclickeventjavascriptfunctionname>
-  <onclickeventjavascriptparameters>[{"type":12}]</onclickeventjavascriptparameters>
+  <onclickeventjavascriptparameters>[{"type":5}]</onclickeventjavascriptparameters>
   <onclickeventjavascriptwebresourceid>
     <webresourceid>04dcbe58-42ee-f111-84ec-6045bd52ca7a</webresourceid>
   </onclickeventjavascriptwebresourceid>
@@ -28,5 +28,10 @@
   <statecode>0</statecode>
   <statuscode>1</statuscode>
   <type>0</type>
-  <visibilitytype>0</visibilitytype>
+  <visibilityformulacomponentlibraryid>
+    <name>vn_salesappdefaultcommandlibrary_dcad1</name>
+  </visibilityformulacomponentlibraryid>
+  <visibilityformulacomponentname>ed1e51186848465aab6a911ef343dea7</visibilityformulacomponentname>
+  <visibilityformulafunctionname>Visible</visibilityformulafunctionname>
+  <visibilitytype>1</visibilitytype>
 </appaction>

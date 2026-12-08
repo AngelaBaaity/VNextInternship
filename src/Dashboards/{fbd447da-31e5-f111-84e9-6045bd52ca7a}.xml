@@ -141,13 +141,13 @@
                               <TargetEntityType>vn_lead</TargetEntityType>
                               <ChartGridMode>Chart</ChartGridMode>
                               <EnableQuickFind>false</EnableQuickFind>
-                              <EnableViewPicker>false</EnableViewPicker>
+                              <EnableViewPicker>true</EnableViewPicker>
                               <EnableJumpBar>false</EnableJumpBar>
                               <RecordsPerPage>12</RecordsPerPage>
                               <HeaderColorCode>#F3F3F3</HeaderColorCode>
                               <ViewId>{13C29A26-1FE5-F111-84E9-6045BD52CA7A}</ViewId>
                               <IsUserView>false</IsUserView>
-                              <ViewIds>{0022DC6F-5A11-4C05-9056-8860C391D04C},{13C29A26-1FE5-F111-84E9-6045BD52CA7A}</ViewIds>
+                              <ViewIds>{13C29A26-1FE5-F111-84E9-6045BD52CA7A}</ViewIds>
                               <AutoExpand>Fixed</AutoExpand>
                               <VisualizationId>{4FDBCC64-D88F-4337-98D8-AEBE8C2641F7}</VisualizationId>
                               <IsUserChart>false</IsUserChart>

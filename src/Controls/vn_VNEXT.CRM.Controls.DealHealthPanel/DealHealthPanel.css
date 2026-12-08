@@ -1,0 +1,202 @@
+.dh-panel {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 20px;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #ffffff;
+  color: #242424;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  border-left: 4px solid #616161;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+
+.dh-panel *,
+.dh-panel *::before,
+.dh-panel *::after {
+  box-sizing: border-box;
+}
+
+/* Status borders */
+
+.dh-panel.dh-healthy {
+  border-left-color: #107c10;
+}
+
+.dh-panel.dh-at-risk {
+  border-left-color: #b45309;
+}
+
+.dh-panel.dh-closed {
+  border-left-color: #616161;
+}
+
+.dh-panel.dh-unavailable {
+  border-left-color: #64748b;
+}
+
+/* Header */
+
+.dh-panel .dh-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #ededed;
+}
+
+.dh-panel .dh-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.dh-panel .dh-subtitle {
+  margin: 5px 0 0;
+  color: #616161;
+  font-size: 13px;
+}
+
+/* Status labels */
+
+.dh-panel .dh-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  border-radius: 16px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.dh-panel .dh-status-healthy {
+  background: #e7f4e7;
+  color: #107c10;
+}
+
+.dh-panel .dh-status-at-risk {
+  background: #fff4ce;
+  color: #8a3700;
+}
+
+.dh-panel .dh-status-closed {
+  background: #eeeeee;
+  color: #424242;
+}
+
+.dh-panel .dh-status-unavailable {
+  background: #e8edf3;
+  color: #475569;
+}
+
+/* Messages */
+
+.dh-panel .dh-message {
+  padding: 16px 0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.dh-panel .dh-missing {
+  background: #f1f5f9;
+  padding: 14px;
+  border-radius: 6px;
+  margin-top: 16px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Risks */
+
+.dh-panel .dh-risks {
+  margin-top: 18px;
+}
+
+.dh-panel .dh-section-title {
+  margin: 0 0 10px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.dh-panel .dh-risk-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: #fffbeb;
+  border: 1px solid #f0dfad;
+  border-radius: 6px;
+  padding: 12px;
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+
+.dh-panel .dh-risk-icon {
+  color: #92400e;
+  font-size: 18px;
+}
+
+.dh-panel .dh-risk-item p {
+  margin: 5px 0 0;
+  color: #555555;
+  line-height: 1.5;
+}
+
+/* Source information */
+
+.dh-panel .dh-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.dh-panel .dh-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 12px;
+  border-radius: 6px;
+  background: #f7f7f7;
+}
+
+.dh-panel .dh-detail span {
+  color: #616161;
+  font-size: 12px;
+}
+
+.dh-panel .dh-detail strong {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Next step */
+
+.dh-panel .dh-next-step {
+  margin-top: 16px;
+  padding: 14px;
+  background: #f5f7fa;
+  border-radius: 6px;
+}
+
+.dh-panel .dh-next-step p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* Footer */
+
+.dh-panel .dh-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  border-top: 1px solid #ededed;
+  padding-top: 12px;
+  margin-top: 16px;
+  color: #616161;
+  font-size: 11px;
+}

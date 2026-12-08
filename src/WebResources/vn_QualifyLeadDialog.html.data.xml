@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<WebResource xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <WebResourceId>{84b8eb60-37f0-f111-a5ee-6045bd52ca7a}</WebResourceId>
+  <Name>vn_QualifyLeadDialog.html</Name>
+  <DisplayName>QualifyLeadDialog.html</DisplayName>
+  <LanguageCode>0</LanguageCode>
+  <WebResourceType>1</WebResourceType>
+  <IntroducedVersion>1.0.0.1</IntroducedVersion>
+  <IsEnabledForMobileClient>0</IsEnabledForMobileClient>
+  <IsAvailableForMobileOffline>0</IsAvailableForMobileOffline>
+  <IsCustomizable>1</IsCustomizable>
+  <CanBeDeleted>1</CanBeDeleted>
+  <IsHidden>0</IsHidden>
+  <FileName>/WebResources/vn_QualifyLeadDialoghtml84B8EB60-37F0-F111-A5EE-6045BD52CA7A</FileName>
+</WebResource>

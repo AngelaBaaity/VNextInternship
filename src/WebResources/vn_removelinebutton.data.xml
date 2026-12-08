@@ -3,6 +3,7 @@
   <WebResourceId>{04dcbe58-42ee-f111-84ec-6045bd52ca7a}</WebResourceId>
   <Name>vn_removelinebutton</Name>
   <DisplayName>Remove Line Button</DisplayName>
+  <LanguageCode>0</LanguageCode>
   <WebResourceType>3</WebResourceType>
   <IntroducedVersion>1.0.0.1</IntroducedVersion>
   <IsEnabledForMobileClient>0</IsEnabledForMobileClient>

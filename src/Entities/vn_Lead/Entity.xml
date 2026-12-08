@@ -1136,9 +1136,17 @@
                   <Description description="" languagecode="1033" />
                 </Descriptions>
               </option>
-              <option value="100000003" ExternalValue="" IsHidden="0">
+              <option value="100000002" ExternalValue="" IsHidden="0">
                 <labels>
                   <label description="No Response" languagecode="1033" />
+                </labels>
+                <Descriptions>
+                  <Description description="" languagecode="1033" />
+                </Descriptions>
+              </option>
+              <option value="100000003" ExternalValue="" IsHidden="0">
+                <labels>
+                  <label description="Duplicate" languagecode="1033" />
                 </labels>
                 <Descriptions>
                   <Description description="" languagecode="1033" />
@@ -1472,7 +1480,7 @@
           <Type>datetime</Type>
           <Name>vn_nextfollowupdate</Name>
           <LogicalName>vn_nextfollowupdate</LogicalName>
-          <RequiredLevel>none</RequiredLevel>
+          <RequiredLevel>required</RequiredLevel>
           <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
           <ImeMode>auto</ImeMode>
           <ValidForUpdateApi>1</ValidForUpdateApi>

@@ -1,0 +1,79 @@
+window.VNEXT = window.VNEXT || {};
+window.VNEXT.Lead = window.VNEXT.Lead || {};
+
+(function (leadCommands) {
+  "use strict";
+
+  const reasons = new Map([
+    [100000000, "No Fit"], [100000001, "No Budget"],
+    [100000002, "No Response"], [100000003, "Duplicate"]
+  ]);
+  const pending = new Set();
+  const notice = "vn_disqualify_lead";
+  const fields = ["vn_disqualificationreason", "vn_disqualificationcomments", "vn_duplicateof"];
+
+  function guid(value) {
+    const id = String(value || "").replace(/[{}]/g, "").toLowerCase();
+    return /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/.test(id) ? id : "";
+  }
+
+  leadCommands.onDisqualifyClick = async function (form) {
+    const entity = form.data.entity;
+    const id = guid(entity.getId());
+    function warn(message, field) {
+      form.ui.setFormNotification(message, "WARNING", notice);
+      if (field) form.getControl(field)?.setFocus();
+    }
+    if (!id) return warn("Save the Lead before disqualifying it.");
+    if (pending.has(id)) return;
+    pending.add(id);
+    try {
+      form.ui.clearFormNotification(notice);
+      if (fields.some(name => !form.getAttribute(name))) {
+        return warn("Add the disqualification reason, comments and Duplicate Of fields to this form.");
+      }
+      const reason = form.getAttribute(fields[0]).getValue();
+      const comments = (form.getAttribute(fields[1]).getValue() || "").trim();
+      const duplicate = form.getAttribute(fields[2]).getValue()?.[0];
+      if (!reasons.has(reason)) return warn("Choose a disqualification reason.", fields[0]);
+      if (!comments || comments.length > 2000) return warn("Enter disqualification comments of 1 to 2000 characters.", fields[1]);
+      const duplicateId = guid(duplicate?.id);
+      if (reason === 100000003 && (!duplicateId || duplicateId === id || duplicate.entityType !== "vn_lead")) {
+        return warn("Select a different Lead in Duplicate Of.", fields[2]);
+      }
+      if (reason !== 100000003 && duplicate) return warn("Clear Duplicate Of unless the reason is Duplicate.", fields[2]);
+      if (entity.attributes.get().some(a => a.getIsDirty() && !fields.includes(a.getName()))) {
+        return warn("Save your other Lead edits before disqualifying it.");
+      }
+
+      const saved = await Xrm.WebApi.retrieveRecord("vn_lead", id, "?$select=statecode,statuscode");
+      if (saved.statecode !== 0 || ![100000000, 100000001].includes(saved.statuscode)) {
+        return warn("Only an open New or Contacted Lead can be disqualified.");
+      }
+      const version = saved["@odata.etag"];
+      if (!version) return warn("Refresh the Lead to read its current version before closing it.");
+      const answer = await Xrm.Navigation.openConfirmDialog({
+        title: "Disqualify Lead?", text: "Close this Lead as Disqualified? Reason: " + reasons.get(reason) + ".",
+        confirmButtonLabel: "Disqualify", cancelButtonLabel: "Cancel"
+      });
+      if (!answer.confirmed) return;
+      const changes = { statecode: 1, statuscode: 100000003, vn_disqualificationreason: reason,
+        vn_disqualificationcomments: comments, "vn_duplicateof@odata.bind": duplicateId ? "/vn_leads(" + duplicateId + ")" : null };
+      const url = Xrm.Utility.getGlobalContext().getClientUrl() + "/api/data/v9.2/vn_leads(" + id + ")";
+      const response = await fetch(url, {
+        method: "PATCH", headers: { "Content-Type": "application/json", "If-Match": version, "OData-Version": "4.0" },
+        body: JSON.stringify(changes)
+      });
+      if (response.status === 412) return warn("This Lead changed. Refresh it and review the saved details.");
+      if (!response.ok) {
+        const failure = await response.json().catch(() => null);
+        throw new Error(failure?.error?.message || "Dataverse rejected the disqualification.");
+      }
+      await form.data.refresh(false);
+    } catch (error) {
+      warn((error.message || "Could not complete the command.") + " Check the saved Lead before retrying.");
+    } finally {
+      pending.delete(id);
+    }
+  };
+})(window.VNEXT.Lead);

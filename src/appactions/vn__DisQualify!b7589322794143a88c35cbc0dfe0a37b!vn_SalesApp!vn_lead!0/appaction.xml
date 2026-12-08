@@ -1,0 +1,32 @@
+<appaction uniquename="vn__DisQualify!b7589322794143a88c35cbc0dfe0a37b!vn_SalesApp!vn_lead!0">
+  <appmoduleid>
+    <uniquename>vn_SalesApp</uniquename>
+  </appmoduleid>
+  <buttonlabeltext default="DisQualify">
+    <label description="DisQualify" languagecode="1033" />
+  </buttonlabeltext>
+  <context>1</context>
+  <contextentity>
+    <logicalname>vn_lead</logicalname>
+  </contextentity>
+  <contextvalue>vn_lead</contextvalue>
+  <fonticon>CancelFilter</fonticon>
+  <hidden>0</hidden>
+  <iscustomizable>1</iscustomizable>
+  <isdisabled>0</isdisabled>
+  <isgrouptitlehidden>0</isgrouptitlehidden>
+  <location>0</location>
+  <name>DisQualify!b7589322794143a88c35cbc0dfe0a37b</name>
+  <onclickeventjavascriptfunctionname>VNEXT.Lead.onDisqualifyClick</onclickeventjavascriptfunctionname>
+  <onclickeventjavascriptparameters>[{"type":5}]</onclickeventjavascriptparameters>
+  <onclickeventjavascriptwebresourceid>
+    <webresourceid>000e5d9c-7af2-f111-a5ee-6045bd52ca7a</webresourceid>
+  </onclickeventjavascriptwebresourceid>
+  <onclickeventtype>2</onclickeventtype>
+  <origin>0</origin>
+  <sequence>100100017.5000000000</sequence>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+  <type>0</type>
+  <visibilitytype>0</visibilitytype>
+</appaction>

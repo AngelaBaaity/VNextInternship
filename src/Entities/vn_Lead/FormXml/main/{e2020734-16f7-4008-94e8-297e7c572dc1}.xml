@@ -314,6 +314,16 @@
       <DisplayConditions Order="0" FallbackForm="true">
         <Everyone />
       </DisplayConditions>
+      <formLibraries>
+        <Library name="vn_lead_qualify" libraryUniqueId="{c1497d79-5b15-48df-bac1-9510f9ec4318}" />
+      </formLibraries>
+      <events>
+        <event name="onsave" application="false" active="false">
+          <Handlers>
+            <Handler functionName="VNEXT.Lead.onLeadSave" libraryName="vn_lead_qualify" handlerUniqueId="{168a46e9-6234-448a-9c78-9ab5bcdbdbb9}" enabled="true" parameters="" passExecutionContext="true" />
+          </Handlers>
+        </event>
+      </events>
     </form>
     <IsCustomizable>1</IsCustomizable>
     <CanBeDeleted>1</CanBeDeleted>

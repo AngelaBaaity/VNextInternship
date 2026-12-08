@@ -12,7 +12,7 @@
       </Titles>
       <Group Id="group_5fca1161" ResourceId="SitemapDesigner.NewGroup" DescriptionResourceId="SitemapDesigner.NewGroup" IntroducedVersion="7.0.0.0" IsProfile="false" ToolTipResourseId="SitemapDesigner.Unknown">
         <Titles>
-          <Title LCID="1033" Title="Sales" />
+          <Title LCID="1033" Title="Purposeful Sales" />
         </Titles>
         <SubArea Id="subarea_433b1f5a" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="vn_lead" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" />
         <SubArea Id="subarea_e8fe913d" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="vn_opportunity" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" />
@@ -37,7 +37,6 @@
           <Title LCID="1033" Title="Catalog" />
         </Titles>
         <SubArea Id="subarea_50fc8aa5" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="vn_product" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" />
-        <SubArea Id="subarea_e41f76f4" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="vn_opportunityline" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" />
       </Group>
       <Group Id="group_3e77d6cd" ResourceId="SitemapDesigner.NewGroup" DescriptionResourceId="SitemapDesigner.NewGroup" IntroducedVersion="7.0.0.0" IsProfile="false" ToolTipResourseId="SitemapDesigner.Unknown">
         <Titles>

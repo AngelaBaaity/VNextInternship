@@ -21,6 +21,19 @@ VNEXT.Opportunity = VNEXT.Opportunity || {};
     return dateObj.toISOString().slice(0, 10);
   }
 
+  ns.onLeadSave = function (executionContext) {
+    const form = executionContext.getFormContext();
+    const hasValue = (field) => Boolean(form.getAttribute(field)?.getValue()?.trim());
+    const messageId = "vn_lead_contact_method";
+    if (hasValue("vn_email") || hasValue("vn_phone")) {
+      form.ui.clearFormNotification(messageId);
+      return;
+    }
+    executionContext.getEventArgs().preventDefault();
+    form.ui.setFormNotification("Enter an email address or phone number before saving the Lead.", "ERROR", messageId);
+    form.getControl("vn_email")?.setFocus();
+  };
+
   ns.onMarkContactedClick = async function (primaryControl) {
     const formContext = primaryControl;
     if (!formContext || !formContext.data || !formContext.data.entity) {
@@ -29,11 +42,14 @@ VNEXT.Opportunity = VNEXT.Opportunity || {};
 
     const leadId = cleanGuid(formContext.data.entity.getId());
     if (!leadId) {
-      await Xrm.Navigation.openAlertDialog({
-        text: "Save the Lead record before marking it as Contacted.",
-      });
+      formContext.ui.setFormNotification(
+        "Save the Lead, then select Mark Contacted again.",
+        "INFO",
+        "vn_markcontacted_unsaved"
+      );
       return;
     }
+    formContext.ui.clearFormNotification("vn_markcontacted_unsaved");
 
     const stateAttr = formContext.getAttribute("statecode");
     const statusAttr = formContext.getAttribute("statuscode");
@@ -72,6 +88,21 @@ VNEXT.Opportunity = VNEXT.Opportunity || {};
     Xrm.Utility.showProgressIndicator("Updating Lead status to Contacted...");
 
     try {
+      const lead = await Xrm.WebApi.retrieveRecord(
+        "vn_lead", leadId, "?$select=statecode,statuscode,vn_nextstep,vn_nextfollowupdate,vn_email,vn_phone,vn_need"
+      );
+      if (lead.statecode !== LEAD_STATE_ACTIVE || lead.statuscode !== LEAD_STATUS_NEW) {
+        throw new Error("Only an active New Lead can be marked as Contacted.");
+      }
+      const missing = [];
+      if (!lead.vn_email?.trim() && !lead.vn_phone?.trim()) missing.push("Email or Phone");
+      if (!lead.vn_need?.trim()) missing.push("Business Need");
+      if (!lead.vn_nextstep?.trim()) missing.push("Next Step");
+      if (!lead.vn_nextfollowupdate) missing.push("Next Follow-up Date");
+      if (missing.length) {
+        throw new Error("Complete " + missing.join(" and ") + " before marking the Lead as Contacted.");
+      }
+
       await Xrm.WebApi.updateRecord("vn_lead", leadId, {
         statuscode: LEAD_STATUS_CONTACTED,
       });
@@ -88,247 +119,56 @@ VNEXT.Opportunity = VNEXT.Opportunity || {};
     }
   };
 
-  ns.onQualifyClick = async function (primaryControl) {
-    const formContext = primaryControl;
-    if (!formContext || !formContext.data || !formContext.data.entity) {
-      return;
-    }
+  const qualifyingLeads = new Set();
 
-    const leadId = cleanGuid(formContext.data.entity.getId());
+  ns.onQualifyClick = async function (formContext) {
+    if (!formContext?.data?.entity) return;
+    const entity = formContext.data.entity;
+    const leadId = cleanGuid(entity.getId());
     if (!leadId) {
-      await Xrm.Navigation.openAlertDialog({
-        text: "Save the Lead record before qualifying.",
-      });
+      await Xrm.Navigation.openAlertDialog({ text: "Save the Lead before qualifying." });
       return;
     }
-
-    const stateAttr = formContext.getAttribute("statecode");
-    const statusAttr = formContext.getAttribute("statuscode");
-    if (
-      (stateAttr && stateAttr.getValue() !== LEAD_STATE_ACTIVE) ||
-      (statusAttr && statusAttr.getValue() !== LEAD_STATUS_CONTACTED)
-    ) {
-      await Xrm.Navigation.openAlertDialog({
-        text: "Only active Leads in Contacted status can be qualified.",
-      });
-      return;
-    }
-
-    if (formContext.data.entity.getIsDirty()) {
-      try {
-        await formContext.data.save();
-      } catch (saveErr) {
-        await Xrm.Navigation.openAlertDialog({
-          title: "Save Required",
-          text: "Please fix validation errors and save the Lead before qualifying.",
-        });
-        return;
-      }
-    }
-
-    const clientUrl = Xrm.Utility.getGlobalContext().getClientUrl();
-    const apiBase = `${clientUrl}/api/data/v9.2`;
-
-    let leadData;
+    if (qualifyingLeads.has(leadId)) return;
+    qualifyingLeads.add(leadId);
+    let resultKey;
     try {
-      const leadRes = await fetch(
-        `${apiBase}/vn_leads(${leadId})?$select=vn_leadid,statecode,statuscode`,
-        {
-          headers: {
-            Accept: "application/json",
-            "OData-MaxVersion": "4.0",
-            "OData-Version": "4.0",
-          },
-        },
-      );
-
-      if (!leadRes.ok) {
-        throw new Error("Unable to retrieve current Lead version.");
+      if (entity.getIsDirty()) await formContext.data.save();
+      const base = Xrm.Utility.getGlobalContext().getClientUrl() + "/api/data/v9.2";
+      const response = await fetch(base + "/vn_leads(" + leadId + ")?$select=statecode,statuscode", {
+        headers: { Accept: "application/json", "OData-Version": "4.0", "OData-MaxVersion": "4.0" },
+        cache: "no-store"
+      });
+      if (!response.ok) throw new Error("Could not read the current Lead status and version.");
+      const lead = await response.json();
+      if (lead.statecode !== LEAD_STATE_ACTIVE || lead.statuscode !== LEAD_STATUS_CONTACTED) {
+        throw new Error("Only active Leads in Contacted status can be qualified.");
       }
-      leadData = await leadRes.json();
-    } catch (fetchErr) {
-      await Xrm.Navigation.openAlertDialog({
-        title: "Qualification Error",
-        text: fetchErr?.message || "Unable to verify Lead status.",
-      });
-      return;
-    }
-
-    if (
-      leadData.statecode !== LEAD_STATE_ACTIVE ||
-      leadData.statuscode !== LEAD_STATUS_CONTACTED
-    ) {
-      await Xrm.Navigation.openAlertDialog({
-        text: "Only active Leads in Contacted status can be qualified.",
-      });
-      return;
-    }
-
-    const versionMatch = /^W\/"(\d+)"$/.exec(leadData["@odata.etag"] || "");
-    if (!versionMatch) {
-      await Xrm.Navigation.openAlertDialog({
-        text: "Could not read the Lead version. Refresh the Lead and try again.",
-      });
-      return;
-    }
-    const expectedRowVersion = versionMatch[1];
-
-    const companyName =
-      formContext.getAttribute("vn_companyname")?.getValue() || "New Account";
-    const defaultOppName = `${companyName} - Opportunity`;
-
-    const buyingTarget = formContext
-      .getAttribute("vn_buyingtargetdate")
-      ?.getValue();
-    const defaultCloseDate =
-      buyingTarget instanceof Date
-        ? formatDateInput(buyingTarget)
-        : formatDateInput(new Date(Date.now() + 30 * 86400000));
-
-    const oppNameInput = window.prompt(
-      "Opportunity Name (required):",
-      defaultOppName,
-    );
-    if (oppNameInput === null) return;
-    const opportunityName = oppNameInput.trim();
-    if (!opportunityName) {
-      await Xrm.Navigation.openAlertDialog({
-        text: "Opportunity Name is required.",
-      });
-      return;
-    }
-
-    const closeDateInput = window.prompt(
-      "Expected Close Date (YYYY-MM-DD, today or later):",
-      defaultCloseDate,
-    );
-    if (closeDateInput === null) return;
-    const parsedClose = new Date(`${closeDateInput.trim()}T00:00:00Z`);
-    if (Number.isNaN(parsedClose.getTime())) {
-      await Xrm.Navigation.openAlertDialog({
-        text: "Invalid date format. Use YYYY-MM-DD.",
-      });
-      return;
-    }
-
-    let existingAccountId = null;
-    let existingContactId = null;
-
-    try {
-      if (window.confirm("Reuse an existing Account?")) {
-        const accounts = await Xrm.Utility.lookupObjects({
-          entityTypes: ["account"],
-          allowMultiSelect: false,
-          disableMru: true,
-          filters: [
-            {
-              entityLogicalName: "account",
-              filterXml:
-                '<filter><condition attribute="statecode" operator="eq" value="0" /></filter>',
-            },
-          ],
-        });
-        existingAccountId = cleanGuid(accounts?.[0]?.id);
-        if (!existingAccountId) return;
-
-        if (window.confirm("Reuse an existing Contact under this Account?")) {
-          const contacts = await Xrm.Utility.lookupObjects({
-            entityTypes: ["contact"],
-            allowMultiSelect: false,
-            disableMru: true,
-            filters: [
-              {
-                entityLogicalName: "contact",
-                filterXml:
-                  '<filter><condition attribute="statecode" operator="eq" value="0" />' +
-                  '<condition attribute="parentcustomerid" operator="eq" value="' +
-                  existingAccountId +
-                  '" /></filter>',
-              },
-            ],
-          });
-          existingContactId = cleanGuid(contacts?.[0]?.id);
-          if (!existingContactId) return;
-        }
-      }
-
-      if (!existingContactId) {
-        const message = existingAccountId
-          ? "Create a new Contact under the selected Account?"
-          : "Create a new Account and Contact from this Lead?";
-        if (!window.confirm(message)) return;
-      }
+      const version = /^W\/"(\d+)"$/.exec(lead["@odata.etag"] || "");
+      if (!version) throw new Error("Refresh the Lead and try again. Its version could not be read.");
+      const company = formContext.getAttribute("vn_companyname")?.getValue() || "New Account";
+      const date = formContext.getAttribute("vn_buyingtargetdate")?.getValue() || new Date(Date.now() + 30 * 86400000);
+      const dateText = [date.getFullYear(), String(date.getMonth()+1).padStart(2,"0"), String(date.getDate()).padStart(2,"0")].join("-");
+      const token = crypto.randomUUID();
+      resultKey = "vn.qualify." + token;
+      await Xrm.Navigation.navigateTo({
+        pageType: "webresource",
+        webresourceName: "vn_QualifyLeadDialog.html",
+        data: JSON.stringify({ leadId, version: version[1], name: company + " - Opportunity", date: dateText, token })
+      }, { target: 2, position: 1, width: 650, height: { value: 88, unit: "%" }, title: "Qualify Lead" });
+      let opportunityId;
+      try { opportunityId = cleanGuid(sessionStorage.getItem(resultKey)); } catch (_) { /* Refresh below. */ }
+      await formContext.data.refresh(false);
+      if (opportunityId) await Xrm.Navigation.openForm({ entityName: "vn_opportunity", entityId: opportunityId });
     } catch (error) {
-      await Xrm.Navigation.openAlertDialog({
-        title: "Customer Selection Error",
-        text: error?.message || "Could not open the customer lookup.",
-      });
-      return;
-    }
-
-    Xrm.Utility.showProgressIndicator("Qualifying Lead...");
-
-    try {
-      // Omit ExistingAccountId / ExistingContactId when null so Dataverse does not coerce them to Guid.Empty
-      const payload = {
-        ExpectedRowVersion: expectedRowVersion,
-        OpportunityName: opportunityName,
-        ExpectedCloseDate: parsedClose.toISOString(),
-      };
-
-      if (existingAccountId) {
-        payload.ExistingAccountId = existingAccountId;
-      }
-      if (existingContactId) {
-        payload.ExistingContactId = existingContactId;
-      }
-
-      const actionRes = await fetch(
-        `${apiBase}/vn_leads(${leadId})/Microsoft.Dynamics.CRM.vn_QualifyLead`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json; charset=utf-8",
-            Accept: "application/json",
-            "OData-MaxVersion": "4.0",
-            "OData-Version": "4.0",
-          },
-          body: JSON.stringify(payload),
-        },
-      );
-
-      const resultBody = await actionRes.json();
-      Xrm.Utility.closeProgressIndicator();
-
-      if (!actionRes.ok) {
-        const errMsg =
-          resultBody?.error?.message || "Lead qualification failed.";
-        await Xrm.Navigation.openAlertDialog({
-          title: "Qualification Blocked",
-          text: errMsg,
-        });
-        return;
-      }
-
-      const opportunityId = cleanGuid(resultBody.OpportunityId);
-      if (opportunityId) {
-        await Xrm.Navigation.openForm({
-          entityName: "vn_opportunity",
-          entityId: opportunityId,
-        });
-      } else {
-        await formContext.data.refresh(false);
-      }
-    } catch (err) {
-      Xrm.Utility.closeProgressIndicator();
-      await Xrm.Navigation.openAlertDialog({
-        title: "Qualification Error",
-        text:
-          err?.message ||
-          "An unexpected error occurred while qualifying the Lead.",
-      });
+      await Xrm.Navigation.openAlertDialog({ title: "Qualify Lead", text: error.message || "Could not complete the command." });
+    } finally {
+      qualifyingLeads.delete(leadId);
+      try { if (resultKey) sessionStorage.removeItem(resultKey); } catch (_) { /* Storage is optional. */ }
     }
   };
+
+
 })(VNEXT.Lead);
 
 (function (oppNs) {
@@ -446,7 +286,6 @@ VNEXT.Opportunity = VNEXT.Opportunity || {};
     Xrm.Utility.showProgressIndicator("Advancing Opportunity stage...");
 
     try {
-    
       const payload = expectedRowVersion
         ? { ExpectedRowVersion: expectedRowVersion }
         : {};
