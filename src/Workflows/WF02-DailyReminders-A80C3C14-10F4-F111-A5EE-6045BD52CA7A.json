@@ -1,0 +1,632 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "vn_sharedcommondataserviceforapps_d7442"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "Recurrence": {
+          "recurrence": {
+            "frequency": "Day",
+            "interval": 1,
+            "timeZone": "UTC",
+            "schedule": {
+              "hours": [
+                "9"
+              ],
+              "minutes": [
+                0
+              ]
+            }
+          },
+          "metadata": {
+            "operationMetadataId": "8b50fec1-0f7e-4372-8819-672de4d0947f"
+          },
+          "type": "Recurrence"
+        }
+      },
+      "actions": {
+        "Run_As_Of": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "b195855f-3093-4055-8069-9ee03d85acb8"
+          },
+          "type": "Compose",
+          "inputs": "@utcNow()"
+        },
+        "Today_UTC": {
+          "runAfter": {
+            "Run_As_Of": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "101f3f0c-3438-41cc-86bc-9906973809db"
+          },
+          "type": "Compose",
+          "inputs": "@formatDateTime(outputs('Run_As_Of'),'yyyy-MM-dd')"
+        },
+        "Tomorrow_UTC": {
+          "runAfter": {
+            "Today_UTC": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "ec13c230-86ff-4e84-a177-1e6a2c509f38"
+          },
+          "type": "Compose",
+          "inputs": "@formatDateTime(addDays(outputs('Run_As_Of'),1),'yyyy-MM-dd')"
+        },
+        "Escalation_Date": {
+          "runAfter": {
+            "Tomorrow_UTC": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "bf8463a0-cbb1-4f7b-b808-e9c7699795ff"
+          },
+          "type": "Compose",
+          "inputs": "@formatDateTime(addDays(outputs('Run_As_Of'),-7),'yyyy-MM-dd')"
+        },
+        "Get_Due_Leads": {
+          "runAfter": {
+            "Escalation_Date": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "c313de0f-4f1f-4b93-9ec6-bb7b93b2cc2a"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "vn_leads",
+              "$select": "vn_leadid,vn_name,vn_nextstep,vn_nextfollowupdate,_ownerid_value",
+              "$filter": "@concat(\r\n  'statecode eq 0 and vn_nextfollowupdate ne null and vn_nextfollowupdate lt ',\r\n  outputs('Tomorrow_UTC'),\r\n  'T00:00:00Z'\r\n)"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Get_Due_Tasks": {
+          "runAfter": {
+            "Get_Due_Leads": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "27e4427d-a7bd-4d7b-9e09-7bf1c25c5224"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "tasks",
+              "$select": "activityid,subject,scheduledend,_ownerid_value",
+              "$filter": "@concat(\r\n  'statecode eq 0 and scheduledend ne null and scheduledend lt ',\r\n  outputs('Tomorrow_UTC'),\r\n  'T00:00:00Z'\r\n)"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Get_Due_PhoneCalls": {
+          "runAfter": {
+            "Get_Due_Tasks": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "ba3c6edd-f7fa-46cf-b1fa-963559f3af7d"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "phonecalls",
+              "$select": "activityid,subject,scheduledend,_ownerid_value",
+              "$filter": "@concat(\r\n  'statecode eq 0 and scheduledend ne null and scheduledend lt ',\r\n  outputs('Tomorrow_UTC'),\r\n  'T00:00:00Z'\r\n)"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Select_leads": {
+          "runAfter": {
+            "Get_Due_PhoneCalls": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "6e0261a7-bb1a-4ad7-8b43-5a94fd42a303"
+          },
+          "type": "Select",
+          "inputs": {
+            "from": "@body('Get_Due_Leads')?['value']",
+            "select": {
+              "Type": "Lead",
+              "RecordId": "@item()?['vn_leadid']",
+              "OwnerId": "@item()?['_ownerid_value']",
+              "Title": "@item()?['vn_name']",
+              "DueDate": "@item()?['vn_nextfollowupdate']"
+            }
+          }
+        },
+        "Select_Tasks": {
+          "runAfter": {
+            "Select_leads": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "987e63a8-dbd2-4f58-96f2-fe1341d14e26"
+          },
+          "type": "Select",
+          "inputs": {
+            "from": "@body('Get_Due_Tasks')?['value']",
+            "select": {
+              "Type": "Task",
+              "RecordId": "@item()?['activityid']",
+              "OwnerId": "@item()?['_ownerid_value']",
+              "Title": "@item()?['subject']",
+              "DueDate": "@item()?['scheduledend']"
+            }
+          }
+        },
+        "Select_PhoneCalls": {
+          "runAfter": {
+            "Select_Tasks": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "7c772275-9d65-4226-8020-5f8e42a878e1"
+          },
+          "type": "Select",
+          "inputs": {
+            "from": "@body('Get_Due_PhoneCalls')?['value']",
+            "select": {
+              "Type": "Phone Call",
+              "RecordId": "@item()?['activityid']",
+              "OwnerId": "@item()?['_ownerid_value']",
+              "Title": "@item()?['subject']",
+              "DueDate": "@item()?['scheduledend']"
+            }
+          }
+        },
+        "all_due_records": {
+          "runAfter": {
+            "Select_PhoneCalls": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "2ab01976-35b5-4170-92bc-5e4b2a43963a"
+          },
+          "type": "Compose",
+          "inputs": "@union(\r\n  body('Select_Leads'),\r\n  body('Select_Tasks'),\r\n  body('Select_PhoneCalls')\r\n)"
+        },
+        "Select_Owners": {
+          "runAfter": {
+            "all_due_records": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "ba60fb14-e0af-4952-b068-7cc14e93e974"
+          },
+          "type": "Select",
+          "inputs": {
+            "from": "@outputs('all_due_records')",
+            "select": {
+              "OwnerId": "@item()?['OwnerId']"
+            }
+          }
+        },
+        "Unique_Owners": {
+          "runAfter": {
+            "Select_Owners": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "4cfbe7f6-724c-4f23-8a92-7802527188b0"
+          },
+          "type": "Compose",
+          "inputs": "@union(\r\n  body('Select_Owners'),\r\n  body('Select_Owners')\r\n)"
+        },
+        "For_Each_Owner": {
+          "foreach": "@outputs('all_due_records')",
+          "actions": {
+            "Filter_Owner_Records": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "e58f678e-c787-4eeb-9e6e-2360d871f423"
+              },
+              "type": "Query",
+              "inputs": {
+                "from": "@outputs('all_due_records')",
+                "where": "@equals(item()?['OwnerId'], items('For_Each_Owner')?['OwnerId'])"
+              }
+            },
+            "Get_Owner": {
+              "runAfter": {
+                "Filter_Owner_Records": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "7f0f3da1-f7e4-4aa4-8f87-54a960c3b555"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "GetItem",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "systemusers",
+                  "recordId": "@items('For_Each_Owner')?['OwnerId']",
+                  "$select": "systemuserid,fullname,internalemailaddress,_parentsystemuserid_value,isdisabled"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Create_Owner_Digest": {
+              "runAfter": {
+                "Get_Owner": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "205d5090-b2cf-435a-8468-73b8bea0a2c3"
+              },
+              "type": "Table",
+              "inputs": {
+                "from": "@body('Filter_Owner_Records')",
+                "format": "HTML",
+                "columns": [
+                  {
+                    "header": "Type",
+                    "value": "@item()?['Type']"
+                  },
+                  {
+                    "header": "Record",
+                    "value": "@item()?['Title']"
+                  },
+                  {
+                    "header": "Due Date",
+                    "value": "@formatDateTime(item()?['DueDate'],'yyyy-MM-dd')"
+                  }
+                ]
+              }
+            },
+            "Compose_Owner_Message": {
+              "runAfter": {
+                "Create_Owner_Digest": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "8adb317f-ce34-4662-a8b1-1f0e4f239d1e"
+              },
+              "type": "Compose",
+              "inputs": "@concat(\r\n  'Hello ',\r\n  body('Get_Owner')?['fullname'],\r\n  ',<br><br>You have ',\r\n  string(length(body('Filter_Owner_Records'))),\r\n  ' due or overdue records.<br><br>',\r\n  body('Create_Owner_Digest'),\r\n  '<br><br>Please review your pending activities.'\r\n)"
+            },
+            "Has_Valid_Owner": {
+              "actions": {
+                "Notify_Owner": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "4149875d-f897-40eb-845d-c848b16b8e5c"
+                  },
+                  "type": "Workflow",
+                  "inputs": {
+                    "host": {
+                      "workflowReferenceName": "80de2166-eaf3-f111-a5ee-6045bd52ca7a"
+                    },
+                    "body": {
+                      "text": "@outputs('Get_Owner')?['body/internalemailaddress']",
+                      "text_1": "Daily CRM Reminder",
+                      "text_2": "Daily Reminder",
+                      "text_3": "@outputs('Compose_Owner_Message')",
+                      "text_4": "\nhttps://org5ecf307a.crm7.dynamics.com/main.aspx?appid=485030e3-efe5-f111-84e9-6045bd52ca7a \n",
+                      "text_5": "@workflow()?['run']?['name']",
+                      "text_6": "@workflow()?['run']?['name']"
+                    }
+                  }
+                }
+              },
+              "runAfter": {
+                "Compose_Owner_Message": [
+                  "Succeeded"
+                ]
+              },
+              "else": {
+                "actions": {
+                  "Run_a_Child_Flow_2": {
+                    "runAfter": {},
+                    "metadata": {
+                      "operationMetadataId": "94c02407-5887-4fab-ada5-53b7139acc2f"
+                    },
+                    "type": "Workflow",
+                    "inputs": {
+                      "host": {
+                        "workflowReferenceName": "80de2166-eaf3-f111-a5ee-6045bd52ca7a"
+                      },
+                      "body": {
+                        "text": "placeholder",
+                        "text_1": "WF02 - Invalid Owner",
+                        "text_2": "Admin Warning",
+                        "text_3": "@concat(\r\n  'WF02 could not send a daily reminder to ',\r\n  body('Get_Owner')?['fullname'],\r\n  '. The owner has no email address or their account is disabled. Owner ID: ',\r\n  body('Get_Owner')?['systemuserid']\r\n)",
+                        "text_4": "@workflow()?['run']?['name']",
+                        "text_5": "@workflow()?['run']?['name']",
+                        "text_6": "@workflow()?['run']?['name']"
+                      }
+                    }
+                  }
+                }
+              },
+              "expression": {
+                "equals": [
+                  "@and(\r\n  not(empty(body('Get_Owner')?['internalemailaddress'])),\r\n  equals(body('Get_Owner')?['isdisabled'],false)\r\n)",
+                  "@true"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "93d814f7-f302-486e-9479-272194ec4999"
+              },
+              "type": "If"
+            },
+            "Filter_Overdue_7_Days": {
+              "runAfter": {
+                "Has_Valid_Owner": [
+                  "Failed",
+                  "Succeeded",
+                  "Skipped",
+                  "TimedOut"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "a1256467-ee26-4096-b58e-084c71bea7b1"
+              },
+              "type": "Query",
+              "inputs": {
+                "from": "@body('Filter_Owner_Records')",
+                "where": "@equals(ticks(formatDateTime(item()?['DueDate'], 'yyyy-MM-dd')), ticks(outputs('Escalation_Date')))"
+              }
+            },
+            "Has_Escalations": {
+              "actions": {
+                "Has_Manager": {
+                  "actions": {
+                    "Get_Manager": {
+                      "runAfter": {},
+                      "metadata": {
+                        "operationMetadataId": "7bce0241-c531-490e-ad96-73d81def8299"
+                      },
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "connectionName": "shared_commondataserviceforapps",
+                          "operationId": "GetItem",
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                        },
+                        "parameters": {
+                          "entityName": "systemusers",
+                          "recordId": "@body('Get_Owner')?['_parentsystemuserid_value']",
+                          "$select": "systemuserid,fullname,internalemailaddress,isdisabled"
+                        },
+                        "authentication": "@parameters('$authentication')"
+                      }
+                    },
+                    "Has_Valid_Manager": {
+                      "actions": {
+                        "Create_Manager_Digest": {
+                          "runAfter": {},
+                          "metadata": {
+                            "operationMetadataId": "77583bfc-b088-4f8e-bd62-bd7f93aba9f9"
+                          },
+                          "type": "Table",
+                          "inputs": {
+                            "from": "@body('Filter_Overdue_7_Days')",
+                            "format": "HTML",
+                            "columns": [
+                              {
+                                "header": "Type",
+                                "value": "@item()?['Type']"
+                              },
+                              {
+                                "header": "Record",
+                                "value": "@item()?['Title']"
+                              },
+                              {
+                                "header": "Due Date",
+                                "value": "@formatDateTime(item()?['DueDate'],'yyyy-MM-dd')"
+                              }
+                            ]
+                          }
+                        },
+                        "Compose_Manager_Message": {
+                          "runAfter": {
+                            "Create_Manager_Digest": [
+                              "Succeeded"
+                            ]
+                          },
+                          "metadata": {
+                            "operationMetadataId": "114d0741-690c-46dd-9a82-516c1e4ff598"
+                          },
+                          "type": "Compose",
+                          "inputs": "@concat(\r\n  'Hello ',\r\n  body('Get_Manager')?['fullname'],\r\n  ',<br><br>Employee: ',\r\n  body('Get_Owner')?['fullname'],\r\n  '<br><br>The following ',\r\n  string(length(body('Filter_Overdue_7_Days'))),\r\n  ' records are at least 7 days overdue:',\r\n  '<br><br>',\r\n  body('Create_Manager_Digest'),\r\n  '<br><br>Please review these overdue records.'\r\n)"
+                        },
+                        "Notify_Manager": {
+                          "runAfter": {
+                            "Compose_Manager_Message": [
+                              "Succeeded"
+                            ]
+                          },
+                          "metadata": {
+                            "operationMetadataId": "57bc1b42-f0fd-4e1a-95ea-7c203b4389b2"
+                          },
+                          "type": "Workflow",
+                          "inputs": {
+                            "host": {
+                              "workflowReferenceName": "80de2166-eaf3-f111-a5ee-6045bd52ca7a"
+                            },
+                            "body": {
+                              "text": "@outputs('Get_Manager')?['body/internalemailaddress']",
+                              "text_1": "CRM Overdue Escalation",
+                              "text_2": "\tOverdue Escalation",
+                              "text_3": "@outputs('Compose_Manager_Message')",
+                              "text_4": "placeholder url",
+                              "text_5": "@workflow()?['run']?['name']",
+                              "text_6": "@workflow()?['run']?['name']"
+                            }
+                          }
+                        }
+                      },
+                      "runAfter": {
+                        "Get_Manager": [
+                          "Succeeded"
+                        ]
+                      },
+                      "else": {
+                        "actions": {
+                          "Notify_Admin_Invalid_Manager": {
+                            "runAfter": {},
+                            "metadata": {
+                              "operationMetadataId": "b6bc9a1f-ca5b-4114-bf0b-8c22ad3757fa"
+                            },
+                            "type": "Workflow",
+                            "inputs": {
+                              "host": {
+                                "workflowReferenceName": "80de2166-eaf3-f111-a5ee-6045bd52ca7a"
+                              },
+                              "body": {
+                                "text": "@outputs('Get_Owner')?['body/internalemailaddress']",
+                                "text_1": " Invalid Manager",
+                                "text_2": " Invalid Manager",
+                                "text_3": "@concat(\r\n  'The manager assigned to ',\r\n  body('Get_Owner')?['fullname'],\r\n  ' is invalid, disabled or has no email address. Manager escalation could not be delivered.'\r\n)",
+                                "text_4": "ph",
+                                "text_5": "@workflow()?['run']?['name']",
+                                "text_6": "@workflow()?['run']?['name']"
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "expression": {
+                        "equals": [
+                          "@and(\r\n  not(empty(body('Get_Manager')?['internalemailaddress'])),\r\n  equals(body('Get_Manager')?['isdisabled'],false),\r\n  not(equals(\r\n    body('Get_Manager')?['systemuserid'],\r\n    body('Get_Owner')?['systemuserid']\r\n  ))\r\n)",
+                          "@true"
+                        ]
+                      },
+                      "metadata": {
+                        "operationMetadataId": "28a2299e-5e53-4964-8812-1bdce930fc4c"
+                      },
+                      "type": "If"
+                    }
+                  },
+                  "runAfter": {},
+                  "else": {
+                    "actions": {
+                      "Notify_Admin_Missing_Manager": {
+                        "runAfter": {},
+                        "metadata": {
+                          "operationMetadataId": "b758a750-ee23-440e-a6ff-e6a014c7bfd6"
+                        },
+                        "type": "Workflow",
+                        "inputs": {
+                          "host": {
+                            "workflowReferenceName": "80de2166-eaf3-f111-a5ee-6045bd52ca7a"
+                          },
+                          "body": {
+                            "text": "@outputs('Get_Owner')?['body/internalemailaddress']",
+                            "text_1": "\tWF02 - Missing Manager",
+                            "text_2": "Admin Warning",
+                            "text_3": "@concat(\r\n  'The sales representative ',\r\n  body('Get_Owner')?['fullname'],\r\n  ' has records that are at least 7 days overdue, but no manager is assigned.'\r\n)",
+                            "text_4": "ph",
+                            "text_5": "@workflow()?['run']?['name']",
+                            "text_6": "@workflow()?['run']?['name']"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "expression": {
+                    "equals": [
+                      "@empty(body('Get_Owner')?['_parentsystemuserid_value'])",
+                      "@false"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "7e29c475-e489-4156-82e6-49a9a75bba39"
+                  },
+                  "type": "If"
+                }
+              },
+              "runAfter": {
+                "Filter_Overdue_7_Days": [
+                  "Succeeded"
+                ]
+              },
+              "expression": {
+                "greater": [
+                  "@length(body('Filter_Overdue_7_Days'))",
+                  0
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "3a03d2e3-2384-45ae-a1a6-25b7e893f333"
+              },
+              "type": "If"
+            }
+          },
+          "runAfter": {
+            "Unique_Owners": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "8e6b0e87-e1b1-49f2-a423-cc2c7a12c197"
+          },
+          "type": "Foreach"
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}
