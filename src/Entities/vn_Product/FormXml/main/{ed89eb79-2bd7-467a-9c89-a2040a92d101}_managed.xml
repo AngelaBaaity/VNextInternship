@@ -28,7 +28,7 @@
                       </cell>
                       <cell id="{bbc9ff57-e39a-444e-a41a-bcbb6fe3be45}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="SKU " languagecode="1033" />
                         </labels>
                         <control id="vn_sku" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="vn_sku" disabled="false" />
                       </cell>
@@ -48,7 +48,7 @@
                     <row>
                       <cell id="{25c651da-f851-421f-a5ce-71d5b5da8d7c}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Name" languagecode="1033" />
                         </labels>
                         <control id="vn_name" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="vn_name" disabled="false" />
                       </cell>
@@ -61,7 +61,7 @@
                     <row>
                       <cell id="{5b750bae-f5d0-4770-9c8e-d5f1d73fd3e0}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Unit Price" languagecode="1033" />
                         </labels>
                         <control id="vn_unitprice" classid="{533B9E00-756B-4312-95A0-DC888637AC78}" datafieldname="vn_unitprice" disabled="false" />
                       </cell>
@@ -82,7 +82,7 @@
                     <row>
                       <cell id="{b35d213c-d849-4185-98ea-87beaaa2944a}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Description" languagecode="1033" />
                         </labels>
                         <control id="vn_description" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="vn_description" disabled="false" />
                       </cell>
@@ -90,7 +90,7 @@
                     <row>
                       <cell id="{1365aac4-3867-4075-b4ff-2de94b50caf0}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Status" languagecode="1033" />
                         </labels>
                         <control id="header_statecode" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="statecode" disabled="false" />
                       </cell>

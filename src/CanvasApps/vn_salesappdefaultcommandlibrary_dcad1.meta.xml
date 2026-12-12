@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <CanvasApp xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <Name>vn_salesappdefaultcommandlibrary_dcad1</Name>
-  <AppVersion>2026-12-07T20:13:44Z</AppVersion>
+  <AppVersion>2026-12-12T14:48:31Z</AppVersion>
   <Status>Ready</Status>
   <CreatedByClientVersion>3.26112.12.0</CreatedByClientVersion>
   <MinClientVersion>0.0.0.0</MinClientVersion>
@@ -10,9 +10,9 @@
   <GalleryItemId xsi:nil="true"></GalleryItemId>
   <BackgroundColor>rgba(0, 176, 240, 1)</BackgroundColor>
   <DisplayName>SalesApp_DefaultCommandLibrary</DisplayName>
-  <Description xsi:nil="true"></Description>
+  <Description></Description>
   <CommitMessage>Saved by Command designer.</CommitMessage>
-  <Publisher xsi:nil="true"></Publisher>
+  <Publisher></Publisher>
   <AuthorizationReferences>[]</AuthorizationReferences>
   <ConnectionReferences>{}</ConnectionReferences>
   <DatabaseReferences>{"default.cds":{"databaseDetails":{"referenceType":"Environmental","environmentName":"default.cds"},"dataSources":{"Leads":{"entitySetName":"vn_leads","logicalName":"vn_lead"},"Opportunities":{"entitySetName":"vn_opportunities","logicalName":"vn_opportunity"},"Opportunity Lines":{"entitySetName":"vn_opportunitylines","logicalName":"vn_opportunityline"}}}}</DatabaseReferences>
@@ -21,10 +21,9 @@
   <CanConsumeAppPass>1</CanConsumeAppPass>
   <CanvasAppType>1</CanvasAppType>
   <BypassConsent>0</BypassConsent>
-  <AdminControlBypassConsent>0</AdminControlBypassConsent>
   <EmbeddedApp xsi:nil="true"></EmbeddedApp>
   <IntroducedVersion>1.0</IntroducedVersion>
-  <CdsDependencies>{"cdsdependencies":[{"logicalname":"vn_lead","componenttype":1},{"logicalname":"vn_opportunity","componenttype":1},{"logicalname":"vn_opportunityline","componenttype":1}]}</CdsDependencies>
+  <CdsDependencies>{"cdsdependencies":[{"componenttype":1,"logicalname":"vn_lead"},{"componenttype":1,"logicalname":"vn_opportunity"},{"componenttype":1,"logicalname":"vn_opportunityline"}]}</CdsDependencies>
   <IsCustomizable>1</IsCustomizable>
   <BackgroundImageUri>/CanvasApps/vn_salesappdefaultcommandlibrary_dcad1_BackgroundImageUri</BackgroundImageUri>
   <DocumentUri>/CanvasApps/vn_salesappdefaultcommandlibrary_dcad1_DocumentUri.msapp</DocumentUri>

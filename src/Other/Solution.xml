@@ -1,12 +1,12 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<ImportExportXml version="9.2.26112.154" SolutionPackageVersion="9.2" languagecode="1033" generatedBy="CrmLive" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" OrganizationVersion="9.2.26112.154" OrganizationSchemaType="Standard" CRMServerServiceabilityVersion="9.2.26113.00156">
+<ImportExportXml version="9.2.26114.157" SolutionPackageVersion="9.2" languagecode="1033" generatedBy="CrmLive" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" OrganizationVersion="9.2.26114.157" OrganizationSchemaType="Standard" CRMServerServiceabilityVersion="9.2.26114.00157">
   <SolutionManifest>
     <UniqueName>vnextinternshipcrm</UniqueName>
     <LocalizedNames>
       <LocalizedName description="VNEXTInternshipCRM" languagecode="1033" />
     </LocalizedNames>
     <Descriptions />
-    <Version>1.0.0.1</Version>
+    <Version>1.0.0.4</Version>
     <Managed>2</Managed>
     <Publisher>
       <UniqueName>VNEXT</UniqueName>
@@ -91,6 +91,10 @@
       <RootComponent type="1" schemaName="vn_opportunityline" behavior="0" />
       <RootComponent type="1" schemaName="vn_opportunitysalesprocess" behavior="0" />
       <RootComponent type="1" schemaName="vn_product" behavior="0" />
+      <RootComponent type="20" id="{0543ee9b-18e8-f111-84ec-6045bd52ca7a}" behavior="0" />
+      <RootComponent type="20" id="{418ba226-f8eb-f111-84ec-6045bd52ca7a}" behavior="0" />
+      <RootComponent type="20" id="{9690c643-18e8-f111-84ec-6045bd52ca7a}" behavior="0" />
+      <RootComponent type="20" id="{fec3677d-18e8-f111-84ec-6045bd52ca7a}" behavior="0" />
       <RootComponent type="29" id="{61ca8d80-bdf4-f111-a5ed-6045bd52ca7a}" behavior="0" />
       <RootComponent type="29" id="{639c67f9-f1e4-f111-84e9-6045bd52ca7a}" behavior="0" />
       <RootComponent type="29" id="{72d20cc0-75f2-f111-a5ee-6045bd52ca7a}" behavior="0" />
@@ -116,23 +120,24 @@
       <RootComponent type="62" schemaName="vn_SalesApp" behavior="0" />
       <RootComponent type="66" schemaName="vn_VNEXT.CRM.Controls.DealHealthPanel" behavior="0" />
       <RootComponent type="80" schemaName="vn_SalesApp" behavior="0" />
+      <RootComponent type="91" id="{4bffc84b-90c3-4674-9020-2a1e8260027e}" schemaName="VNEXT.CRMPlugins.VNEXTCRMPlugins, Version=0.1.0.0, Culture=neutral, PublicKeyToken=2bd05962159bc00c" behavior="0" />
     </RootComponents>
     <MissingDependencies>
       <MissingDependency>
         <Required type="1" schemaName="adx_externalidentity" displayName="External Identity" solution="PowerPages_RuntimeCore (1.0.2609.1)">
-          <package appName="Power Pages Core Package" version="1.1.2610.280">PowerPages_Core (1.1.2610.280)</package>
+          <package appName="Power Pages Core Package" version="1.1.2610.278">PowerPages_Core (1.1.2610.278)</package>
         </Required>
         <Dependent type="1" schemaName="contact" displayName="Contact" />
       </MissingDependency>
       <MissingDependency>
         <Required type="1" schemaName="adx_invitation" displayName="Invitation" solution="PowerPages_RuntimeCore (1.0.2609.1)">
-          <package appName="Power Pages Core Package" version="1.1.2610.280">PowerPages_Core (1.1.2610.280)</package>
+          <package appName="Power Pages Core Package" version="1.1.2610.278">PowerPages_Core (1.1.2610.278)</package>
         </Required>
         <Dependent type="1" schemaName="contact" displayName="Contact" />
       </MissingDependency>
       <MissingDependency>
         <Required type="1" schemaName="adx_webformsession" displayName="Multistep Form Session" solution="PowerPages_RuntimeCore (1.0.2609.1)">
-          <package appName="Power Pages Core Package" version="1.1.2610.280">PowerPages_Core (1.1.2610.280)</package>
+          <package appName="Power Pages Core Package" version="1.1.2610.278">PowerPages_Core (1.1.2610.278)</package>
         </Required>
         <Dependent type="1" schemaName="contact" displayName="Contact" />
       </MissingDependency>
@@ -141,66 +146,50 @@
         <Dependent type="1" schemaName="contact" displayName="Contact" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="1" schemaName="powerpagessiteaifeedback" displayName="Power Pages Site AI Feedback" solution="PowerPages_RuntimeExtensions (1.1.2610.4)">
-          <package appName="Power Pages Core Package" version="1.1.2610.280">PowerPages_Core (1.1.2610.280)</package>
+        <Required type="1" schemaName="powerpagessiteaifeedback" displayName="Power Pages Site AI Feedback" solution="PowerPages_RuntimeExtensions (1.1.2609.4)">
+          <package appName="Power Pages Core Package" version="1.1.2610.278">PowerPages_Core (1.1.2610.278)</package>
         </Required>
         <Dependent type="1" schemaName="contact" displayName="Contact" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="1" schemaName="powerpagesusermapping" displayName="PowerPagesUserMapping" solution="PowerPages_RuntimeExtensions (1.1.2610.4)">
-          <package appName="Power Pages Core Package" version="1.1.2610.280">PowerPages_Core (1.1.2610.280)</package>
+        <Required type="1" schemaName="powerpagesusermapping" displayName="PowerPagesUserMapping" solution="PowerPages_RuntimeExtensions (1.1.2609.4)">
+          <package appName="Power Pages Core Package" version="1.1.2610.278">PowerPages_Core (1.1.2610.278)</package>
         </Required>
         <Dependent type="1" schemaName="contact" displayName="Contact" />
       </MissingDependency>
       <MissingDependency>
         <Required type="10" schemaName="adx_invitation_invitecontacts" displayName="adx_invitation_invitecontacts" parentSchemaName="adx_invitation" parentDisplayName="Invitation" solution="PowerPages_RuntimeCore (1.0.2609.1)">
-          <package appName="Power Pages Core Package" version="1.1.2610.280">PowerPages_Core (1.1.2610.280)</package>
+          <package appName="Power Pages Core Package" version="1.1.2610.278">PowerPages_Core (1.1.2610.278)</package>
         </Required>
         <Dependent type="10" schemaName="adx_invitation_invitecontacts" displayName="adx_invitation_invitecontacts" parentSchemaName="adx_invitation" parentDisplayName="Invitation" />
       </MissingDependency>
       <MissingDependency>
         <Required type="10" schemaName="adx_invitation_redeemedcontacts" displayName="adx_invitation_redeemedcontacts" parentSchemaName="adx_invitation" parentDisplayName="Invitation" solution="PowerPages_RuntimeCore (1.0.2609.1)">
-          <package appName="Power Pages Core Package" version="1.1.2610.280">PowerPages_Core (1.1.2610.280)</package>
+          <package appName="Power Pages Core Package" version="1.1.2610.278">PowerPages_Core (1.1.2610.278)</package>
         </Required>
         <Dependent type="10" schemaName="adx_invitation_redeemedcontacts" displayName="adx_invitation_redeemedcontacts" parentSchemaName="adx_invitation" parentDisplayName="Invitation" />
       </MissingDependency>
       <MissingDependency>
         <Required type="10" schemaName="msa_contact_managingpartner" displayName="msa_contact_managingpartner" parentSchemaName="account" parentDisplayName="Account" solution="PowerPages_RuntimeCoreDependencies (1.0.2609.1)">
-          <package appName="Power Pages Core Package" version="1.1.2610.280">PowerPages_Core (1.1.2610.280)</package>
+          <package appName="Power Pages Core Package" version="1.1.2610.278">PowerPages_Core (1.1.2610.278)</package>
         </Required>
         <Dependent type="10" schemaName="msa_contact_managingpartner" displayName="msa_contact_managingpartner" parentSchemaName="account" parentDisplayName="Account" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="10" schemaName="powerpagecomponent_mspp_webrole_contact" displayName="powerpagecomponent_mspp_webrole_contact" parentSchemaName="powerpagecomponent" parentDisplayName="Site Component" solution="PowerPages_RuntimeExtensions (1.1.2610.4)">
-          <package appName="Power Pages Core Package" version="1.1.2610.280">PowerPages_Core (1.1.2610.280)</package>
+        <Required type="10" schemaName="powerpagecomponent_mspp_webrole_contact" displayName="powerpagecomponent_mspp_webrole_contact" parentSchemaName="powerpagecomponent" parentDisplayName="Site Component" solution="PowerPages_RuntimeExtensions (1.1.2609.4)">
+          <package appName="Power Pages Core Package" version="1.1.2610.278">PowerPages_Core (1.1.2610.278)</package>
         </Required>
         <Dependent type="10" schemaName="powerpagecomponent_mspp_webrole_contact" displayName="powerpagecomponent_mspp_webrole_contact" parentSchemaName="powerpagecomponent" parentDisplayName="Site Component" />
       </MissingDependency>
       <MissingDependency>
         <Required type="2" schemaName="adx_identity_accessfailedcount" displayName="Access Failed Count" parentSchemaName="contact" parentDisplayName="Contact" solution="PowerPages_RuntimeCore (1.0.2609.1)">
-          <package appName="Power Pages Core Package" version="1.1.2610.280">PowerPages_Core (1.1.2610.280)</package>
+          <package appName="Power Pages Core Package" version="1.1.2610.278">PowerPages_Core (1.1.2610.278)</package>
         </Required>
         <Dependent type="2" schemaName="adx_identity_accessfailedcount" displayName="Access Failed Count" parentSchemaName="contact" parentDisplayName="Contact" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="20" displayName="VNEXT – Sales Administrator" solution="Active" id="{0543ee9b-18e8-f111-84ec-6045bd52ca7a}" />
-        <Dependent type="80" schemaName="vn_SalesApp" displayName="Sales App" />
-      </MissingDependency>
-      <MissingDependency>
-        <Required type="20" displayName="VNEXT – Internal Process Writer" solution="Active" id="{418ba226-f8eb-f111-84ec-6045bd52ca7a}" />
-        <Dependent type="80" schemaName="vn_SalesApp" displayName="Sales App" />
-      </MissingDependency>
-      <MissingDependency>
-        <Required type="20" displayName="VNEXT – Sales Representative" solution="Active" id="{9690c643-18e8-f111-84ec-6045bd52ca7a}" />
-        <Dependent type="80" schemaName="vn_SalesApp" displayName="Sales App" />
-      </MissingDependency>
-      <MissingDependency>
-        <Required type="20" displayName="VNEXT – Sales Manager" solution="Active" id="{fec3677d-18e8-f111-84ec-6045bd52ca7a}" />
-        <Dependent type="80" schemaName="vn_SalesApp" displayName="Sales App" />
-      </MissingDependency>
-      <MissingDependency>
         <Required type="60" displayName="Task" parentDisplayName="Task" solution="msdynce_Activities (9.0.1.2033)" id="{16654191-19ad-48ca-9e46-c4b4fbdad76f}">
-          <package appName="msdynce_Activities" version="9.0.26104.261016001">msdynce_EnableUCIByDefault (9.0.26104.261016001)</package>
+          <package appName="msdynce_Activities" version="9.0.26114.261124007">msdynce_EnableUCIByDefault (9.0.26114.261124007)</package>
         </Required>
         <Dependent type="60" displayName="Task" parentDisplayName="Task" id="{16654191-19ad-48ca-9e46-c4b4fbdad76f}" />
       </MissingDependency>
@@ -218,7 +207,7 @@
       </MissingDependency>
       <MissingDependency>
         <Required type="60" displayName="Phone Call" parentDisplayName="Phone Call" solution="msdynce_Activities (9.0.1.2033)" id="{a91390a5-99bb-4d10-9eee-3a5c87f841f1}">
-          <package appName="msdynce_Activities" version="9.0.26104.261016001">msdynce_EnableUCIByDefault (9.0.26104.261016001)</package>
+          <package appName="msdynce_Activities" version="9.0.26114.261124007">msdynce_EnableUCIByDefault (9.0.26114.261124007)</package>
         </Required>
         <Dependent type="60" displayName="Phone Call" parentDisplayName="Phone Call" id="{a91390a5-99bb-4d10-9eee-3a5c87f841f1}" />
       </MissingDependency>
@@ -227,18 +216,6 @@
           <package appName="AppModule Web Resources Package" version="2.5">AppModuleWebResources (2.5)</package>
         </Required>
         <Dependent type="80" schemaName="vn_SalesApp" displayName="Sales App" />
-      </MissingDependency>
-      <MissingDependency>
-        <Required type="90" schemaName="VNEXT.CRM.Plugins.CustomAPIs.QualifyLeadPlugin, VNEXT.CRMPlugins.VNEXTCRMPlugins, Version=0.1.0.0, Culture=neutral, PublicKeyToken=2bd05962159bc00c" displayName="VNEXT.CRM.Plugins.CustomAPIs.QualifyLeadPlugin" solution="Active" id="{f2662904-c081-4edc-901f-c4d2b1695808}" />
-        <Dependent type="CustomAPI" displayName="vn_QualifyLead" id.uniquename="vn_QualifyLead" />
-      </MissingDependency>
-      <MissingDependency>
-        <Required type="90" schemaName="VNEXT.CRM.Plugins.EditOpportunityLinePlugin, VNEXT.CRMPlugins.VNEXTCRMPlugins, Version=0.1.0.0, Culture=neutral, PublicKeyToken=2bd05962159bc00c" displayName="VNEXT.CRM.Plugins.EditOpportunityLinePlugin" solution="Active" id="{489160e3-ab2d-436b-8ba0-4d6f7787b9ca}" />
-        <Dependent type="CustomAPI" displayName="vn_EditOpportunityLine" id.uniquename="vn_EditOpportunityLine" />
-      </MissingDependency>
-      <MissingDependency>
-        <Required type="90" schemaName="VNEXT.CRM.Plugins.TransitionOpportunityPlugin, VNEXT.CRMPlugins.VNEXTCRMPlugins, Version=0.1.0.0, Culture=neutral, PublicKeyToken=2bd05962159bc00c" displayName="VNEXT.CRM.Plugins.TransitionOpportunityPlugin" solution="Active" id="{c4c92ea1-c664-4870-a938-3cd1b312a66c}" />
-        <Dependent type="CustomAPI" displayName="vn_TransitionOpportunity" id.uniquename="vn_TransitionOpportunity" />
       </MissingDependency>
       <MissingDependency>
         <Required type="appactionrule" displayName="msdyn_Mscrm.AddExisting!1" solution="msdyn_SystemAppActions (9.1.0.57)" id.uniquename="msdyn_Mscrm.AddExisting!1">

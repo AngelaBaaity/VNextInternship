@@ -30,7 +30,7 @@
                     <row>
                       <cell id="{2A1BDC4B-7BA4-4199-BB47-9E6DE0E56415}">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Owner" languagecode="1033" />
                         </labels>
                         <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" />
                       </cell>
@@ -38,7 +38,7 @@
                     <row>
                       <cell id="{84bdb69d-a702-44ec-a5d2-b24942be4746}">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Type" languagecode="1033" />
                         </labels>
                         <control id="new_type" classid="{3ef39988-22bb-4f0b-bbbe-64b5a3748aee}" datafieldname="new_type" />
                       </cell>
@@ -46,7 +46,7 @@
                     <row>
                       <cell id="{a3591cf5-1e63-42bd-bcdf-e50cf3300912}">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Date/Time" languagecode="1033" />
                         </labels>
                         <control id="new_datetime" classid="{5b773807-9fb2-42db-97c3-7a91eff8adff}" datafieldname="new_datetime" />
                       </cell>
@@ -54,7 +54,7 @@
                     <row>
                       <cell id="{2468bc2b-5220-40a3-9b1b-b48eebe11e27}">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Location" languagecode="1033" />
                         </labels>
                         <control id="new_location" classid="{3ef39988-22bb-4f0b-bbbe-64b5a3748aee}" datafieldname="new_location" />
                       </cell>
@@ -62,7 +62,7 @@
                     <row>
                       <cell id="{73a4ad71-033e-4821-a7be-844aedaf9e62}">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Organizer" languagecode="1033" />
                         </labels>
                         <control id="new_organizer" classid="{270bd3db-d9af-4782-9025-509e298dec0a}" datafieldname="new_organizer" />
                       </cell>
@@ -70,7 +70,7 @@
                     <row>
                       <cell id="{14cb2ec0-99e4-421b-810b-0c05e04d2717}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="" languagecode="1033" />
+                          <label description="Status Reason" languagecode="1033" />
                         </labels>
                         <control id="statuscode" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="statuscode" disabled="false" />
                       </cell>
