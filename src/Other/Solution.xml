@@ -105,8 +105,8 @@
       <RootComponent type="29" id="{bda0bbfc-77f2-f111-a5ee-6045bd52ca7a}" behavior="0" />
       <RootComponent type="29" id="{c75a5b52-8ced-f111-84ec-6045bd52ca7a}" behavior="0" />
       <RootComponent type="29" id="{e96b5fb6-ade6-f111-84e9-6045bd52ca7a}" behavior="0" />
-      <RootComponent type="300" schemaName="crf8d_salesrepworkbench_818b3" behavior="0" />
       <RootComponent type="300" schemaName="vn_salesappdefaultcommandlibrary_dcad1" behavior="0" />
+      <RootComponent type="300" schemaName="vn_salesrepworkbench_f2f3a" behavior="0" />
       <RootComponent type="60" id="{78d82a45-33e5-f111-84e9-6045bd52ca7a}" behavior="0" />
       <RootComponent type="60" id="{fbd447da-31e5-f111-84e9-6045bd52ca7a}" behavior="0" />
       <RootComponent type="61" schemaName="vn_addline" behavior="0" />

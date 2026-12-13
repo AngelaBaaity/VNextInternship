@@ -18,7 +18,6 @@
           <cell name="vn_discountamount" width="140" />
           <cell name="vn_grossamount" width="123" />
           <cell name="vn_netamount" width="110" />
-          <cell name="vn_discountamount_base" width="180" />
         </row>
       </grid>
     </layoutxml>
@@ -35,7 +34,6 @@
           <attribute name="vn_discountamount" />
           <attribute name="vn_grossamount" />
           <attribute name="vn_netamount" />
-          <attribute name="vn_discountamount_base" />
         </entity>
       </fetch>
     </fetchxml>

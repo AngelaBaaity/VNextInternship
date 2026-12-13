@@ -793,6 +793,14 @@
       <statecode>0</statecode>
       <statuscode>1</statuscode>
     </connectionreference>
+    <connectionreference connectionreferencelogicalname="vn_sharedcommondataserviceforapps_251a5">
+      <connectionreferencedisplayname>Microsoft Dataverse vnextinternshipcrm-251a5</connectionreferencedisplayname>
+      <connectorid>/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps</connectorid>
+      <iscustomizable>1</iscustomizable>
+      <promptingbehavior>0</promptingbehavior>
+      <statecode>0</statecode>
+      <statuscode>1</statuscode>
+    </connectionreference>
     <connectionreference connectionreferencelogicalname="vn_sharedcommondataserviceforapps_d7442">
       <connectionreferencedisplayname>Microsoft Dataverse vnextinternshipcrm-d7442</connectionreferencedisplayname>
       <connectorid>/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps</connectorid>
@@ -804,6 +812,14 @@
     <connectionreference connectionreferencelogicalname="vn_sharedoffice365_7b369">
       <connectionreferencedisplayname>Office 365 Outlook vnextinternshipcrm-7b369</connectionreferencedisplayname>
       <connectorid>/providers/Microsoft.PowerApps/apis/shared_office365</connectorid>
+      <iscustomizable>1</iscustomizable>
+      <promptingbehavior>0</promptingbehavior>
+      <statecode>0</statecode>
+      <statuscode>1</statuscode>
+    </connectionreference>
+    <connectionreference connectionreferencelogicalname="vn_VNEXTAutomationWorker">
+      <connectionreferencedisplayname>VNEXT Automation Worker</connectionreferencedisplayname>
+      <connectorid>/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps</connectorid>
       <iscustomizable>1</iscustomizable>
       <promptingbehavior>0</promptingbehavior>
       <statecode>0</statecode>

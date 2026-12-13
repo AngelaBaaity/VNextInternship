@@ -115,8 +115,8 @@
                 },
                 "parameters": {
                   "emailMessage/To": "@triggerBody()['text']",
-                  "emailMessage/Subject": "@triggerBody()['text_1']",
-                  "emailMessage/Body": "<p>@{triggerBody()['text_3']}</p>",
+                  "emailMessage/Subject": "@{triggerBody()['text_2']}:@{triggerBody()['text_1']}",
+                  "emailMessage/Body": "<p>@{triggerBody()['text_3']}<br>\n<br>\n<br>\n<br>\nOpen Record : @{triggerBody()['text_4']}<br>\n<br>\nCorrelationID : @{triggerBody()['text_5']}</p>",
                   "emailMessage/Importance": "Normal"
                 },
                 "authentication": {
@@ -125,7 +125,7 @@
                 }
               }
             },
-            "Respond_to_a_Power_App_or_flow_2": {
+            "successfull_delivery": {
               "runAfter": {
                 "Send_an_email_(V2)": [
                   "Succeeded"
@@ -141,6 +141,86 @@
                 "body": {
                   "status": "Success",
                   "details": "Email send accepted by connector",
+                  "correlationid": "@triggerBody()['text_5']"
+                },
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "title": "Status",
+                      "x-ms-dynamically-added": true,
+                      "type": "string"
+                    },
+                    "details": {
+                      "title": "Details",
+                      "x-ms-dynamically-added": true,
+                      "type": "string"
+                    },
+                    "correlationid": {
+                      "title": "CorrelationId",
+                      "x-ms-dynamically-added": true,
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            },
+            "failed": {
+              "runAfter": {
+                "Send_an_email_(V2)": [
+                  "Failed"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "3cca9ee2-d279-4718-83fb-8734b8bb1d92"
+              },
+              "type": "Response",
+              "kind": "PowerApp",
+              "inputs": {
+                "statusCode": 200,
+                "body": {
+                  "status": "Failed",
+                  "details": "Email connector reported a failure. Review run history.",
+                  "correlationid": "@triggerBody()['text_5']"
+                },
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "title": "Status",
+                      "x-ms-dynamically-added": true,
+                      "type": "string"
+                    },
+                    "details": {
+                      "title": "Details",
+                      "x-ms-dynamically-added": true,
+                      "type": "string"
+                    },
+                    "correlationid": {
+                      "title": "CorrelationId",
+                      "x-ms-dynamically-added": true,
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            },
+            "timeout": {
+              "runAfter": {
+                "Send_an_email_(V2)": [
+                  "TimedOut"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "ac6fc0a1-5e62-42d9-ab49-0313edd5abe4"
+              },
+              "type": "Response",
+              "kind": "PowerApp",
+              "inputs": {
+                "statusCode": 200,
+                "body": {
+                  "status": "Uncertain",
+                  "details": "\tEmail delivery uncertain. Request Timed Out",
                   "correlationid": "@triggerBody()['text_5']"
                 },
                 "schema": {
@@ -210,28 +290,22 @@
           "expression": {
             "and": [
               {
-                "not": {
-                  "equals": [
-                    "@triggerBody()['text']",
-                    null
-                  ]
-                }
+                "equals": [
+                  "@empty(trim(coalesce(triggerBody()?['text'], '')))",
+                  "@false"
+                ]
               },
               {
-                "not": {
-                  "equals": [
-                    "@triggerBody()['text_1']",
-                    null
-                  ]
-                }
+                "equals": [
+                  "@empty(trim(coalesce(triggerBody()?['text_1'], '')))",
+                  "@false"
+                ]
               },
               {
-                "not": {
-                  "equals": [
-                    "@triggerBody()['text_3']",
-                    null
-                  ]
-                }
+                "equals": [
+                  "@empty(trim(coalesce(triggerBody()?['text_3'], '')))",
+                  "@false"
+                ]
               }
             ]
           },
@@ -242,7 +316,7 @@
         }
       }
     },
-    "templateName": null
+    "templateName": ""
   },
   "schemaVersion": "1.0.0.0"
 }
