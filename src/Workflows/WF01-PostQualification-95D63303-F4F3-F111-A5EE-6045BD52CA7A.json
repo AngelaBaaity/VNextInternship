@@ -1,19 +1,10 @@
 {
   "properties": {
     "connectionReferences": {
-      "shared_commondataserviceforapps": {
+      "shared_commondataserviceforapps_2": {
         "runtimeSource": "embedded",
         "connection": {
-          "connectionReferenceLogicalName": "vn_sharedcommondataserviceforapps_d7442"
-        },
-        "api": {
-          "name": "shared_commondataserviceforapps"
-        }
-      },
-      "shared_commondataserviceforapps_1": {
-        "runtimeSource": "embedded",
-        "connection": {
-          "connectionReferenceLogicalName": "vn_sharedcommondataserviceforapps_251a5"
+          "connectionReferenceLogicalName": "vn_VNEXTAutomationWorker"
         },
         "api": {
           "name": "shared_commondataserviceforapps"
@@ -41,7 +32,7 @@
           "type": "OpenApiConnectionWebhook",
           "inputs": {
             "host": {
-              "connectionName": "shared_commondataserviceforapps_1",
+              "connectionName": "shared_commondataserviceforapps_2",
               "operationId": "SubscribeWebhookTrigger",
               "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
             },
@@ -65,7 +56,7 @@
           "type": "OpenApiConnection",
           "inputs": {
             "host": {
-              "connectionName": "shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps_2",
               "operationId": "GetItem",
               "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
             },
@@ -87,7 +78,7 @@
               "type": "OpenApiConnection",
               "inputs": {
                 "host": {
-                  "connectionName": "shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps_2",
                   "operationId": "GetItem",
                   "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
                 },
@@ -111,7 +102,7 @@
               "type": "OpenApiConnection",
               "inputs": {
                 "host": {
-                  "connectionName": "shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps_2",
                   "operationId": "GetItem",
                   "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
                 },
@@ -159,20 +150,20 @@
               "type": "OpenApiConnection",
               "inputs": {
                 "host": {
-                  "connectionName": "shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps_2",
                   "operationId": "ListRecords",
                   "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
                 },
                 "parameters": {
                   "entityName": "tasks",
                   "$select": "activityid,vn_automationkey,_ownerid_value,_regardingobjectid_value",
-                  "$filter": "vn_automationkey eq 'Outputs of Automation_Key'",
+                  "$filter": "vn_automationkey eq '@{outputs('Automation_Key')}'",
                   "$top": 1
                 },
                 "authentication": "@parameters('$authentication')"
               }
             },
-            "Condition_2": {
+            "task_doesnt_exist_": {
               "actions": {
                 "Add_a_new_row": {
                   "runAfter": {},
@@ -182,7 +173,7 @@
                   "type": "OpenApiConnection",
                   "inputs": {
                     "host": {
-                      "connectionName": "shared_commondataserviceforapps",
+                      "connectionName": "shared_commondataserviceforapps_2",
                       "operationId": "CreateRecord",
                       "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
                     },
@@ -285,7 +276,7 @@
             },
             "Run_a_Child_Flow": {
               "runAfter": {
-                "Condition_2": [
+                "task_doesnt_exist_": [
                   "Succeeded"
                 ]
               },
@@ -302,7 +293,7 @@
                   "text_1": "New qualification follow-up Task",
                   "text_2": "PostQualification",
                   "text_3": "Your qualified Lead has a follow-up Task due at 09:00 UTC on the next day.",
-                  "text_4": "Link to the resulting Opportunity",
+                  "text_4": "@{parameters('\tVNEXT Environment URL (vn_VNEXTEnvironmentURL)')}/main.aspx?pagetype=entityrecord&etn=vn_opportunity&id=@{outputs('Get_Opportunity')?['body/vn_opportunityid']}",
                   "text_5": "@outputs('Automation_Key')",
                   "text_6": "@workflow()?['run']?['name']"
                 }
@@ -349,7 +340,7 @@
                 "not": {
                   "equals": [
                     "@triggerOutputs()?['body/_vn_opportunity_value']",
-                    null
+                    "@null"
                   ]
                 }
               },
@@ -357,7 +348,7 @@
                 "not": {
                   "equals": [
                     "@triggerOutputs()?['body/vn_qualifiedon']",
-                    null
+                    "@null"
                   ]
                 }
               }

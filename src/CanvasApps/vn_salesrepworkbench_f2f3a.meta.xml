@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <CanvasApp xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <Name>vn_salesrepworkbench_f2f3a</Name>
-  <AppVersion>2026-12-13T16:18:25Z</AppVersion>
+  <AppVersion>2026-12-15T23:37:54Z</AppVersion>
   <Status>Ready</Status>
   <CreatedByClientVersion>0.0.0.0</CreatedByClientVersion>
   <MinClientVersion>0.0.0.0</MinClientVersion>
@@ -28,8 +28,8 @@
   <IsCustomizable>1</IsCustomizable>
   <CodeAppPackageUris>
     <CodeAppPackageUri>/CanvasApps/vn_salesrepworkbench_f2f3a_CodeAppPackages/index.html_ContentType_text/html</CodeAppPackageUri>
-    <CodeAppPackageUri>/CanvasApps/vn_salesrepworkbench_f2f3a_CodeAppPackages/assets/index-D91Xk67m.js_ContentType_application/javascript</CodeAppPackageUri>
-    <CodeAppPackageUri>/CanvasApps/vn_salesrepworkbench_f2f3a_CodeAppPackages/assets/index-gYrSub2x.css_ContentType_text/css</CodeAppPackageUri>
+    <CodeAppPackageUri>/CanvasApps/vn_salesrepworkbench_f2f3a_CodeAppPackages/assets/index-BvGQg9SC.css_ContentType_text/css</CodeAppPackageUri>
+    <CodeAppPackageUri>/CanvasApps/vn_salesrepworkbench_f2f3a_CodeAppPackages/assets/index-CpqTtTqL.js_ContentType_application/javascript</CodeAppPackageUri>
     <CodeAppPackageUri>/CanvasApps/vn_salesrepworkbench_f2f3a_CodeAppPackages/vite.svg_ContentType_image/svg+xml</CodeAppPackageUri>
   </CodeAppPackageUris>
 </CanvasApp>

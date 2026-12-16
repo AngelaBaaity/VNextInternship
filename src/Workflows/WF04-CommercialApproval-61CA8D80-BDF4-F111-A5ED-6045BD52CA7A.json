@@ -1,10 +1,10 @@
 {
   "properties": {
     "connectionReferences": {
-      "shared_commondataserviceforapps": {
+      "shared_commondataserviceforapps_1": {
         "runtimeSource": "embedded",
         "connection": {
-          "connectionReferenceLogicalName": "vn_sharedcommondataserviceforapps_d7442"
+          "connectionReferenceLogicalName": "vn_VNEXTAutomationWorker"
         },
         "api": {
           "name": "shared_commondataserviceforapps"
@@ -13,7 +13,7 @@
       "shared_approvals": {
         "runtimeSource": "embedded",
         "connection": {
-          "connectionReferenceLogicalName": "vn_sharedapprovals_59b33"
+          "connectionReferenceLogicalName": "vn_ApprovalsAutomationWorker"
         },
         "api": {
           "name": "shared_approvals"
@@ -41,7 +41,7 @@
           "type": "OpenApiConnectionWebhook",
           "inputs": {
             "host": {
-              "connectionName": "shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps_1",
               "operationId": "SubscribeWebhookTrigger",
               "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
             },
@@ -64,7 +64,7 @@
           "type": "OpenApiConnection",
           "inputs": {
             "host": {
-              "connectionName": "shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps_1",
               "operationId": "GetItem",
               "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
             },
@@ -87,7 +87,7 @@
           "type": "OpenApiConnection",
           "inputs": {
             "host": {
-              "connectionName": "shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps_1",
               "operationId": "GetItem",
               "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
             },
@@ -108,13 +108,14 @@
               "type": "OpenApiConnection",
               "inputs": {
                 "host": {
-                  "connectionName": "shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps_1",
                   "operationId": "GetItem",
                   "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
                 },
                 "parameters": {
                   "entityName": "systemusers",
-                  "recordId": "@outputs('Get_Approval_Request')?['body/_vn_approver_value']"
+                  "recordId": "@outputs('Get_Approval_Request')?['body/_vn_approver_value']",
+                  "$select": "systemuserid, fullname, internalemailaddress, azureactivedirectoryobjectid, isdisabled"
                 },
                 "authentication": "@parameters('$authentication')"
               }
@@ -140,11 +141,11 @@
                 },
                 "parameters": {
                   "approvalType": "Basic",
-                  "WebhookApprovalCreationInput/title": "Commercial Approval Required",
-                  "WebhookApprovalCreationInput/assignedTo": ";@{outputs('Get_Approver')?['body/internalemailaddress']};",
-                  "WebhookApprovalCreationInput/details": "Opportunity: @{outputs('Get_Opportunity')?['body/vn_name']}Submitted Total:@{outputs('Get_Opportunity')?['body/vn_total']}Maximum Discount:@{outputs('Get_Approval_Request')?['body/vn_maxdiscount']}Request ID:@{outputs('Get_Approval_Request')?['body/vn_approvalrequestid']}",
+                  "WebhookApprovalCreationInput/title": "WF04 - Commercial Approval - :  @{outputs('Get_Approval_Request')?['body/vn_approvalrequestid']}",
+                  "WebhookApprovalCreationInput/assignedTo": "@{outputs('Get_Approver')?['body/internalemailaddress']};",
+                  "WebhookApprovalCreationInput/details": "Commercial approval required\n\nOpportunity: @{outputs('Get_Opportunity')?['body/vn_name']}\n\nSubmitted Total: @{outputs('Get_Approval_Request')?['body/vn_total']}\n\nMaximum Discount: @{outputs('Get_Approval_Request')?['body/vn_maxdiscount']}\n\nRequest ID:@{outputs('Get_Approval_Request')?['body/vn_approvalrequestid']}\n\nPlease review the proposal and approve or reject it.\n\nComments are required when rejecting.",
                   "WebhookApprovalCreationInput/enableNotifications": true,
-                  "WebhookApprovalCreationInput/enableReassignment": true
+                  "WebhookApprovalCreationInput/enableReassignment": false
                 },
                 "authentication": "@parameters('$authentication')",
                 "retryPolicy": {
@@ -172,7 +173,7 @@
                     "operationMetadataId": "17fda356-e0ef-4420-b388-b4c8820215d7"
                   },
                   "type": "Compose",
-                  "inputs": "@body('Wait_For_Manager_Approval')?['outcome']"
+                  "inputs": "@outputs('Wait_For_Manager_Approval')?['body/outcome']"
                 },
                 "Decision_Comments": {
                   "runAfter": {
@@ -184,7 +185,7 @@
                     "operationMetadataId": "aa987cd1-da62-458e-abfe-87040ce1f52a"
                   },
                   "type": "Compose",
-                  "inputs": "@coalesce(first(body('Wait_For_Manager_Approval')?['responses'])?['comments'], '')"
+                  "inputs": "@coalesce(\r\n    first(body('Wait_For_Manager_Approval')?['responses'])?['comments'],\r\n    ''\r\n)"
                 },
                 "Is_Valid_Response": {
                   "actions": {
@@ -196,7 +197,7 @@
                       "type": "OpenApiConnection",
                       "inputs": {
                         "host": {
-                          "connectionName": "shared_commondataserviceforapps",
+                          "connectionName": "shared_commondataserviceforapps_1",
                           "operationId": "PerformBoundAction",
                           "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
                         },
@@ -206,9 +207,9 @@
                           "recordId": "@outputs('Get_Opportunity')?['body/vn_opportunityid']",
                           "item/Operation": "RecordDecision",
                           "item/RequestId": "@outputs('Get_Approval_Request')?['body/vn_approvalrequestid']",
+                          "item/Comments": "@outputs('Decision_Comments')",
                           "item/ResponderEntraId": "@outputs('Responder_Entra_ID')",
-                          "item/Outcome": "@outputs('Decision_Outcome')",
-                          "item/Comments": "@outputs('Decision_Comments')"
+                          "item/Outcome": "@outputs('Decision_Outcome')"
                         },
                         "authentication": "@parameters('$authentication')",
                         "retryPolicy": {
@@ -226,7 +227,7 @@
                           "type": "OpenApiConnection",
                           "inputs": {
                             "host": {
-                              "connectionName": "shared_commondataserviceforapps",
+                              "connectionName": "shared_commondataserviceforapps_1",
                               "operationId": "GetItem",
                               "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
                             },
@@ -249,7 +250,7 @@
                           "type": "OpenApiConnection",
                           "inputs": {
                             "host": {
-                              "connectionName": "shared_commondataserviceforapps",
+                              "connectionName": "shared_commondataserviceforapps_1",
                               "operationId": "GetItem",
                               "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
                             },
@@ -270,7 +271,7 @@
                               "type": "OpenApiConnection",
                               "inputs": {
                                 "host": {
-                                  "connectionName": "shared_commondataserviceforapps",
+                                  "connectionName": "shared_commondataserviceforapps_1",
                                   "operationId": "GetItem",
                                   "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
                                 },
@@ -472,7 +473,7 @@
                   },
                   "expression": {
                     "equals": [
-                      "@and(\r\n  not(empty(outputs('Responder_Entra_ID'))),\r\n  or(\r\n    equals(outputs('Decision_Outcome'), 'Approve'),\r\n    and(\r\n      equals(outputs('Decision_Outcome'), 'Reject'),\r\n      not(empty(trim(outputs('Decision_Comments'))))\r\n    )\r\n  )\r\n)",
+                      "@and(\r\n    not(empty(outputs('Responder_Entra_ID'))),\r\n    equals(\r\n        toLower(outputs('Responder_Entra_ID')),\r\n        toLower(body('Get_Approver')?['azureactivedirectoryobjectid'])\r\n    ),\r\n    or(\r\n        equals(outputs('Decision_Outcome'), 'Approve'),\r\n        not(empty(trim(outputs('Decision_Comments'))))\r\n    )\r\n)",
                       "@\ttrue"
                     ]
                   },
@@ -488,16 +489,16 @@
                 ]
               },
               "expression": {
-                "and": [
+                "or": [
                   {
                     "equals": [
-                      "",
+                      "@outputs('Wait_For_Manager_Approval')?['body/outcome']",
                       "Approve"
                     ]
                   },
                   {
                     "equals": [
-                      "",
+                      "@outputs('Wait_For_Manager_Approval')?['body/outcome']",
                       "Reject"
                     ]
                   }
@@ -526,6 +527,23 @@
             "Get_Opportunity": [
               "Succeeded"
             ]
+          },
+          "else": {
+            "actions": {
+              "Terminate_4": {
+                "runAfter": {},
+                "metadata": {
+                  "operationMetadataId": "51a0d191-5cdc-4693-8e7c-0cf73aa4ba46"
+                },
+                "type": "Terminate",
+                "inputs": {
+                  "runStatus": "Failed",
+                  "runError": {
+                    "message": "request in not pending"
+                  }
+                }
+              }
+            }
           },
           "expression": {
             "and": [

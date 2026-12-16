@@ -785,8 +785,32 @@
     </appaction_appactionrule_classicrules>
   </appaction_appactionrule_classicrulesset>
   <connectionreferences>
+    <connectionreference connectionreferencelogicalname="vn_ApprovalsAutomationWorker">
+      <connectionreferencedisplayname>VNEXT Approvals Automation Worker</connectionreferencedisplayname>
+      <connectorid>/providers/Microsoft.PowerApps/apis/shared_approvals</connectorid>
+      <iscustomizable>1</iscustomizable>
+      <promptingbehavior>0</promptingbehavior>
+      <statecode>0</statecode>
+      <statuscode>1</statuscode>
+    </connectionreference>
+    <connectionreference connectionreferencelogicalname="vn_sharedapprovals_58ea6">
+      <connectionreferencedisplayname>Standard approvals vnextinternshipcrm-58ea6</connectionreferencedisplayname>
+      <connectorid>/providers/Microsoft.PowerApps/apis/shared_approvals</connectorid>
+      <iscustomizable>1</iscustomizable>
+      <promptingbehavior>0</promptingbehavior>
+      <statecode>0</statecode>
+      <statuscode>1</statuscode>
+    </connectionreference>
     <connectionreference connectionreferencelogicalname="vn_sharedapprovals_59b33">
       <connectionreferencedisplayname>Standard approvals vnextinternshipcrm-59b33</connectionreferencedisplayname>
+      <connectorid>/providers/Microsoft.PowerApps/apis/shared_approvals</connectorid>
+      <iscustomizable>1</iscustomizable>
+      <promptingbehavior>0</promptingbehavior>
+      <statecode>0</statecode>
+      <statuscode>1</statuscode>
+    </connectionreference>
+    <connectionreference connectionreferencelogicalname="vn_sharedapprovals_afc6a">
+      <connectionreferencedisplayname>Standard approvals vnextinternshipcrm-afc6a</connectionreferencedisplayname>
       <connectorid>/providers/Microsoft.PowerApps/apis/shared_approvals</connectorid>
       <iscustomizable>1</iscustomizable>
       <promptingbehavior>0</promptingbehavior>
@@ -810,7 +834,7 @@
       <statuscode>1</statuscode>
     </connectionreference>
     <connectionreference connectionreferencelogicalname="vn_sharedoffice365_7b369">
-      <connectionreferencedisplayname>Office 365 Outlook vnextinternshipcrm-7b369</connectionreferencedisplayname>
+      <connectionreferencedisplayname>Automation Worker Email </connectionreferencedisplayname>
       <connectorid>/providers/Microsoft.PowerApps/apis/shared_office365</connectorid>
       <iscustomizable>1</iscustomizable>
       <promptingbehavior>0</promptingbehavior>

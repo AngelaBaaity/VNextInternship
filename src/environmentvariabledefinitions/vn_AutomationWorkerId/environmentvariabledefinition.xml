@@ -1,0 +1,11 @@
+<environmentvariabledefinition schemaname="vn_AutomationWorkerId">
+  <defaultvalue>b3a22ffa-40f7-f111-a2d0-7ced8d6d2d64</defaultvalue>
+  <displayname default="AutomationWorkerId">
+    <label description="AutomationWorkerId" languagecode="1033" />
+  </displayname>
+  <introducedversion>1.0.0.4</introducedversion>
+  <iscustomizable>1</iscustomizable>
+  <isrequired>0</isrequired>
+  <secretstore>0</secretstore>
+  <type>100000000</type>
+</environmentvariabledefinition>

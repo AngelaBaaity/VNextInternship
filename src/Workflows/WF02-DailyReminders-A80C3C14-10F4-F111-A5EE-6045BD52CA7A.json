@@ -267,7 +267,7 @@
           "inputs": "@union(\r\n  body('Select_Owners'),\r\n  body('Select_Owners')\r\n)"
         },
         "For_Each_Owner": {
-          "foreach": "@outputs('all_due_records')",
+          "foreach": "@outputs('Unique_Owners')",
           "actions": {
             "Filter_Owner_Records": {
               "runAfter": {},

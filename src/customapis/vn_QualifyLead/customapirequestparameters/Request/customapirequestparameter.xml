@@ -1,0 +1,12 @@
+<customapirequestparameter uniquename="Request">
+  <description default="JSON payload containing lead qualification parameters">
+    <label description="JSON payload containing lead qualification parameters" languagecode="1033" />
+  </description>
+  <displayname default="Qualify Lead Request">
+    <label description="Qualify Lead Request" languagecode="1033" />
+  </displayname>
+  <iscustomizable>1</iscustomizable>
+  <isoptional>1</isoptional>
+  <name>vn_QualifyLead.Request</name>
+  <type>10</type>
+</customapirequestparameter>

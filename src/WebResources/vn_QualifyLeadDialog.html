@@ -1,34 +1,173 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Qualify Lead</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f7f8fa;color:#202c37;font:16px/1.5 "Segoe UI",sans-serif}main{max-width:650px;margin:auto;padding:20px}
-fieldset{margin:0;padding:0;border:0;min-width:0}section{background:white;border:1px solid #d4dce3;border-radius:10px;padding:18px;margin-bottom:14px}h2{font-size:18px;margin:0 0 14px}label{display:block;margin:10px 0}textarea,input:not([type=checkbox]),select{display:block;width:100%;font:inherit;border:1px solid #798996;padding:8px;border-radius:5px;background:white}button{font:inherit;border:0;border-radius:5px;padding:9px 16px;color:white;background:#155c86;cursor:pointer}button:disabled{opacity:.55}p{margin:10px 0}#error{color:#97281b}#status{font-weight:600}[hidden]{display:none!important}
-</style></head><body><main>
-<p id="preview" hidden>Local preview · Sample customers</p>
-<form id="form"><fieldset id="fields" disabled>
-<section><h2>Lead qualification details</h2>
-<label>Business Need (required)<textarea id="vn_need" rows="3" required></textarea></label>
-<label>Next Step (required)<textarea id="vn_nextstep" rows="2" required></textarea></label>
-<label>Next Follow-up Date (required)<input id="vn_nextfollowupdate" type="date" required></label>
-<label>Company Name (required)<input id="vn_companyname" required></label>
-<label>Last Name (required)<input id="vn_lastname" required></label>
-<p>Enter at least one contact method.</p>
-<label>Email<input id="vn_email"></label><label>Phone<input id="vn_phone" type="tel"></label>
-<label>Budget (optional)<input id="vn_budget" type="number" step="any" min="0"></label></section>
-<section><h2>Opportunity details</h2>
-<label>Opportunity name<input id="name" required></label>
-<label>Expected close date<input id="date" type="date" required></label></section>
-<section><h2>Customer selection</h2>
-<label>How should we qualify this customer?<select id="mode" required>
-<option value="">Choose a path</option><option value="new">Create an Account and a Contact</option><option value="add">Use an existing Account and create a Contact</option><option value="reuse">Use an existing Account and Contact</option></select></label>
-<div id="accounts" hidden><label>Find active Accounts<input id="accountSearch" type="search" placeholder="Type part of an Account name"></label>
-<label>Account<select id="account"></select></label></div>
-<div id="contacts" hidden><label>Find Contacts under this Account<input id="contactSearch" type="search" placeholder="Type part of a Contact name"></label>
-<label>Contact<select id="contact"></select></label></div>
-<label id="confirmation" hidden><input type="checkbox" id="confirm"> <span id="confirmText"></span></label></section>
-<button id="submit">Qualify Lead</button></fieldset></form>
-<p id="status" role="status"></p><p id="error" role="alert"></p></main>
+:root {
+  color-scheme: light;
+  font: 15px/1.45 "Segoe UI", system-ui, sans-serif;
+  --ink: #192c3d;
+  --muted: #506377;
+  --accent: #0e5e68;
+  --accent-hover: #084851;
+  --border: #d6e1e8;
+  --surface: #fff;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: #f3f7fa; color: var(--ink); }
+main { max-width: 46rem; margin-inline: auto; padding: 1.25rem clamp(.75rem, 4vw, 1.75rem) 1rem; }
+.hero {
+  background: #133948;
+  color: #fff;
+  border-radius: 1rem;
+  padding: 1.2rem 1.4rem;
+  margin-bottom: .9rem;
+}
+.hero h1 { margin: 0; font-size: clamp(1.6rem, 4vw, 2rem); line-height: 1.15; letter-spacing: -.025em; }
+.hero p { margin: .35rem 0 0; color: #d3e8ed; font-size: .92rem; }
+fieldset { border: 0; padding: 0; margin: 0; min-inline-size: 0; }
+.panel {
+  margin-bottom: .75rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: .85rem;
+  padding: 1rem 1.15rem 1.1rem;
+}
+h2 { margin: 0 0 .75rem; font-size: 1.12rem; letter-spacing: -.01em; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+.full { grid-column: 1 / -1; }
+.field { display: grid; align-content: start; gap: .3rem; font-size: .9rem; font-weight: 600; min-width: 0; }
+.hint { margin: 0; color: var(--muted); font-size: .84rem; }
+.optional { color: var(--muted); font-weight: 400; }
+input:not([type="checkbox"]), select, textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 2.7rem;
+  border: 1px solid #a1b3c0;
+  border-radius: .5rem;
+  padding: .55rem .7rem;
+  background: var(--surface);
+  color: var(--ink);
+  font: 400 1rem/1.35 "Segoe UI", system-ui, sans-serif;
+}
+textarea { resize: vertical; }
+input::placeholder { color: var(--muted); opacity: 1; }
+input[type="checkbox"] { width: 1.1rem; height: 1.1rem; margin: .12rem 0 0; accent-color: var(--accent); flex: none; }
+:focus-visible { outline: 3px solid #177d8a; outline-offset: 2px; }
+.confirmation {
+  display: flex;
+  align-items: flex-start;
+  gap: .65rem;
+  padding: .75rem;
+  border: 1px solid #bcd9dc;
+  border-radius: .5rem;
+  background: #edf7f7;
+  font-size: .9rem;
+  cursor: pointer;
+}
+.actions {
+  position: sticky;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: .75rem;
+  padding: .75rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: .85rem;
+  background: var(--surface);
+  box-shadow: 0 -4px 18px #19334a12;
+}
+.actions p { margin: 0; font-size: .9rem; overflow-wrap: anywhere; }
+.actions p + p:not(:empty) { margin-top: .3rem; }
+#error { color: #982d26; }
+#status { color: var(--accent); font-weight: 600; }
+button {
+  min-height: 2.75rem;
+  padding: .55rem 1rem;
+  border: 0;
+  border-radius: .55rem;
+  font: inherit;
+  font-weight: 650;
+  color: #fff;
+  background: var(--accent);
+  cursor: pointer;
+}
+button:hover:not(:disabled) { background: var(--accent-hover); }
+button:disabled { background: #dae4ea; color: #455968; cursor: default; }
+[hidden] { display: none !important; }
+@media (max-width: 31rem) {
+  .grid, .actions { grid-template-columns: minmax(0, 1fr); }
+  .actions { gap: .4rem; }
+  .panel { padding-inline: .9rem; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <h1>Qualify Lead</h1>
+    <p>Review lead details, then choose how to create the opportunity.</p>
+    <p id="preview" hidden>Local preview · Sample customers</p>
+  </header>
+  <form id="form">
+    <fieldset id="fields" disabled>
+      <section class="panel" aria-labelledby="lead-heading">
+        <h2 id="lead-heading">Lead details</h2>
+        <div class="grid">
+          <label class="field">Company name<input id="vn_companyname" autocomplete="organization" required></label>
+          <label class="field">Last name<input id="vn_lastname" autocomplete="family-name" required></label>
+          <p class="full hint" id="contact-hint">Enter at least one contact method.</p>
+          <label class="field">Email<input id="vn_email" inputmode="email" autocomplete="email" aria-describedby="contact-hint"></label>
+          <label class="field">Phone<input id="vn_phone" type="tel" autocomplete="tel" aria-describedby="contact-hint"></label>
+          <label class="field full">Business need<textarea id="vn_need" rows="3" required></textarea></label>
+          <label class="field full">Next step<textarea id="vn_nextstep" rows="2" required></textarea></label>
+          <label class="field">Next follow-up date<input id="vn_nextfollowupdate" type="date" required></label>
+          <label class="field"><span>Budget <span class="optional">(optional)</span></span><input id="vn_budget" type="number" step="any" min="0"></label>
+        </div>
+      </section>
+      <section class="panel" aria-labelledby="opportunity-heading">
+        <h2 id="opportunity-heading">Opportunity details</h2>
+        <div class="grid">
+          <label class="field">Opportunity name<input id="name" required></label>
+          <label class="field">Expected close date<input id="date" type="date" required></label>
+        </div>
+      </section>
+      <section class="panel" aria-labelledby="customer-heading">
+        <h2 id="customer-heading">Customer records</h2>
+        <div class="grid">
+          <label class="field full">Account and Contact
+            <select id="mode" required>
+              <option value="">Choose how to qualify</option>
+              <option value="new">Create an Account and a Contact</option>
+              <option value="add">Use an existing Account and create a Contact</option>
+              <option value="reuse">Use an existing Account and Contact</option>
+            </select>
+          </label>
+          <div class="grid full" id="accounts" hidden>
+            <label class="field">Find active Accounts<input id="accountSearch" type="search" placeholder="Search by Account name"></label>
+            <label class="field">Account<select id="account"></select></label>
+          </div>
+          <div class="grid full" id="contacts" hidden>
+            <label class="field">Find Contacts on this Account<input id="contactSearch" type="search" placeholder="Search by Contact name"></label>
+            <label class="field">Contact<select id="contact"></select></label>
+          </div>
+          <label class="confirmation full" id="confirmation" hidden><input type="checkbox" id="confirm"><span id="confirmText"></span></label>
+        </div>
+      </section>
+      <footer class="actions">
+        <div>
+          <p id="status" role="status"></p>
+          <p id="error" role="alert"></p>
+        </div>
+        <button id="submit" type="submit">Qualify Lead</button>
+      </footer>
+    </fieldset>
+  </form>
+</main>
 <script>
 "use strict";
 const el = id => document.getElementById(id);
@@ -149,21 +288,36 @@ el("form").onsubmit = async event => {
       if (!match) throw new Error("Lead details were saved, but the new version could not be read.");
       payload.ExpectedRowVersion = match[1];
     }
-    const body = JSON.stringify(payload);
-    const response = await fetch(base+"/vn_leads("+context.leadId+")/Microsoft.Dynamics.CRM.vn_QualifyLead",{
-      method:"POST", headers:{...headers,"Content-Type":"application/json; charset=utf-8"},body
+    const response = await fetch(base + "/vn_leads(" + context.leadId + ")/Microsoft.Dynamics.CRM.vn_QualifyLead", {
+      method: "POST",
+      headers: { ...headers, "Content-Type": "application/json; charset=utf-8" },
+      body: JSON.stringify({ Request: JSON.stringify(payload) })
     });
-    const result = await response.json().catch(() => null);
+    const envelope = await response.json().catch(() => null);
     if (!response.ok) {
-      const message = result?.error?.message || "Qualification request returned HTTP "+response.status+".";
-      const sent = JSON.parse(body);
-      const included = key => Object.prototype.hasOwnProperty.call(sent, key) ? "included" : "omitted";
-      throw new Error(message+" Request check — Account ID "+included("ExistingAccountId")+", Contact ID "+included("ExistingContactId")+".");
+      const message = envelope?.error?.message || "Qualification request returned HTTP " + response.status + ".";
+      const included = key => Object.prototype.hasOwnProperty.call(payload, key) ? "included" : "omitted";
+      throw new Error(message + " Request check — Account ID " + included("ExistingAccountId") + ", Contact ID " + included("ExistingContactId") + ".");
     }
-    if (guid.test(result?.OpportunityId)) {
-      try { sessionStorage.setItem("vn.qualify."+context.token,result.OpportunityId); } catch (_) { /* Form refresh is sufficient. */ }
+
+    let result;
+    try {
+      if (typeof envelope?.Response === "string") result = JSON.parse(envelope.Response);
+    } catch {
+      throw new Error("Dataverse returned an unreadable qualification response.");
     }
-    el("status").textContent = "Lead qualified. Close this dialog using the X to return to the app.";
+    if (!guid.test(result?.OpportunityId)) {
+      throw new Error("Dataverse did not return an Opportunity ID in the qualification response.");
+    }
+
+    try {
+      sessionStorage.setItem("vn.qualify." + context.token, result.OpportunityId);
+    } catch {
+      // The parent form can still refresh the Lead.
+    }
+    el("status").textContent = result.WasAlreadyQualified
+      ? "This Lead was already qualified. Close the dialog to return to the app."
+      : "Lead qualified. Close the dialog to return to the app.";
   } catch (error) {
     el("status").textContent = "";
     el("error").textContent = error.message + (dispatched ? " Close the dialog and check the refreshed Lead before trying again." : "");
@@ -207,8 +361,6 @@ async function initialize() {
   el("fields").disabled = false;
 }
 initialize().catch(error => { el("error").textContent = error.message; });
-</script></body></html>
-
-
-
-
+</script>
+</body>
+</html>

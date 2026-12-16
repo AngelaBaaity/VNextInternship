@@ -1,0 +1,11 @@
+<environmentvariabledefinition schemaname="vn_VNEXTEnvironmentURL">
+  <defaultvalue>https://org1c44ddcb.crm12.dynamics.com</defaultvalue>
+  <displayname default=" VNEXT Environment URL">
+    <label description=" VNEXT Environment URL" languagecode="1033" />
+  </displayname>
+  <introducedversion>1.0.0.4</introducedversion>
+  <iscustomizable>1</iscustomizable>
+  <isrequired>0</isrequired>
+  <secretstore>0</secretstore>
+  <type>100000000</type>
+</environmentvariabledefinition>

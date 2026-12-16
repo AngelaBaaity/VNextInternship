@@ -1,0 +1,126 @@
+// Opportunity main form command: VNEXT.Approval.submit(PrimaryControl)
+window.VNEXT = window.VNEXT || {};
+window.VNEXT.Approval = window.VNEXT.Approval || {};
+
+(function (approval) {
+    "use strict";
+
+    let busy = false;
+
+    function SubmitRequest(id, version) {
+        this.entity = { entityType: "vn_opportunity", id: id };
+        this.Operation = "Submit";
+        this.ExpectedRowVersion = version;
+    }
+
+    SubmitRequest.prototype.getMetadata = function () {
+        return {
+            boundParameter: "entity",
+            operationName: "vn_ManageDealApproval",
+            operationType: 0,
+            parameterTypes: {
+                entity: { typeName: "mscrm.vn_opportunity", structuralProperty: 5 },
+                Operation: { typeName: "Edm.String", structuralProperty: 1 },
+                ExpectedRowVersion: { typeName: "Edm.String", structuralProperty: 1 }
+            }
+        };
+    };
+
+    function alertUser(text) {
+        return Xrm.Navigation.openAlertDialog({ title: "Submit for Approval", text: text });
+    }
+
+    async function checkCurrentApproval(id, result, status) {
+        const fields = Object.keys(result).filter(key => !key.startsWith("@"));
+        const details = "EXT13 HTTP " + status + ". Response fields: " + (fields.join(", ") || "none") +
+            (result.CorrelationId ? ". Correlation ID: " + result.CorrelationId : "");
+        console.warn(details);
+        let current;
+        try {
+            const deal = await Xrm.WebApi.retrieveRecord("vn_opportunity", id, "?$select=_vn_currentapproval_value");
+            current = deal._vn_currentapproval_value;
+            if (current) {
+                const request = await Xrm.WebApi.retrieveRecord("vn_approvalrequest", current,
+                    "?$select=vn_result,_vn_opportunity_value");
+                if (request._vn_opportunity_value?.toLowerCase() === id.toLowerCase() &&
+                    request.vn_result === 100000000) {
+                    return "A Pending approval is already saved for this Opportunity. Do not submit again.";
+                }
+            }
+        } catch (error) {
+            throw new Error("Could not verify Current Approval. " + error.message + "\n" + details);
+        }
+        throw new Error((current ? "A current request exists. Check its status before retrying."
+            : "No current approval was found. Check the EXT13 registration and plug-in trace.") + "\n" + details);
+    }
+
+    approval.submit = async function (primaryControl) {
+        if (busy) return;
+        busy = true;
+        let submitted = false;
+        try {
+            const form = primaryControl;
+            const record = form.data.entity;
+            const id = record.getId().replace(/[{}]/g, "");
+            if (!id || record.getIsDirty()) {
+                await alertUser("Save the Opportunity before submitting it for approval.");
+                return;
+            }
+
+            const deal = await Xrm.WebApi.retrieveRecord("vn_opportunity", id,
+                "?$select=statecode,vn_stage,vn_total,vn_maxdiscount,_vn_currentapproval_value");
+            if (deal._vn_currentapproval_value) {
+                await alertUser("A current approval already exists. Check its status before submitting again.");
+                return;
+            }
+            if (deal.statecode !== 0 || ![100000002, 100000003].includes(deal.vn_stage)) {
+                await alertUser("The Opportunity must be Open and in Propose or Close.");
+                return;
+            }
+            if (!(deal.vn_total >= 50000 || deal.vn_maxdiscount > 10)) {
+                await alertUser("This Opportunity does not require approval.");
+                return;
+            }
+
+            const version = deal["@odata.etag"];
+            if (!version) throw new Error("Could not read the Opportunity version. Refresh and try again.");
+
+            // Confirm the saved values and keep their version so concurrent changes fail safely.
+            const answer = await Xrm.Navigation.openConfirmDialog({
+                title: "Submit for Approval",
+                text: "Submit this Opportunity to the owner's manager?\n\nTotal: " +
+                    deal.vn_total.toLocaleString() + "\nMaximum discount: " + deal.vn_maxdiscount + "%",
+                confirmButtonLabel: "Submit",
+                cancelButtonLabel: "Cancel"
+            });
+            if (!answer.confirmed) return;
+            if (record.getIsDirty()) {
+                await alertUser("Save your changes and submit again.");
+                return;
+            }
+
+            const response = await Xrm.WebApi.online.execute(new SubmitRequest(id, version));
+            const result = response.status === 204 ? {} : (await response.json().catch(() => null)) || {};
+            if (!response.ok || result.error || result.Accepted === false) {
+                throw new Error(result.error?.message || result.Reason || "EXT13 rejected the submission.");
+            }
+            const confirmed = result.Accepted === true && result.Result === 100000000 && result.RequestId;
+            const message = confirmed ? "Approval request submitted successfully. The decision is pending."
+                : await checkCurrentApproval(id, result, response.status);
+            submitted = true;
+            if (record.getIsDirty()) {
+                await alertUser(message + " Save your edits, then refresh the form.");
+                return;
+            }
+            await form.data.refresh(false);
+            form.ui.refreshRibbon();
+            await alertUser(message);
+        } catch (error) {
+            await alertUser(submitted
+                ? "A Pending approval was confirmed. Refresh the form manually to see its status."
+                : (error.message || "Check Current Approval before retrying."));
+        } finally {
+            busy = false;
+        }
+    };
+})(window.VNEXT.Approval);

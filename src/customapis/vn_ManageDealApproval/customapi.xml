@@ -12,5 +12,8 @@
   <isfunction>0</isfunction>
   <isprivate>0</isprivate>
   <name>Manage Deal Approval</name>
+  <plugintypeid>
+    <plugintypeexportkey>0dd81605-3fa8-4f47-b1b0-fdc8b1185041</plugintypeexportkey>
+  </plugintypeid>
   <workflowsdkstepenabled>0</workflowsdkstepenabled>
 </customapi>

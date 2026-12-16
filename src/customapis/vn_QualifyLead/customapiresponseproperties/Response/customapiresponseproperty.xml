@@ -1,0 +1,11 @@
+<customapiresponseproperty uniquename="Response">
+  <description default="JSON payload containing lead qualification parameters">
+    <label description="JSON payload containing lead qualification parameters" languagecode="1033" />
+  </description>
+  <displayname default="Qualify Lead Resopnse">
+    <label description="Qualify Lead Resopnse" languagecode="1033" />
+  </displayname>
+  <iscustomizable>1</iscustomizable>
+  <name>vn_QualifyLead.Resopnse</name>
+  <type>10</type>
+</customapiresponseproperty>

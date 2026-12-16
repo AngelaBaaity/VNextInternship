@@ -8,11 +8,17 @@
     <PluginType AssemblyQualifiedName="VNEXT.CRM.Plugins.ActivitiesPlugin, VNEXT.CRMPlugins.VNEXTCRMPlugins, Version=0.1.0.0, Culture=neutral, PublicKeyToken=2bd05962159bc00c" PluginTypeId="08f40771-a2bd-4ae1-9403-e097a50e8113" Name="VNEXT.CRM.Plugins.ActivitiesPlugin">
       <FriendlyName>2d6d98bb-a33f-4378-9c8b-989a617623d0</FriendlyName>
     </PluginType>
+    <PluginType AssemblyQualifiedName="VNEXT.CRM.Plugins.ApprovalSalesGuard, VNEXT.CRMPlugins.VNEXTCRMPlugins, Version=0.1.0.0, Culture=neutral, PublicKeyToken=2bd05962159bc00c" PluginTypeId="63de9006-203d-42f5-996f-dd9d96cb48d0" Name="VNEXT.CRM.Plugins.ApprovalSalesGuard">
+      <FriendlyName>f1ab4881-36a2-4846-ac8d-d8d5f8d503da</FriendlyName>
+    </PluginType>
     <PluginType AssemblyQualifiedName="VNEXT.CRM.Plugins.CustomAPIs.QualifyLeadPlugin, VNEXT.CRMPlugins.VNEXTCRMPlugins, Version=0.1.0.0, Culture=neutral, PublicKeyToken=2bd05962159bc00c" PluginTypeId="f2662904-c081-4edc-901f-c4d2b1695808" Name="VNEXT.CRM.Plugins.CustomAPIs.QualifyLeadPlugin">
       <FriendlyName>bbd7be54-b3ce-467d-bfb0-d346de82e6ac</FriendlyName>
     </PluginType>
     <PluginType AssemblyQualifiedName="VNEXT.CRM.Plugins.EditOpportunityLinePlugin, VNEXT.CRMPlugins.VNEXTCRMPlugins, Version=0.1.0.0, Culture=neutral, PublicKeyToken=2bd05962159bc00c" PluginTypeId="489160e3-ab2d-436b-8ba0-4d6f7787b9ca" Name="VNEXT.CRM.Plugins.EditOpportunityLinePlugin">
       <FriendlyName>2695163d-7521-42de-967c-dbe73795dd50</FriendlyName>
+    </PluginType>
+    <PluginType AssemblyQualifiedName="VNEXT.CRM.Plugins.ManageDealApprovalPlugin, VNEXT.CRMPlugins.VNEXTCRMPlugins, Version=0.1.0.0, Culture=neutral, PublicKeyToken=2bd05962159bc00c" PluginTypeId="0dd81605-3fa8-4f47-b1b0-fdc8b1185041" Name="VNEXT.CRM.Plugins.ManageDealApprovalPlugin">
+      <FriendlyName>84f1b413-6cdd-47ca-a9a5-3f67ecc034a2</FriendlyName>
     </PluginType>
     <PluginType AssemblyQualifiedName="VNEXT.CRM.Plugins.MasterDataValidation, VNEXT.CRMPlugins.VNEXTCRMPlugins, Version=0.1.0.0, Culture=neutral, PublicKeyToken=2bd05962159bc00c" PluginTypeId="6f432518-8bc7-4d8d-86bd-0e3982511d1e" Name="VNEXT.CRM.Plugins.MasterDataValidation">
       <FriendlyName>f84fd1b1-1d08-42be-9ec2-5d4000aac949</FriendlyName>

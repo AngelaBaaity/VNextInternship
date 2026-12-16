@@ -16,6 +16,7 @@
     <RolePrivilege name="prvAppendToContact" level="Global" />
     <RolePrivilege name="prvAppendToNewProcess" level="Global" />
     <RolePrivilege name="prvAppendToTranslationProcess" level="Global" />
+    <RolePrivilege name="prvAppendToUser" level="Global" />
     <RolePrivilege name="prvAppendTovn_ApprovalRequest" level="Global" />
     <RolePrivilege name="prvAppendTovn_Lead" level="Global" />
     <RolePrivilege name="prvAppendTovn_opportunity" level="Global" />

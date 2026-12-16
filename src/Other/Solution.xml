@@ -110,10 +110,12 @@
       <RootComponent type="60" id="{78d82a45-33e5-f111-84e9-6045bd52ca7a}" behavior="0" />
       <RootComponent type="60" id="{fbd447da-31e5-f111-84e9-6045bd52ca7a}" behavior="0" />
       <RootComponent type="61" schemaName="vn_addline" behavior="0" />
+      <RootComponent type="61" schemaName="vn_AddOpportunityLine.html" behavior="0" />
       <RootComponent type="61" schemaName="vn_advancedstage" behavior="0" />
       <RootComponent type="61" schemaName="vn_BPFGuard" behavior="0" />
       <RootComponent type="61" schemaName="vn_disqualifybutton" behavior="0" />
       <RootComponent type="61" schemaName="vn_lead_qualify" behavior="0" />
+      <RootComponent type="61" schemaName="vn_ManageDealApproval" behavior="0" />
       <RootComponent type="61" schemaName="vn_QualifyLeadDialog.html" behavior="0" />
       <RootComponent type="61" schemaName="vn_removelinebutton" behavior="0" />
       <RootComponent type="61" schemaName="vn_vn_opportunity_commands" behavior="0" />
@@ -216,6 +218,10 @@
           <package appName="AppModule Web Resources Package" version="2.5">AppModuleWebResources (2.5)</package>
         </Required>
         <Dependent type="80" schemaName="vn_SalesApp" displayName="Sales App" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="70" displayName="Internal Process Writer" solution="Active" id="{06028125-fff7-f111-a2d0-7ced8d6d2d64}" />
+        <Dependent type="70" displayName="Internal Process Writer" id="{06028125-fff7-f111-a2d0-7ced8d6d2d64}" />
       </MissingDependency>
       <MissingDependency>
         <Required type="appactionrule" displayName="msdyn_Mscrm.AddExisting!1" solution="msdyn_SystemAppActions (9.1.0.57)" id.uniquename="msdyn_Mscrm.AddExisting!1">
