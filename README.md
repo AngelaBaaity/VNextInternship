@@ -2,15 +2,11 @@
 
 An enterprise B2B sales management solution built on **Microsoft Power Platform** and **Dataverse**. It governs the end-to-end commercial lifecycle—from lead capture and qualification through opportunity pipeline management, product line pricing, manager approvals, and sales activity tracking.
 
----
-
 ## Architecture & Scope
 
 - **Core Platform:** Microsoft Dataverse, Power Apps (Model-driven App & PCF), Power Automate, Power BI, Copilot Studio
 - **Extensibility:** C# Dataverse Plugins & Custom APIs, JavaScript Form/Command Handlers
 - **Tooling & DevOps:** Power Platform CLI (`pac`), Visual Studio Code, Git & GitHub
-
----
 
 ## Environment & Solution Standards
 
@@ -50,18 +46,57 @@ An enterprise B2B sales management solution built on **Microsoft Power Platform*
   - `vn_product`: `vn_sku`
   - `task`: `vn_automationkey` _(prevents duplicate automated follow-up tasks)_
 
+### Getting Started & PAC CLI Workflow
+
+**Prerequisites**
+
+- Authorized Microsoft Power Platform organizational account with access to the target Dataverse environment
+- Power Platform CLI (pac)
+- Git & Visual Studio Code
+
+1. Authenticate & Verify Environment
+   (PowerShell)
+   pac auth create --environment https://org1c44ddcb.crm12.dynamics.com
+   pac auth list
+   pac org who
+
+2. Publish & Sync Solution Changes
+   Run inside the directory containing the .cdsproj file to pull latest Dataverse customizations into source control:
+   (PowerShell)
+   pac solution publish
+   pac solution sync --packagetype Unmanaged
+   (Optional) Export a standalone unmanaged .zip backup:
+   pac solution export --name VNEXTInternshipCRM --path ./VNEXTInternshipCRM.zip --managed false
+
+3. Review & Commit to GitHub
+   git status
+   git add .
+   git commit -m "feat(dataverse): update CRM schema and solution components"
+   git push
+
+## Development Conventions
+
+- Custom Dataverse components use the vn publisher prefix.
+- Solution changes are synchronized and reviewed before committing.
+- Only synthetic data is used for development and testing.
+- Credentials and secrets must not be committed to source control.
+- Commit messages describe the implemented changes.
+
+Documentation Index
+M0: Project Foundation & High-Level Sales/Data Architecture Diagram
+M1: Dataverse Data Model & Entity Relationship Diagram (ERD)
+Governance: Relationship & Cascade Matrix, Data Dictionary, and Alternate Key Metadata Evidence
+
 ## Repository Structure
 
-```text
 ├── docs/
-│   ├── M0-project-foundation.md
-│   ├── M1-dataverse-data-model.md
-│   ├── data-dictionary.md
-│   ├── relationship-cascade-matrix.md
-│   └── diagrams/
-│       ├── high-level-architecture.png
-│       └── entity-relationship-diagram.png
+│ ├── M0-project-foundation.md
+│ ├── M1-dataverse-data-model.md
+│ ├── data-dictionary.md
+│ ├── relationship-cascade-matrix.md
+│ └── diagrams/
+│ ├── high-level-architecture.png
+│ └── entity-relationship-diagram.png
 ├── solutions/
-│   └── VNEXTInternshipCRM/        # Unpacked Dataverse solution (.cdsproj)
-└── README.md
-```
+│ └── VNEXTInternshipCRM/ # Unpacked Dataverse solution (.cdsproj)
+└── README.me
