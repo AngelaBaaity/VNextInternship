@@ -10,33 +10,36 @@ An enterprise B2B sales management solution built on **Microsoft Power Platform*
 
 ## Environment & Solution Standards
 
-| Setting | Value |
-| **Solution Name** | `VNEXTInternshipCRM` |
-| **Solution Type** | Unmanaged (Source Control) |
-| **Publisher Prefix** | `vn_` |
-| **Environment Type** | Developer (Asia Pacific) |
-| **Base Currency** | USD (`$`) |
-| **Time Standard** | UTC |
-| **Baseline Tag** | `v0.1.0` |
+| Setting              | Value                      |
+| -------------------- | -------------------------- |
+| **Solution Name**    | `VNEXTInternshipCRM`       |
+| **Solution Type**    | Unmanaged (Source Control) |
+| **Publisher Prefix** | `vn_`                      |
+| **Environment Type** | Developer (Asia Pacific)   |
+| **Base Currency**    | USD (`$`)                  |
+| **Time Standard**    | UTC                        |
+| **Baseline Tag**     | `v0.1.0`                   |
 
 ### Numeric & Currency Precision
 
-| Data Type | Precision |
-| **Unit Prices** | 4 decimal places |
-| **Quantities** | 3 decimal places |
-| **Discounts** | 2 decimal places |
+| Data Type                      | Precision        |
+| ------------------------------ | ---------------- |
+| **Unit Prices**                | 4 decimal places |
+| **Quantities**                 | 3 decimal places |
+| **Discounts**                  | 2 decimal places |
 | **Calculated Monetary Totals** | 2 decimal places |
 
 ## Dataverse Data Model
 
 ### Custom Tables (`vn_`)
 
-| Display Name | Schema Name | Purpose |
-| **Lead** | `vn_lead` | Captures initial prospects, qualification status, and disqualification reasons |
-| **Opportunity** | `vn_opportunity` | Tracks qualified B2B deals across pipeline stages (`Qualify` → `Close`) |
-| **Product** | `vn_product` | Maintains the B2B product catalog and standard pricing |
-| **Opportunity Line** | `vn_opportunityline` | Stores line-item quantities, unit prices, discounts, and extended amounts |
-| **Approval Request** | `vn_approvalrequest` | Records manager discount/deal approval requests and audit decisions |
+| Display Name         | Schema Name          | Purpose                                                                        |
+| -------------------- | -------------------- | ------------------------------------------------------------------------------ |
+| **Lead**             | `vn_lead`            | Captures initial prospects, qualification status, and disqualification reasons |
+| **Opportunity**      | `vn_opportunity`     | Tracks qualified B2B deals across pipeline stages (`Qualify` → `Close`)        |
+| **Product**          | `vn_product`         | Maintains the B2B product catalog and standard pricing                         |
+| **Opportunity Line** | `vn_opportunityline` | Stores line-item quantities, unit prices, discounts, and extended amounts      |
+| **Approval Request** | `vn_approvalrequest` | Records manager discount/deal approval requests and audit decisions            |
 
 ### Native Tables & Alternate Keys
 
@@ -82,10 +85,43 @@ An enterprise B2B sales management solution built on **Microsoft Power Platform*
 - Credentials and secrets must not be committed to source control.
 - Commit messages describe the implemented changes.
 
-Documentation Index
-M0: Project Foundation & High-Level Sales/Data Architecture Diagram
-M1: Dataverse Data Model & Entity Relationship Diagram (ERD)
-Governance: Relationship & Cascade Matrix, Data Dictionary, and Alternate Key Metadata Evidence
+## Model-Driven Application & Security
+
+- **Application:** Sales App (`vn_SalesApp`)
+- **Navigation:** Sales, Customers, Work, Catalog, Governance, and Dashboards.
+- **UI Components:** 13 system views, 4 native charts, and 2 standard dashboards, supporting ownership-based access and business unit isolation.
+- **Dashboards:** Rep Workspace and Manager Overview.
+- **Business Process Flow:** Qualify → Develop → Propose → Close.
+- **Business Units:** Sales A and Sales B.
+- **Security Roles:** Sales Representative, Sales Manager, and Sales Administrator.
+- **Access Control:** Ownership-based access, business unit isolation, and shared customer read access.
+- **UI Restrictions:** Read-only Opportunity Lines and Approval Requests, with direct Opportunity creation disabled.
+- **Data Protection:** Read-only approval requests and opportunity lines, role-based record access, and restricted direct Opportunity creation through the UI.
+
+## Documentation Index
+
+- **M0:** Project Foundation & High-Level Architecture
+- **M1:** Dataverse Data Model & Entity Relationship Diagram
+- **M2:** Model-Driven CRM & Business Roles
+- **Governance:** Data Dictionary, Relationship & Cascade Matrix, and Security Verification
+
+Detailed configurations, component inventories, screenshots, and
+verification evidence are maintained in the project documentation.
+
+### Business Roles
+
+| Role                 | Record Access Scope              |
+| -------------------- | -------------------------------- |
+| Sales Representative | Own sales records                |
+| Sales Manager        | Authorized business unit records |
+| Sales Administrator  | Organization-wide sales records  |
+
+Native customer records support organization-wide read access,
+while write privileges remain restricted by role and ownership.
+
+### Application Preview
+
+![Sales CRM Dashboard](docs/images/manager-overview.png)
 
 ## Repository Structure
 
