@@ -123,6 +123,34 @@ while write privileges remain restricted by role and ownership.
 
 ![Sales CRM Dashboard](docs/images/manager-overview.png)
 
+
+## Server-Side Business Logic & Custom APIs
+
+Business operations are enforced through synchronous C# Dataverse 
+plug-ins and Custom APIs to ensure data integrity, authorization, 
+transaction consistency, and controlled lifecycle transitions.
+
+| API | Purpose |
+|---|---|
+| EXT10 - vn_QualifyLead | Lead qualification and Opportunity creation |
+| EXT11 - vn_TransitionOpportunity | Opportunity stage transitions and closure |
+| EXT12 - vn_EditOpportunityLine | Controlled line operations and pricing calculations |
+| EXT13 - vn_RecordDecision | Approval decision processing through M5 integration |
+
+### Server-Side Controls
+
+- Role, ownership, and business unit authorization.
+- Optimistic concurrency through RowVersion validation.
+- Transactional execution and automatic rollback on failure.
+- Protection against unauthorized direct record modifications.
+- Server-side pricing calculations and lifecycle validation.
+- Protection of completed and cancelled native activities.
+- Scoped internal process writer for protected operations.
+- Supported JavaScript form and command handlers. 
+
+
+
+
 ## Repository Structure
 
 ├── docs/
