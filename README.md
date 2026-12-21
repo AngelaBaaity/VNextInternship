@@ -124,29 +124,63 @@ while write privileges remain restricted by role and ownership.
 ![Sales CRM Dashboard](docs/images/manager-overview.png)
 ![Sales CRM Dashboard](docs/images/rep-overview.png)
 
-## Server-Side Business Logic & Custom APIs
+## Server-Side Engineering & Custom APIs
 
-Business operations are enforced through synchronous C# Dataverse
-plug-ins and Custom APIs to ensure data integrity, authorization,
-transaction consistency, and controlled lifecycle transitions.
+The CRM uses synchronous C# Dataverse plug-ins and Custom APIs
+to enforce business rules, protect sensitive operations, and
+maintain transactional consistency across related records.
 
-| API                              | Purpose                                             |
-| -------------------------------- | --------------------------------------------------- |
-| EXT10 - vn_QualifyLead           | Lead qualification and Opportunity creation         |
-| EXT11 - vn_TransitionOpportunity | Opportunity stage transitions and closure           |
-| EXT12 - vn_EditOpportunityLine   | Controlled line operations and pricing calculations |
-| EXT13 - vn_RecordDecision        | Approval decision processing through M5 integration |
+### Custom API Families
+
+| ID    | API Family                  | Supported Operations                                            |
+| ----- | --------------------------- | --------------------------------------------------------------- |
+| EXT10 | Lead Qualification          | Qualify Lead and create linked customer and Opportunity records |
+| EXT11 | Opportunity Transition      | Advance, Won, Lost                                              |
+| EXT12 | Opportunity Line Management | Add, Remove, and recalculate pricing                            |
+| EXT13 | Approval Management         | Submit, RecordDecision, Cancel (M5 integration)                 |
+
+### Business Logic & Data Protection
+
+- Atomic Lead qualification and duplicate Opportunity prevention.
+- Controlled Opportunity stage transitions and BPF synchronization.
+- Server-side pricing, discount validation, and total calculations.
+- Protection of closed Opportunities and completed native activities.
+- Approval invalidation following Opportunity Line changes.
+- Prevention of unauthorized direct record modifications.
+
+### Transaction Management & Security
+
+- **Synchronous Plug-ins:** Enforce business rules within Dataverse transactions.
+- **Optimistic Concurrency:** RowVersion validation and command sequence coordination.
+- **Authorization:** Role, ownership, and business unit validation.
+- **Internal Process Writer:** Scoped execution identity for authorized protected writes.
+- **Exception Handling:** Transaction rollback, readable errors, and correlation IDs.
+- **Pre-images:** Access to previous record values for validation.
+
+### Client Integration
+
+Supported JavaScript form and command handlers provide input dialogs,
+invoke Custom APIs, display validation errors, and refresh records
+with server-authoritative values.
+
+### Testing & Verification
+
+Testing covers successful and rejected UI/API operations, role-based
+authorization, cross-BU restrictions, native activity protection,
+concurrency conflicts, and transaction rollback.
+
+Detailed test results and implementation evidence are maintained
+in the project documentation.
 
 ### Server-Side Controls
 
 - Role, ownership, and business unit authorization.
-- Optimistic concurrency through RowVersion validation.
-- Transactional execution and automatic rollback on failure.
-- Protection against unauthorized direct record modifications.
-- Server-side pricing calculations and lifecycle validation.
-- Protection of completed and cancelled native activities.
-- Scoped internal process writer for protected operations.
-- Supported JavaScript form and command handlers.
+- Transactional execution and rollback.
+- RowVersion-based optimistic concurrency.
+- Protected record and native activity validation.
+- Server-side pricing and total calculations.
+- Scoped internal process writer.
+- Business Process Flow synchronization.
 
 ## Repository Structure
 
@@ -158,6 +192,7 @@ transaction consistency, and controlled lifecycle transitions.
 │ └── diagrams/
 │ ├── high-level-architecture.png
 │ └── entity-relationship-diagram.png
+│ └── images/
 ├── solutions/
 │ └── VNEXTInternshipCRM/ # Unpacked Dataverse solution (.cdsproj)
 └── README.me

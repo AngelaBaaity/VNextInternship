@@ -1,0 +1,236 @@
+.dh-panel {
+  --dh-muted: #506174;
+
+  box-sizing: border-box;
+  container-type: inline-size;
+  inline-size: 100%;
+  max-inline-size: 480px;
+  margin-inline: auto;
+  min-inline-size: 0;
+  padding: 5px 0;
+  color: #182b40;
+  font: 400 14px/1.4 "Segoe UI", Arial, sans-serif;
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+
+.dh-panel * {
+  box-sizing: border-box;
+}
+
+.dh-panel:focus-visible {
+  outline: 2px solid #0f6cbd;
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+.dh-panel .dh-header {
+  --dh-badge: #e3eaf2;
+  --dh-badge-text: #34485f;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, auto) minmax(0, 1fr);
+  grid-template-areas: "stage heading status";
+  align-items: center;
+  gap: 8px;
+  min-block-size: 76px;
+  margin-block-end: 14px;
+  padding: 8px 12px;
+  border: 1px solid #d6e6f6;
+  border-radius: 8px;
+  background: linear-gradient(105deg, #ecf5ff, #f6faff);
+}
+
+.dh-panel .dh-header--healthy {
+  --dh-badge: #def1e7;
+  --dh-badge-text: #17613a;
+}
+
+.dh-panel .dh-header--at-risk {
+  --dh-badge: #fae7bb;
+  --dh-badge-text: #754300;
+
+  border-color: #f0debc;
+  background: linear-gradient(105deg, #fff4df, #fffbf4);
+}
+
+.dh-panel .dh-header--closed,
+.dh-panel .dh-header--unavailable {
+  border-color: #dfe6ef;
+  background: linear-gradient(105deg, #eef2f7, #f8fafc);
+}
+
+.dh-panel .dh-heading {
+  grid-area: heading;
+  text-align: center;
+}
+
+.dh-panel .dh-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.dh-panel .dh-summary {
+  margin: 2px 0 0;
+  color: var(--dh-muted);
+  font-size: 11px;
+}
+
+.dh-panel .dh-stage {
+  grid-area: stage;
+  margin: 0;
+}
+
+.dh-panel .dh-status {
+  display: inline-flex;
+  grid-area: status;
+  align-items: center;
+  justify-self: end;
+  gap: 6px;
+  padding: 4px 9px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--dh-badge);
+  color: var(--dh-badge-text);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.dh-panel .dh-status::before {
+  content: "";
+  flex: 0 0 6px;
+  block-size: 6px;
+  border: 3px solid currentColor;
+  border-radius: 50%;
+}
+
+.dh-panel .dh-message,
+.dh-panel .dh-risks {
+  margin: 0 0 14px;
+  padding: 14px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.dh-panel .dh-message {
+  background: #f0f4f8;
+}
+
+.dh-panel .dh-risks {
+  border-inline-start: 2px solid #bb7919;
+  background: #fff8ed;
+}
+
+.dh-panel .dh-risk-heading {
+  margin: 0 0 3px;
+  color: #754300;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.dh-panel .dh-risk-list {
+  display: grid;
+  gap: 3px;
+  margin: 0;
+  padding-inline-start: 16px;
+}
+
+.dh-panel .dh-risk strong {
+  margin-inline-end: 8px;
+  font-weight: 600;
+}
+
+.dh-panel .dh-risk span {
+  color: var(--dh-muted);
+}
+
+.dh-panel .dh-details {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+
+.dh-panel .dh-details > div {
+  padding: 14px 10px;
+  border: 1px solid #e4ebf3;
+  border-radius: 6px;
+  background: #f6f8fc;
+}
+
+.dh-panel dt {
+  color: var(--dh-muted);
+  font-size: 11px;
+}
+
+.dh-panel dd {
+  margin: 2px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.dh-panel .dh-footer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin-block-start: 14px;
+  padding: 13px 2px 0;
+  border-block-start: 1px solid #e4ebf3;
+}
+
+.dh-panel .dh-next-step {
+  flex: 1 1 180px;
+  min-inline-size: 0;
+  margin: 0;
+}
+
+.dh-panel .dh-next-step dd {
+  font-weight: 400;
+}
+
+.dh-panel .dh-as-of {
+  margin: 0;
+  color: var(--dh-muted);
+  font-size: 11px;
+}
+
+@container (max-width: 350px) {
+  .dh-panel .dh-header {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      "heading heading"
+      "stage status";
+  }
+
+  .dh-panel .dh-details {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+
+  .dh-panel .dh-details > div {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: baseline;
+    gap: 8px;
+    padding-block: 5px;
+  }
+
+  .dh-panel .dh-details dd {
+    margin: 0;
+  }
+}
+
+@media (forced-colors: active) {
+  .dh-panel:focus-visible {
+    outline-color: Highlight;
+  }
+
+  .dh-panel .dh-status,
+  .dh-panel .dh-risks {
+    border-color: CanvasText;
+  }
+}
