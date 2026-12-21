@@ -182,6 +182,59 @@ in the project documentation.
 - Scoped internal process writer.
 - Business Process Flow synchronization.
 
+### Build and Run Instructions
+
+Prerequisites
+
+- Node.js 22 LTS and npm
+- Power Platform CLI (pac)
+- Power Apps CLI (pa)
+- Visual Studio or .NET SDK
+- Access to the target Dataverse environment
+
+1. PCF — Deal Health Panel
+   Navigate to the PCF project
+   Restore dependencies:
+   npm ci
+   Run the local PCF test harness:
+   npm start
+   Build the component:
+   npm run build
+   Deploy to Dataverse:
+   pac auth list
+   pac pcf push --publisher-prefix vn
+
+2. Code App — SalesRepWorkbench
+   Navigate to the Code App project
+   Restore dependencies:
+   npm ci
+   Start the local development server:
+   npm run dev
+   Build the application:
+   npm run build
+
+3. C# Dataverse Plug-ins
+   Navigate to the plug-in project
+   Restore dependencies:
+   dotnet restore
+   Build the assembly:
+   dotnet build --configuration Release
+   Clean build files:
+   dotnet clean
+
+4. Power Platform Solution Synchronization
+   From the repository root, authenticate and synchronize the solution:
+   pac auth create --environment "<Environment URL>"
+   pac auth list
+   pac solution sync
+
+Important Notes
+
+- Generated build outputs and dependencies are excluded from source control.
+- Run npm ci before building Node.js-based projects after cloning.
+- Verify the active Dataverse environment before deploying any component.
+- Synchronizing the Power Platform solution does not automatically synchronize the original development source projects.
+
 ## Repository Structure
 
 ├── docs/

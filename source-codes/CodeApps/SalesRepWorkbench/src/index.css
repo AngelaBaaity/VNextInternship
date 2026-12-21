@@ -1,0 +1,23 @@
+:root { font-family: "Segoe UI", sans-serif; color: #172c36; background: #f5f7f8; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+header { padding: 1rem max(5vw, 1rem); background: #153e49; color: white; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+nav { display: flex; gap: .5rem; }
+main { max-width: 56rem; margin: auto; padding: 1rem; }
+section, fieldset { background: white; border: 1px solid #bccbd0; border-radius: .4rem; margin: 1rem 0; padding: 1rem; min-width: 0; }
+h2 { margin: 0 0 .8rem; font-size: 1.15rem; }
+ul { list-style: none; margin: 0; padding: 0; }
+li { padding: .8rem 0; border-top: 1px solid #d9e2e5; overflow-wrap: anywhere; }
+a { color: #075f75; } 
+button, input { font: inherit; }
+button, summary { cursor: pointer; }
+button { border-radius: .3rem; border: 1px solid #52747d; background: white; color: #153e49; padding: .45rem .8rem; }
+button[aria-current], button[type=submit] { background: #d4ebeb; }
+button:disabled { opacity: .6; cursor: default; }
+label { display: block; margin: .6rem 0; }
+input:not([type=radio]):not([type=checkbox]) { display: block; padding: .5rem; width: min(100%, 28rem); }
+input[type=radio], input[type=checkbox] { margin-right: .5rem; }
+dl div { display: grid; grid-template-columns: minmax(6rem, 30%) 1fr; padding: .3rem 0; }
+dd { margin: 0; overflow-wrap: anywhere; }
+[role=alert] { color: #8c291f; }
+:focus-visible { outline: 3px solid #b06900; outline-offset: 2px; }
