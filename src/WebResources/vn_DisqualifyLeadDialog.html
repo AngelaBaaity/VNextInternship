@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Disqualify Lead</title>
+<style>
+:root{font-family:"Segoe UI",system-ui,sans-serif;color:#202b3d;background:#f5f7fa;font-size:14px;line-height:1.45;color-scheme:light}
+*{box-sizing:border-box}body{margin:0}main{max-width:720px;margin:auto;padding:22px 26px}
+h1{font-size:22px;margin:0 0 5px;letter-spacing:-.45px;line-height:1.25}p{margin:0;color:#58667a}
+.context{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #dfe5ed;border-radius:12px;padding:13px;margin:18px 0}
+.avatar{width:38px;height:38px;border-radius:10px;background:#e8eef9;color:#305d9d;display:grid;place-items:center;font-weight:700;font-size:16px;flex-shrink:0}
+.record{font-weight:650;overflow-wrap:anywhere}.context small{color:#66758a}.tag{margin-left:auto;white-space:nowrap;border-radius:20px;background:#e6f4ed;color:#246640;padding:4px 10px;font-size:12px}
+.panel{background:#fff;border:1px solid #dfe5ed;border-radius:14px;padding:18px;box-shadow:0 2px 8px #202b3d07}
+label,legend{font-weight:650;color:#26354a}fieldset{border:0;padding:0;margin:0;min-width:0}legend{padding:0;margin-bottom:8px}
+.req{color:#b42318}.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:18px}
+.option{position:relative;display:flex;align-items:center;gap:9px;min-height:42px;border:1px solid #d6dde7;border-radius:8px;padding:10px 12px;cursor:pointer;font-weight:500}
+.option:has(input:checked){border-color:#426cac;background:#eef4fc;color:#214e8a;box-shadow:0 0 0 1px #426cac}
+input[type=radio]{accent-color:#315d99;width:16px;height:16px;margin:0;flex-shrink:0}
+textarea,input[type=search]{display:block;width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;color:inherit;background:white}
+textarea{resize:vertical;min-height:86px;margin-top:8px}input[type=search]{margin-top:8px}
+:focus-visible{outline:2px solid #315d99;outline-offset:2px}
+.meta{display:flex;justify-content:space-between;gap:8px;margin-top:5px;font-size:12px;color:#66758a}
+.duplicate{margin:0 0 18px}.results{max-height:150px;overflow:auto;margin-top:7px;display:grid;gap:5px}
+.result{display:block;text-align:left;border:1px solid #d6dde7;border-radius:8px;background:#fff;padding:8px 10px;color:inherit;cursor:pointer;font:inherit}
+.result:hover{background:#eef4fc}.result small{display:block;color:#66758a}.selected{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid #b8cce5;background:#eef4fc;padding:8px 10px;border-radius:8px;margin-top:8px;overflow-wrap:anywhere}
+.linkbutton{border:0;background:none;color:#214e8a;font:inherit;font-weight:600;cursor:pointer}
+.warning{background:#fff7ed;border:1px solid #f2d6aa;border-radius:9px;padding:11px 13px;margin-top:14px;color:#784719;font-size:13px}
+.error{background:#fef2f2;color:#9b1c1c;border:1px solid #fecaca;border-radius:8px;margin-top:12px;padding:10px 12px;overflow-wrap:anywhere}
+footer{display:flex;justify-content:flex-end;gap:10px;align-items:center;margin-top:18px;flex-wrap:wrap}
+button.primary{background:#b42318;color:white;border:none;padding:11px 20px;border-radius:8px;font:inherit;font-weight:650;cursor:pointer;min-height:42px}button.primary:hover{background:#951c13}button:disabled{opacity:.55;cursor:not-allowed}
+.closehint{font-size:12px;color:#64748b;margin-right:auto}.success{background:#fff;border:1px solid #dfe5ed;border-radius:14px;padding:30px;text-align:center;margin-top:20px}.check{margin:0 auto 15px;border-radius:50%;background:#e6f4ed;color:#246640;width:48px;height:48px;display:grid;place-items:center;font-size:25px;font-weight:bold}
+[hidden]{display:none!important}@media(max-width:420px){main{padding:16px}.options{grid-template-columns:1fr}.panel{padding:14px}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Close this lead</h1>
+  <p>Record why this prospect will not move forward.</p>
+  <div class="context">
+    <div class="avatar" aria-hidden="true">L</div>
+    <div><div class="record" id="leadName">Lead</div><small>Current record</small></div>
+    <div class="tag" id="leadStatus">Open</div>
+  </div>
+  <form id="form" novalidate>
+    <div class="panel">
+      <fieldset id="fields">
+        <legend>Disqualification reason <span class="req">*</span></legend>
+        <div class="options">
+          <label class="option"><input type="radio" name="reason" value="100000000">No Fit</label>
+          <label class="option"><input type="radio" name="reason" value="100000001">No Budget</label>
+          <label class="option"><input type="radio" name="reason" value="100000002">No Response</label>
+          <label class="option"><input type="radio" name="reason" value="100000003">Duplicate</label>
+        </div>
+        <div id="duplicate" class="duplicate" hidden>
+          <label for="search">Duplicate of <span class="req">*</span></label>
+          <input id="search" type="search" placeholder="Search by lead name or company" autocomplete="off">
+          <div class="meta" id="searchInfo" aria-live="polite">Find and select a different Lead.</div>
+          <div id="results" class="results"></div>
+          <div id="selected" class="selected" hidden>
+            <span id="selectedName"></span><button class="linkbutton" id="clear" type="button">Remove</button>
+          </div>
+        </div>
+        <label for="comments">Comments <span class="req">*</span></label>
+        <textarea id="comments" maxlength="2000" rows="4" placeholder="Explain why the lead is being closed..." required></textarea>
+        <div class="meta"><span>Required for the lead history</span><span id="count">0 / 2000</span></div>
+      </fieldset>
+    </div>
+    <div class="warning"><strong>This action is permanent.</strong> The Lead becomes read-only. No Opportunity will be created.</div>
+    <div id="error" class="error" role="alert" hidden></div>
+    <footer>
+      <span class="closehint">Use the dialog's × to cancel.</span>
+      <button id="submit" class="primary" type="submit">Disqualify lead</button>
+    </footer>
+  </form>
+  <section id="success" class="success" hidden aria-live="polite">
+    <div class="check" aria-hidden="true">✓</div>
+    <h1>Lead disqualified</h1>
+    <p>The reason and comments have been saved. Close this dialog using × to return to the updated Lead.</p>
+  </section>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const allowed = new Set([100000000,100000001,100000002,100000003]);
+const duplicateReason = 100000003;
+let info, api, metadata, selected = null, busy = false, locked = false, timer, searchSequence = 0;
+const cleanGuid = value => {
+  const id = String(value || "").replace(/[{}]/g,"").trim().toLowerCase();
+  return /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/.test(id) && id !== "00000000-0000-0000-0000-000000000000" ? id : "";
+};
+const headers = { Accept:"application/json", "OData-Version":"4.0", "OData-MaxVersion":"4.0" };
+const reason = () => Number(document.querySelector('input[name="reason"]:checked')?.value);
+function error(message){ $("error").textContent=message; $("error").hidden=!message; }
+function showSelection(item){
+  selected=item;
+  $("selected").hidden=!item;
+  $("selectedName").textContent=item?.name || item?.id || "";
+}
+function updateReason(){
+  const isDuplicate=reason()===duplicateReason;
+  $("duplicate").hidden=!isDuplicate;
+  if(!isDuplicate){ showSelection(null); $("search").value=""; $("results").replaceChildren(); ++searchSequence; clearTimeout(timer); }
+}
+function updateCount(){ $("count").textContent=$("comments").value.length+" / 2000"; }
+async function request(path, options={}){
+  const response=await fetch(api+path,{credentials:"same-origin",...options,headers:{...headers,...options.headers}});
+  if(!response.ok){
+    const body=await response.json().catch(()=>null);
+    const failure=new Error(body?.error?.message || "Dataverse returned HTTP "+response.status+".");
+    failure.status=response.status; throw failure;
+  }
+  return response.status===204 ? null : response.json();
+}
+async function getMetadata(){
+  if(!metadata){
+    metadata=Promise.all([
+      request("EntityDefinitions(LogicalName='vn_lead')?$select=EntitySetName"),
+      request("EntityDefinitions(LogicalName='vn_lead')/ManyToOneRelationships?$select=ReferencingAttribute,ReferencingEntityNavigationPropertyName&$filter=ReferencingAttribute%20eq%20%27vn_duplicateof%27")
+    ]).then(([table,relationships])=>{
+      const related=relationships.value.filter(r=>r.ReferencingAttribute==="vn_duplicateof");
+      if(!table.EntitySetName || related.length!==1 || !related[0].ReferencingEntityNavigationPropertyName)
+        throw new Error("Could not resolve the Duplicate Of lookup metadata.");
+      return {set:table.EntitySetName,nav:related[0].ReferencingEntityNavigationPropertyName};
+    }).catch(e=>{metadata=null;throw e;});
+  }
+  return metadata;
+}
+async function search(){
+  const sequence=++searchSequence;
+  const term=$("search").value.trim();
+  $("results").replaceChildren();
+  if(term.length<2){$("searchInfo").textContent="Enter at least two characters.";return;}
+  $("searchInfo").textContent="Searching…";
+  try{
+    const {set}=await getMetadata();
+    const literal=term.replace(/'/g,"''");
+    const filter="vn_leadid ne "+info.id+" and (contains(vn_name,'"+literal+"') or contains(vn_companyname,'"+literal+"'))";
+    const rows=await request(set+"?$select=vn_leadid,vn_name,vn_companyname&$filter="+encodeURIComponent(filter)+"&$orderby=vn_name%20asc&$top=25");
+    if(sequence!==searchSequence || reason()!==duplicateReason)return;
+    $("searchInfo").textContent=rows.value.length ? "Choose a matching Lead." : "No matching Leads found.";
+    rows.value.forEach(row=>{
+      const id=cleanGuid(row.vn_leadid);
+      if(!id || id===info.id)return;
+      const button=document.createElement("button");button.type="button";button.className="result";
+      const name=document.createElement("span");name.textContent=row.vn_name || id;button.append(name);
+      if(row.vn_companyname){const small=document.createElement("small");small.textContent=row.vn_companyname;button.append(small);}
+      button.addEventListener("click",()=>{showSelection({id,name:row.vn_name || id});$("results").replaceChildren();$("search").value="";$("searchInfo").textContent="Lead selected.";});
+      $("results").append(button);
+    });
+  }catch(e){if(sequence===searchSequence)$("searchInfo").textContent="Search failed: "+e.message;}
+}
+function setBusy(value){
+  busy=value;$("fields").disabled=value || locked;$("submit").disabled=value || locked;
+  $("submit").textContent=value?"Saving…":"Disqualify lead";
+}
+async function submit(event){
+  event.preventDefault(); if(busy || locked)return;
+  error("");
+  const choice=reason(), comments=$("comments").value.trim();
+  if(!allowed.has(choice)){error("Choose a disqualification reason.");document.querySelector('input[name="reason"]').focus();return;}
+  if(choice===duplicateReason && (!selected || !cleanGuid(selected.id) || selected.id===info.id)){error("Select a different Lead in Duplicate Of.");$("search").focus();return;}
+  if(!comments || comments.length>2000){error("Enter disqualification comments between 1 and 2000 characters.");$("comments").focus();return;}
+  setBusy(true);++searchSequence;clearTimeout(timer);
+  try{
+    const {set,nav}=await getMetadata();
+    const changes={statecode:1,statuscode:100000003,vn_disqualificationreason:choice,vn_disqualificationcomments:comments};
+    if(choice===duplicateReason) changes[nav+"@odata.bind"]="/"+set+"("+selected.id+")";
+    else changes[nav]=null;
+    // Never set vn_disqualifiedon from the client. The synchronous plug-in owns it.
+    await request(set+"("+info.id+")",{method:"PATCH",headers:{"Content-Type":"application/json","If-Match":info.etag},body:JSON.stringify(changes)});
+    locked=true;
+    $("form").hidden=true;$("success").hidden=false;
+  }catch(e){
+    if(e.status===412){locked=true;error("This Lead changed while the dialog was open. Close the dialog, refresh the Lead, and try again.");}
+    else {error((e.message || "Dataverse rejected the update.")+" If the result is uncertain, close and refresh the Lead before retrying.");}
+  }finally{setBusy(false);}
+}
+try{
+  const raw=new URLSearchParams(location.search).get("data");
+  if(!raw)throw new Error("No Lead was supplied. Open this dialog from the Lead form.");
+  try{info=JSON.parse(raw);}catch{info=JSON.parse(decodeURIComponent(raw));}
+  info.id=cleanGuid(info.id);
+  if(!info.id || !info.etag || ![100000000,100000001].includes(info.status))throw new Error("Invalid or closed Lead. Refresh the form.");
+  const origin=new URL(info.clientUrl);
+  if(origin.origin!==location.origin)throw new Error("The dialog must run inside the same Dataverse environment.");
+  api=origin.href.replace(/\/$/,"")+"/api/data/v9.2/";
+  $("leadName").textContent=info.name || "Lead";
+  $("leadStatus").textContent=info.status===100000000?"New":"Contacted";
+  if(allowed.has(info.reason))document.querySelector('input[name="reason"][value="'+info.reason+'"]').checked=true;
+  $("comments").value=String(info.comments || "").slice(0,2000);
+  if(info.reason===duplicateReason && cleanGuid(info.duplicateId) && cleanGuid(info.duplicateId)!==info.id)
+    showSelection({id:cleanGuid(info.duplicateId),name:info.duplicateName || "Selected Lead"});
+  updateReason();updateCount();
+  document.querySelectorAll('input[name="reason"]').forEach(el=>el.addEventListener("change",updateReason));
+  $("comments").addEventListener("input",updateCount);
+  $("search").addEventListener("input",()=>{++searchSequence;clearTimeout(timer);$("results").replaceChildren();timer=setTimeout(search,250);});
+  $("clear").addEventListener("click",()=>{showSelection(null);$("search").focus();});
+  $("form").addEventListener("submit",submit);
+}catch(e){locked=true;setBusy(false);error(e.message);}
+</script>
+</body>
+</html>

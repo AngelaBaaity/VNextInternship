@@ -159,76 +159,86 @@ VNEXT.OpportunityCommands = VNEXT.OpportunityCommands || (function () {
         });
     }
 
+    // Both close commands use the same modern HTML web resource.
+    var CLOSE_DIALOG_WEB_RESOURCE = "vn_OpportunityCloseDialog.html";
+    var dialogOpen = false;
+
+    async function openCloseDialog(primaryControl, command) {
+        if (dialogOpen) return;
+
+        var oppId = getCleanId(primaryControl);
+        if (!oppId) {
+            await showAlert("Missing Record", "Save the Opportunity before running this command.");
+            return;
+        }
+
+        dialogOpen = true;
+        var opened = false;
+        try {
+            if (primaryControl.data.entity.getIsDirty()) {
+                var saved = await primaryControl.data.save();
+                if (saved === false) return;
+            }
+
+            var allowed = command === "Won" ? canCloseWon(primaryControl) : canCloseLost(primaryControl);
+            if (!allowed) {
+                await showAlert("Command Unavailable", "Refresh the Opportunity and check its current stage and status.");
+                return;
+            }
+
+            // Capture the version before showing the form, so a concurrent
+            // update while the dialog is open is detected by the server.
+            var row = await Xrm.WebApi.retrieveRecord("vn_opportunity", oppId,
+                "?$select=vn_opportunityid,vn_name,vn_stage,statecode,statuscode,createdon");
+            var version = normalizeRowVersion(row["@odata.etag"]);
+            if (!version) {
+                await showAlert("Row Version Unavailable", "Refresh the record and try again.");
+                return;
+            }
+
+            if (row.statecode !== STATE.Active || row.statuscode !== STATUS.Open ||
+                (command === "Won" && row.vn_stage !== STAGE.Close)) {
+                await showAlert("Command Unavailable", "The saved Opportunity is no longer eligible for this action. Refresh and try again.");
+                return;
+            }
+
+            await Xrm.Navigation.navigateTo({
+                pageType: "webresource",
+                webresourceName: CLOSE_DIALOG_WEB_RESOURCE,
+                data: JSON.stringify({
+                    command: command,
+                    opportunityId: oppId,
+                    opportunityName: row.vn_name || "Opportunity",
+                    expectedRowVersion: version,
+                    createdOn: row.createdon || null
+                })
+            }, {
+                target: 2,
+                position: 1,
+                width: { value: 600, unit: "px" },
+                height: { value: 640, unit: "px" },
+                title: command === "Won" ? "Close as won" : "Close as lost"
+            });
+            opened = true;
+        } catch (err) {
+            await showAlert("Command Error", err && err.message ? err.message : String(err));
+        } finally {
+            dialogOpen = false;
+            if (opened) {
+                try { await primaryControl.data.refresh(false); }
+                catch (refreshError) {
+                    await showAlert("Refresh Required", "Refresh the Opportunity to confirm its saved status.");
+                }
+            }
+        }
+    }
+
     async function closeWonOpportunity(primaryControl) {
-        var defaultDate = new Date().toISOString().slice(0, 10);
-        var dateInput = window.prompt("Actual Close Date (YYYY-MM-DD, UTC):", defaultDate);
-        if (dateInput === null) return;
-
-        var isoDate = toUtcIsoDate(dateInput);
-        if (!isoDate) {
-            await showAlert("Invalid Date", "Enter a valid date in YYYY-MM-DD format.");
-            return;
-        }
-
-        var comments = window.prompt("Closing Comments (required):", "");
-        if (comments === null) return;
-        comments = comments.trim();
-        if (!comments) {
-            await showAlert("Comments Required", "Closing comments are required to close as Won.");
-            return;
-        }
-
-        await invokeTransition(primaryControl, {
-            Command: "Won",
-            ActualCloseDate: isoDate,
-            Comments: comments
-        });
+        await openCloseDialog(primaryControl, "Won");
     }
 
     async function closeLostOpportunity(primaryControl) {
-        var reasonPrompt = window.prompt(
-            "Loss Reason code:\n" +
-            "100000000 = Price\n" +
-            "100000001 = Timing\n" +
-            "100000002 = Competitor\n" +
-            "100000003 = No Budget\n" +
-            "100000004 = No Decision\n" +
-            "100000005 = Other",
-            "100000001"
-        );
-        if (reasonPrompt === null) return;
-
-        var lossReason = parseInt(reasonPrompt.trim(), 10);
-        var validReasons = [100000000, 100000001, 100000002, 100000003, 100000004, 100000005];
-        if (validReasons.indexOf(lossReason) === -1) {
-            await showAlert("Invalid Loss Reason", "Select one of the valid Loss Reason codes (100000000–100000005).");
-            return;
-        }
-
-        var defaultDate = new Date().toISOString().slice(0, 10);
-        var dateInput = window.prompt("Actual Close Date (YYYY-MM-DD, UTC):", defaultDate);
-        if (dateInput === null) return;
-
-        var isoDate = toUtcIsoDate(dateInput);
-        if (!isoDate) {
-            await showAlert("Invalid Date", "Enter a valid date in YYYY-MM-DD format.");
-            return;
-        }
-
-        var comments = window.prompt("Closing Comments (required):", "");
-        if (comments === null) return;
-        comments = comments.trim();
-        if (!comments) {
-            await showAlert("Comments Required", "Closing comments are required to close as Lost.");
-            return;
-        }
-
-        await invokeTransition(primaryControl, {
-            Command: "Lost",
-            LossReason: lossReason,
-            ActualCloseDate: isoDate,
-            Comments: comments
-        });
+        await openCloseDialog(primaryControl, "Lost");
     }
 
     function canAdvance(primaryControl) {

@@ -1,0 +1,10 @@
+<botcomponent schemaname="vn_RepresentativeSalesAssistant.action.AF01ConfirmedFollow-upTaskCreation">
+  <componenttype>9</componenttype>
+  <iscustomizable>0</iscustomizable>
+  <name>AF01 — Confirmed Follow-up Task Creation</name>
+  <parentbotid>
+    <schemaname>vn_RepresentativeSalesAssistant</schemaname>
+  </parentbotid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</botcomponent>

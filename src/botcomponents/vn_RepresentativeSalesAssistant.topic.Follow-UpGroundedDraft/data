@@ -1,0 +1,107 @@
+kind: AdaptiveDialog
+inputs:
+  - kind: AutomaticTaskInput
+    propertyName: OppName
+    description: "the full or the partial name of the opportunity derived from the user "
+    shouldPromptUser: true
+    inputSettings:
+      repeatCount: 0
+
+modelDescription: Use this topic when a sales representative requests to create a grounded follow-up draft (not a task) regarding a CRM Opportunity. Collect the required details, verify the Opportunity and authorized Account/Contact/notes, respect vn_donotcontact, absent email, and preferred contact method, and reply with a reviewable draft (or a hold notice if blocked). Never send any message.
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent: {}
+  actions:
+    - kind: ConditionGroup
+      id: conditionGroup_C0Vrfm
+      conditions:
+        - id: conditionItem_cfPc6A
+          condition: =!IsBlank(Topic.OppName)
+
+      elseActions:
+        - kind: Question
+          id: question_wGVmqF
+          interruptionPolicy:
+            allowInterruption: true
+
+          variable: init:Topic.Opportunityname
+          prompt: I can't find the name of the opportunity. please provide me with the name.
+          entity: StringPrebuiltEntity
+
+        - kind: SetVariable
+          id: setVariable_k9Nk7B
+          variable: Topic.OppName
+          value: =Topic.Opportunityname
+
+    - kind: InvokeFlowAction
+      id: invokeFlowAction_ijASSA
+      input:
+        binding:
+          text: FindOpportunity
+          text_2: =System.User.PrincipalName
+          text_3: =Topic.OppName
+
+      output:
+        binding:
+          data: Topic.SearchData
+          message: Topic.SearchMessage
+          success: Topic.SearchSuccess
+
+      flowId: 93f31c27-dffb-f111-a2d0-7ced8d6d2d64
+
+    - kind: ConditionGroup
+      id: conditionGroup_uWMYbD
+      conditions:
+        - id: conditionItem_I0yeDt
+          condition: =Topic.SearchSuccess = "true"
+          actions:
+            - kind: ConditionGroup
+              id: conditionGroup_Z1gejl
+              conditions:
+                - id: conditionItem_1TzpSa
+                  condition: =CountRows(Table(ParseJSON(Topic.SearchData))) = 1
+                  actions:
+                    - kind: InvokeFlowAction
+                      id: invokeFlowAction_SURZpJ
+                      input:
+                        binding:
+                          text: FollowUpDraft
+                          text_1: =Text(Index(ParseJSON(Topic.SearchData), 1).vn_opportunityid)
+                          text_2: =System.User.PrincipalName
+
+                      output:
+                        binding:
+                          data: Topic.ResponseData
+                          message: Topic.Message
+                          success: Topic.Success
+
+                      flowId: 93f31c27-dffb-f111-a2d0-7ced8d6d2d64
+
+              elseActions:
+                - kind: SendActivity
+                  id: sendActivity_A8OErg
+                  activity: Several opportunities match your name, please provide a full name to continue
+
+                - kind: EndDialog
+                  id: u9oerX
+
+      elseActions:
+        - kind: SendActivity
+          id: sendActivity_BP9jQc
+          activity: Unable to retrieve the Opportunity with provided name. make sure it exists first then try again
+
+        - kind: EndDialog
+          id: MnY8FJ
+
+    - kind: EndDialog
+      id: hUb75r
+
+inputType:
+  properties:
+    OppName:
+      displayName: OppName
+      description: "the full or the partial name of the opportunity derived from the user "
+      type: String
+
+outputType: {}

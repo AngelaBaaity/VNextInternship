@@ -1,0 +1,94 @@
+kind: AdaptiveDialog
+inputs:
+  - kind: AutomaticTaskInput
+    propertyName: OpportunityInput
+    description: "The full or partial opportunity name, or the Dataverse GUID if the user supplied one. "
+    entity: StringPrebuiltEntity
+    shouldPromptUser: true
+
+modelDescription: Use this topic when the user asks for a summary of a CRM opportunity by name or Dataverse record ID. For example, “Summarize Brookline Learning.” If the user gives a name, look up the ID before retrieving the summary.
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent: {}
+  actions:
+    - kind: Question
+      id: question_uMOsev
+      interruptionPolicy:
+        allowInterruption: true
+
+      variable: init:Topic.OpportunityName
+      prompt: "what is the name of the opportunity ? "
+      entity: StringPrebuiltEntity
+
+    - kind: InvokeFlowAction
+      id: invokeFlowAction_i6LeXr
+      input:
+        binding:
+          text: FindOpportunity
+          text_2: =System.User.PrincipalName
+          text_3: =Topic.OpportunityName
+
+      output:
+        binding:
+          data: Topic.LookData
+          message: Topic.Message
+          success: Topic.LookupSuccess
+
+      flowId: 93f31c27-dffb-f111-a2d0-7ced8d6d2d64
+
+    - kind: ConditionGroup
+      id: conditionGroup_LIuhZG
+      conditions:
+        - id: conditionItem_RawgJh
+          condition: =Topic.LookupSuccess = "true"
+          actions:
+            - kind: ConditionGroup
+              id: conditionGroup_O0pkK8
+              conditions:
+                - id: conditionItem_GOtwCl
+                  condition: =CountRows(Table(ParseJSON(Topic.LookData))) = 1
+                  actions:
+                    - kind: InvokeFlowAction
+                      id: invokeFlowAction_ZFljZV
+                      input:
+                        binding:
+                          text: OpportunitySummary
+                          text_1: =Text(Index(ParseJSON(Topic.LookData), 1).vn_opportunityid)
+                          text_2: =System.User.PrincipalName
+
+                      output:
+                        binding:
+                          data: Topic.ResponseData
+                          message: Topic.Message
+                          success: Topic.Success
+
+                      flowId: 93f31c27-dffb-f111-a2d0-7ced8d6d2d64
+
+              elseActions:
+                - kind: SendActivity
+                  id: sendActivity_GSsUSG
+                  activity: Several opportunities match your name, please provide a full name to continue
+
+                - kind: EndDialog
+                  id: Oq9Uy1
+
+      elseActions:
+        - kind: SendActivity
+          id: sendActivity_1ugGoL
+          activity: Lookup failed, check the name and try again
+
+        - kind: EndDialog
+          id: IJAeYy
+
+    - kind: EndDialog
+      id: 2nXIiq
+
+inputType:
+  properties:
+    OpportunityInput:
+      displayName: OpportunityInput
+      description: "The full or partial opportunity name, or the Dataverse GUID if the user supplied one. "
+      type: String
+
+outputType: {}

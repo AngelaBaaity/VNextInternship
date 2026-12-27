@@ -1,0 +1,10 @@
+<botcomponent schemaname="vn_RepresentativeSalesAssistant.topic.CRMnamecall">
+  <componenttype>9</componenttype>
+  <iscustomizable>0</iscustomizable>
+  <name>CRM name call</name>
+  <parentbotid>
+    <schemaname>vn_RepresentativeSalesAssistant</schemaname>
+  </parentbotid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</botcomponent>

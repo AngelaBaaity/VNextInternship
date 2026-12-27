@@ -1,0 +1,10 @@
+<botcomponent schemaname="vn_RepresentativeSalesAssistant.action.AF03-AuthorizedCRMContextRetrieval">
+  <componenttype>9</componenttype>
+  <iscustomizable>0</iscustomizable>
+  <name>AF03 - Authorized CRM Context Retrieval</name>
+  <parentbotid>
+    <schemaname>vn_RepresentativeSalesAssistant</schemaname>
+  </parentbotid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</botcomponent>

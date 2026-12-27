@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Close opportunity</title>
+<style>
+  :root {
+    color-scheme: light;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    font-size: 14px;
+    --ink: #17253a;
+    --muted: #657387;
+    --border: #d8e0e9;
+    --accent: #176b55;
+    --accent-hover: #105440;
+    --tint: #eaf6f0;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--ink); background: #f6f8fb; }
+  body[data-mode="Lost"] {
+    --accent: #a63e35;
+    --accent-hover: #862d26;
+    --tint: #fcedea;
+  }
+  main { max-width: 620px; margin: auto; padding: 22px 26px 24px; }
+  .hero { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 20px; }
+  .icon { width: 42px; height: 42px; flex: 0 0 42px; border-radius: 12px;
+          display: grid; place-items: center; background: var(--tint); color: var(--accent);
+          font-size: 25px; font-weight: 600; line-height: 1; }
+  h1 { font-size: 23px; line-height: 1.28; margin: 0 0 4px; letter-spacing: -.4px; }
+  .opportunity { margin: 0; color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+  .panel { border: 1px solid #e0e6ee; background: white; border-radius: 14px; padding: 20px;
+           box-shadow: 0 3px 12px rgba(35,55,80,.04); }
+  .field { margin-bottom: 17px; }
+  .field:last-child { margin-bottom: 0; }
+  label { display: block; font-size: 13px; font-weight: 600; margin: 0 0 7px; }
+  .required { color: #af3933; }
+  input, select, textarea { display: block; width: 100%; min-width: 0; font: inherit;
+    background: white; color: var(--ink); border: 1px solid var(--border);
+    border-radius: 8px; padding: 10px 12px; outline: none; transition: border-color .15s, box-shadow .15s; }
+  input, select { height: 43px; }
+  textarea { min-height: 101px; resize: vertical; line-height: 1.5; }
+  input:focus, select:focus, textarea:focus { border-color: #3d78b6; box-shadow: 0 0 0 3px #e5effb; }
+  input:disabled, select:disabled, textarea:disabled { color: #788596; background: #f4f6f8; }
+  textarea::placeholder { color: #8793a3; }
+  .help, .count { color: var(--muted); font-size: 12px; margin-top: 6px; }
+  .meta { display: flex; justify-content: space-between; gap: 10px; }
+  .notice { color: #42536a; font-size: 12.5px; line-height: 1.5; margin: 14px 0 0; }
+  .actions { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+             gap: 10px; margin-top: 20px; }
+  .cancel-note { font-size: 12px; color: var(--muted); }
+  button { font: inherit; font-weight: 600; border: 0; border-radius: 8px;
+           padding: 12px 18px; min-height: 43px; background: var(--accent); color: white;
+           cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+  button:hover:not(:disabled) { background: var(--accent-hover); }
+  button:focus-visible { outline: 3px solid #a9c8eb; outline-offset: 3px; }
+  button:disabled { opacity: .65; cursor: wait; }
+  button .spinner { display: none; width: 14px; height: 14px; border: 2px solid #ffffff77;
+    border-top-color: #fff; border-radius: 50%; animation: spin .7s linear infinite; }
+  button[aria-busy="true"] .spinner { display: inline-block; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { button .spinner { animation: none; } }
+  .message { white-space: pre-wrap; overflow-wrap: anywhere; padding: 12px 14px; margin-top: 14px;
+    background: #fff1ef; border: 1px solid #f0c3bd; color: #8b3029; border-radius: 9px; line-height: 1.45; font-size: 13px; }
+  .message[data-kind="success"] { color: #175a44; background: #edf8f1; border-color: #b5ddc7; }
+  .message[data-kind="info"] { color: #304d71; background: #edf4fc; border-color: #bfd4eb; }
+  [hidden] { display: none !important; }
+  @media (max-width: 400px) {
+     main { padding: 16px; }
+     .panel { padding: 15px; }
+     .actions { flex-direction: column-reverse; align-items: stretch; }
+     .cancel-note { text-align: center; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <div class="icon" id="modeIcon" aria-hidden="true">✓</div>
+    <div>
+      <h1 id="heading">Close opportunity</h1>
+      <p class="opportunity" id="opportunityName"></p>
+    </div>
+  </header>
+  <form id="closeForm" class="panel" hidden>
+    <div class="field" id="reasonField" hidden>
+      <label for="reason">Loss reason <span class="required">*</span></label>
+      <select id="reason">
+        <option value="">Select a reason</option>
+        <option value="100000000">Price</option>
+        <option value="100000001">Timing</option>
+        <option value="100000002">Competitor</option>
+        <option value="100000003">No Budget</option>
+        <option value="100000004">No Decision</option>
+        <option value="100000005">Other</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="actualDate">Actual close date <span class="required">*</span></label>
+      <input id="actualDate" type="date" required aria-describedby="dateHelp">
+      <div class="help" id="dateHelp">Business date in UTC.</div>
+    </div>
+    <div class="field">
+      <label for="comments">Closing comments <span class="required">*</span></label>
+      <textarea id="comments" required maxlength="2000" aria-describedby="charCount"></textarea>
+      <div class="meta"><span class="help">Record the customer decision.</span><span class="count" id="charCount">0 / 2,000</span></div>
+    </div>
+    <p class="notice">Closing freezes the commercial opportunity. Closed Opportunities can't be re-opened</p>
+    <div class="actions">
+      <span class="cancel-note">To cancel, use the dialog’s ×.</span>
+      <button id="submit" type="submit"><span class="spinner" aria-hidden="true"></span><span id="submitText"></span></button>
+    </div>
+  </form>
+  <div class="message" id="message" role="status" aria-live="polite" hidden></div>
+</main>
+<script>
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const form = $("closeForm");
+  const message = $("message");
+  let config;
+  let busy = false;
+  let completed = false;
+  let uncertain = false;
+  const headers = {
+    "OData-MaxVersion": "4.0",
+    "OData-Version": "4.0",
+    "Accept": "application/json",
+    "Content-Type": "application/json; charset=utf-8"
+  };
+  function show(text, kind = "error") {
+    message.textContent = text;
+    message.dataset.kind = kind;
+    message.hidden = false;
+  }
+  function readConfig() {
+    const raw = new URLSearchParams(location.search).get("data");
+    if (!raw) throw new Error("Open this dialog from the Opportunity command bar.");
+    try { return JSON.parse(raw); }
+    catch (_) { return JSON.parse(decodeURIComponent(raw)); }
+  }
+  function init() {
+    config = readConfig();
+    if (!["Won","Lost"].includes(config.command) ||
+        !/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(config.opportunityId || "") ||
+        !/^[0-9]+$/.test(String(config.expectedRowVersion || ""))) {
+      throw new Error("Invalid Opportunity context. Close this dialog and refresh the record.");
+    }
+    const lost = config.command === "Lost";
+    document.body.dataset.mode = config.command;
+    $("heading").textContent = lost ? "Close as lost" : "Close as won";
+    $("modeIcon").textContent = lost ? "−" : "✓";
+    $("opportunityName").textContent = config.opportunityName || "Opportunity";
+    $("reasonField").hidden = !lost;
+    $("reason").required = lost;
+    $("submitText").textContent = lost ? "Close as lost" : "Close as won";
+    $("comments").placeholder = lost ? "Why was this opportunity lost?" : "What did the customer agree to?";
+    const today = new Date().toISOString().slice(0,10);
+    $("actualDate").value = today;
+    $("actualDate").max = today;
+    if (config.createdOn && !Number.isNaN(new Date(config.createdOn).getTime())) {
+      $("actualDate").min = new Date(config.createdOn).toISOString().slice(0,10);
+    }
+    form.hidden = false;
+  }
+  $("comments").addEventListener("input", () => {
+    $("comments").setCustomValidity("");
+    $("charCount").textContent = $("comments").value.length.toLocaleString("en-US") + " / 2,000";
+  });
+  function disableFields(disabled) {
+    for (const id of ["actualDate","reason","comments","submit"]) $(id).disabled = disabled;
+  }
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    if (busy || completed || uncertain || !config) return;
+    const comments = $("comments").value.trim();
+    if (!comments) {
+      $("comments").setCustomValidity("Enter closing comments.");
+      $("comments").reportValidity();
+      return;
+    }
+    if (!form.reportValidity()) return;
+    const body = {
+      Command: config.command,
+      ExpectedRowVersion: String(config.expectedRowVersion),
+      Comments: comments,
+      ActualCloseDate: $("actualDate").value + "T00:00:00Z"
+    };
+    if (config.command === "Lost") {
+      const loss = Number($("reason").value);
+      if (![100000000,100000001,100000002,100000003,100000004,100000005].includes(loss)) {
+        show("Select a valid loss reason.");
+        return;
+      }
+      body.LossReason = loss;
+    }
+    busy = true;
+    message.hidden = true;
+    disableFields(true);
+    $("submit").setAttribute("aria-busy","true");
+    $("submitText").textContent = "Closing…";
+    // An HTML web resource is served from the Dataverse organization.
+    // Same-origin fetch uses the current user's existing authenticated session.
+    const endpoint = "/api/data/v9.2/vn_opportunities(" + config.opportunityId + ")/Microsoft.Dynamics.CRM.vn_TransitionOpportunity";
+    try {
+      const response = await fetch(endpoint, {
+        method: "POST", credentials: "same-origin", headers, body: JSON.stringify(body)
+      });
+      const raw = await response.text();
+      let result = null;
+      try { result = raw ? JSON.parse(raw) : null; } catch (_) {}
+      if (!response.ok) {
+        if (response.status >= 500) {
+          uncertain = true;
+          show("The server response could not confirm the outcome. Close the dialog and refresh the Opportunity before trying again.\n" +
+            (result?.error?.message || "HTTP " + response.status), "info");
+        } else {
+          show(result?.error?.message || "The command failed (HTTP " + response.status + ").");
+        }
+        return;
+      }
+      completed = true;
+      form.hidden = true;
+      show("Opportunity closed as " + config.command.toLowerCase() + ". Close this dialog using × to return to the refreshed record.", "success");
+    } catch (error) {
+      uncertain = true;
+      show("The outcome could not be confirmed. Close this dialog and refresh the Opportunity before trying again.", "info");
+    } finally {
+      busy = false;
+      $("submit").removeAttribute("aria-busy");
+      $("submitText").textContent = config.command === "Won" ? "Close as won" : "Close as lost";
+      if (!completed && !uncertain) disableFields(false);
+    }
+  });
+  try { init(); }
+  catch (error) { show(error.message || "The dialog could not be initialized."); }
+})();
+</script>
+</body>
+</html>

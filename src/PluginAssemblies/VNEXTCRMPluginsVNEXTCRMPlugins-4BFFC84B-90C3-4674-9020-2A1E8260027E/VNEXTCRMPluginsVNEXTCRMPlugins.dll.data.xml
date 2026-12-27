@@ -17,6 +17,9 @@
     <PluginType AssemblyQualifiedName="VNEXT.CRM.Plugins.EditOpportunityLinePlugin, VNEXT.CRMPlugins.VNEXTCRMPlugins, Version=0.1.0.0, Culture=neutral, PublicKeyToken=2bd05962159bc00c" PluginTypeId="489160e3-ab2d-436b-8ba0-4d6f7787b9ca" Name="VNEXT.CRM.Plugins.EditOpportunityLinePlugin">
       <FriendlyName>2695163d-7521-42de-967c-dbe73795dd50</FriendlyName>
     </PluginType>
+    <PluginType AssemblyQualifiedName="VNEXT.CRM.Plugins.LeadDisqualificationPlugin, VNEXT.CRMPlugins.VNEXTCRMPlugins, Version=0.1.0.0, Culture=neutral, PublicKeyToken=2bd05962159bc00c" PluginTypeId="11cdd475-2df9-43cc-9e39-6e32632bd57d" Name="VNEXT.CRM.Plugins.LeadDisqualificationPlugin">
+      <FriendlyName>69a0985a-60a1-4f21-90cd-e6d3e4ee6fc0</FriendlyName>
+    </PluginType>
     <PluginType AssemblyQualifiedName="VNEXT.CRM.Plugins.ManageDealApprovalPlugin, VNEXT.CRMPlugins.VNEXTCRMPlugins, Version=0.1.0.0, Culture=neutral, PublicKeyToken=2bd05962159bc00c" PluginTypeId="0dd81605-3fa8-4f47-b1b0-fdc8b1185041" Name="VNEXT.CRM.Plugins.ManageDealApprovalPlugin">
       <FriendlyName>84f1b413-6cdd-47ca-a9a5-3f67ecc034a2</FriendlyName>
     </PluginType>

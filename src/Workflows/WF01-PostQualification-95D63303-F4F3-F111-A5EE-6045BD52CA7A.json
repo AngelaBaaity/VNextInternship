@@ -22,6 +22,13 @@
         "$authentication": {
           "defaultValue": {},
           "type": "SecureObject"
+        },
+        "VNEXT Environment URL (vn_VNEXTEnvironmentURL)": {
+          "defaultValue": "https://org1c44ddcb.crm12.dynamics.com",
+          "type": "String",
+          "metadata": {
+            "schemaName": "vn_VNEXTEnvironmentURL"
+          }
         }
       },
       "triggers": {
@@ -293,7 +300,7 @@
                   "text_1": "New qualification follow-up Task",
                   "text_2": "PostQualification",
                   "text_3": "Your qualified Lead has a follow-up Task due at 09:00 UTC on the next day.",
-                  "text_4": "@{parameters('\tVNEXT Environment URL (vn_VNEXTEnvironmentURL)')}/main.aspx?pagetype=entityrecord&etn=vn_opportunity&id=@{outputs('Get_Opportunity')?['body/vn_opportunityid']}",
+                  "text_4": "@{parameters('VNEXT Environment URL (vn_VNEXTEnvironmentURL)')}/main.aspx?pagetype=entityrecord&etn=vn_opportunity&id=@{outputs('Get_Opportunity')?['body/vn_opportunityid']}",
                   "text_5": "@outputs('Automation_Key')",
                   "text_6": "@workflow()?['run']?['name']"
                 }

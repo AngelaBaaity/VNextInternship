@@ -1,0 +1,20 @@
+<botcomponent_workflowset>
+  <botcomponent_workflow botcomponentid.schemaname="vn_RepresentativeSalesAssistant.action.AF01ConfirmedFollow-upTaskCreation" workflowid.workflowid="0b1127cc-b9fc-f111-a2cd-0022483a088b">
+    <iscustomizable>1</iscustomizable>
+  </botcomponent_workflow>
+  <botcomponent_workflow botcomponentid.schemaname="vn_RepresentativeSalesAssistant.action.AF03-AuthorizedCRMContextRetrieval" workflowid.workflowid="93f31c27-dffb-f111-a2d0-7ced8d6d2d64">
+    <iscustomizable>1</iscustomizable>
+  </botcomponent_workflow>
+  <botcomponent_workflow botcomponentid.schemaname="vn_RepresentativeSalesAssistant.topic.CreateConfirmedFollow-upTask" workflowid.workflowid="0b1127cc-b9fc-f111-a2cd-0022483a088b">
+    <iscustomizable>1</iscustomizable>
+  </botcomponent_workflow>
+  <botcomponent_workflow botcomponentid.schemaname="vn_RepresentativeSalesAssistant.topic.CreateConfirmedFollow-upTask" workflowid.workflowid="93f31c27-dffb-f111-a2d0-7ced8d6d2d64">
+    <iscustomizable>1</iscustomizable>
+  </botcomponent_workflow>
+  <botcomponent_workflow botcomponentid.schemaname="vn_RepresentativeSalesAssistant.topic.CRMnamecall" workflowid.workflowid="93f31c27-dffb-f111-a2d0-7ced8d6d2d64">
+    <iscustomizable>1</iscustomizable>
+  </botcomponent_workflow>
+  <botcomponent_workflow botcomponentid.schemaname="vn_RepresentativeSalesAssistant.topic.Follow-UpGroundedDraft" workflowid.workflowid="93f31c27-dffb-f111-a2d0-7ced8d6d2d64">
+    <iscustomizable>1</iscustomizable>
+  </botcomponent_workflow>
+</botcomponent_workflowset>

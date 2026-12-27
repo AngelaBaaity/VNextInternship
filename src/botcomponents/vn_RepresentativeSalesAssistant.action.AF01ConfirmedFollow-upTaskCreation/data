@@ -1,0 +1,23 @@
+kind: TaskDialog
+inputs:
+  - kind: ManualTaskInput
+    propertyName: text_3
+    value: =System.User.PrincipalName
+
+modelDescription: Use this topic when a sales representative requests creation of a follow-up Task, CRM reminder, or future activity regarding an Opportunity.
+outputs:
+  - propertyName: success
+
+  - propertyName: message
+
+  - propertyName: data
+
+action:
+  kind: InvokeFlowTaskAction
+  flowId: 0b1127cc-b9fc-f111-a2cd-0022483a088b
+  connectionProperties:
+    $kind: ConnectionProperties
+    diagnostics:
+    mode: Invoker
+
+outputMode: All

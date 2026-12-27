@@ -28,5 +28,10 @@
   <statecode>0</statecode>
   <statuscode>1</statuscode>
   <type>0</type>
-  <visibilitytype>0</visibilitytype>
+  <visibilityformulacomponentlibraryid>
+    <name>vn_salesappdefaultcommandlibrary_dcad1</name>
+  </visibilityformulacomponentlibraryid>
+  <visibilityformulacomponentname>441f11ef919741e29d4bd29ea73ed8d3</visibilityformulacomponentname>
+  <visibilityformulafunctionname>Visible</visibilityformulafunctionname>
+  <visibilitytype>1</visibilitytype>
 </appaction>

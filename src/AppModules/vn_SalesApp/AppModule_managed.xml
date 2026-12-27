@@ -71,11 +71,31 @@
       <iscustomizable>1</iscustomizable>
       <name>vn_vn_SalesApp_canvasappid_vn_salesappdefaultcommandlibrary_dcad1</name>
     </appelement>
+    <appelement uniquename="vn_vn_SalesApp_schemaname_new_ManagerAssistantAgent">
+      <iscustomizable>1</iscustomizable>
+      <name>new_ManagerAssistantAgent</name>
+      <objectid>
+        <schemaname>new_ManagerAssistantAgent</schemaname>
+      </objectid>
+      <objectidtype>bot</objectidtype>
+    </appelement>
+    <appelement uniquename="vn_vn_SalesApp_schemaname_vn_RepresentativeSalesAssistant">
+      <iscustomizable>1</iscustomizable>
+      <name>vn_RepresentativeSalesAssistant</name>
+      <objectid>
+        <schemaname>vn_RepresentativeSalesAssistant</schemaname>
+      </objectid>
+      <objectidtype>bot</objectidtype>
+    </appelement>
   </appelements>
   <appsettings>
     <appsetting settingdefinitionid.uniquename="AppChannel">
       <iscustomizable>1</iscustomizable>
       <value>1</value>
+    </appsetting>
+    <appsetting settingdefinitionid.uniquename="m365copilotmodelappenabled">
+      <iscustomizable>1</iscustomizable>
+      <value>2</value>
     </appsetting>
   </appsettings>
 </AppModule>

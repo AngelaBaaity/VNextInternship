@@ -59,6 +59,16 @@
           </Titles>
         </SubArea>
       </Group>
+      <Group Id="group_9ff63067" ResourceId="SitemapDesigner.NewGroup" DescriptionResourceId="SitemapDesigner.NewGroup" IntroducedVersion="7.0.0.0" IsProfile="false" ToolTipResourseId="SitemapDesigner.Unknown">
+        <Titles>
+          <Title LCID="1033" Title="Agents" />
+        </Titles>
+        <SubArea Id="subarea_137032a6" ResourceId="SitemapDesigner.NewSubArea" Icon="/_imgs/imagestrips/transparent_spacer.gif" Url="https://teams.microsoft.com/l/app/?titleId=T_1c5c9c46-105c-c591-4a89-e048675fb8c1" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA">
+          <Titles>
+            <Title LCID="1033" Title="sales assistant agent" />
+          </Titles>
+        </SubArea>
+      </Group>
     </Area>
   </SiteMap>
   <LocalizedNames>

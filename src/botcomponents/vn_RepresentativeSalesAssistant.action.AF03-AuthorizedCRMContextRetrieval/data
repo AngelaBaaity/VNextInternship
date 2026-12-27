@@ -1,0 +1,42 @@
+kind: TaskDialog
+response:
+  activity:
+  mode: Generated
+
+inputs:
+  - kind: ManualTaskInput
+    propertyName: text_2
+    value: =System.User.PrincipalName
+
+  - kind: AutomaticTaskInput
+    propertyName: text_3
+    description: The full or partial opportunity name supplied by the user. Fill this for FindOpportunity. Leave it blank for OpportunitySummary and FollowUpDraft.
+
+  - kind: AutomaticTaskInput
+    propertyName: text
+    description: "Allowed values: FindOpportunity, OpportunitySummary, or FollowUpDraft. Use FindOpportunity (and populate OpportunityName) when the user provides an opportunity name without a GUID. Use OpportunitySummary (and populate RecordId) to summarize a record when its GUID is available. Use FollowUpDraft (and populate RecordId) to retrieve context for a follow-up draft when its GUID is available."
+    inputSettings: {}
+
+modelDescription: |-
+  Retrieves authorized CRM Opportunity information, including customer details, Opportunity Lines, current approval, activity history and risk indicators.
+
+  Use this tool when a representative requests an Opportunity summary or a customer follow-up draft.
+
+  This tool is read-only and enforces user authorization and customer contact preferences.
+outputs:
+  - propertyName: success
+
+  - propertyName: message
+
+  - propertyName: data
+
+action:
+  kind: InvokeFlowTaskAction
+  flowId: 93f31c27-dffb-f111-a2d0-7ced8d6d2d64
+  connectionProperties:
+    $kind: ConnectionProperties
+    diagnostics:
+    mode: Invoker
+    usageDescription: "Use this tool to find or summarize a CRM opportunity. When the user provides an opportunity name, first call FindOpportunity with the name in OpportunityName ( run topic : crm name call). If the search returns one match and the user asked for a summary, call OpportunitySummary with the returned vn_opportunityid in RecordId. If multiple records match, ask the user to choose by name. If there are no matches, ask them to check the name. If the user provides a GUID directly and asks for a summary, call OpportunitySummary with that GUID in RecordId. Never ask for a GUID when the user has already provided a name."
+
+outputMode: All
