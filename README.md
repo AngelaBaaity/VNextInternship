@@ -228,6 +228,22 @@ Prerequisites
    pac auth list
    pac solution sync
 
+## Sales and Manager Assistants
+
+Both assistants sign in with your Microsoft work account and use authorized Dynamics 365 data.
+
+| Assistant                      | Audience       | What it does                                                                                                                                    |
+| ------------------------------ | -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Representative Sales Assistant | Sales reps     | Finds and summarizes accessible opportunities, prepares CRM-grounded follow-up drafts, and creates follow-up tasks after explicit confirmation. |
+| Manager Assistant              | Sales managers | Reviews the team pipeline within the manager’s authorized CRM scope and highlights recorded opportunity risks and next steps.                   |
+
+### Try it
+
+- **Summarize an opportunity.** Ask “Summarize lead test.” The Sales Assistant finds the opportunity by name and summarizes the CRM details it can retrieve. It flags missing information.
+- **Draft a follow-up.** Ask “Draft a follow-up for lead test.” The Sales Assistant uses the available CRM notes and status, checks the contact’s preferences, and presents any permitted draft for review. No message is sent.
+- **Create a task.** Ask for a follow-up task on an opportunity. Review the opportunity, subject, owner, and due date. The task is created only after you confirm.
+- **Review the team pipeline.** Ask the Manager Assistant “Summarize my team’s open pipeline.” The response should reflect the signed-in manager’s authorized CRM scope.
+
 Important Notes
 
 - Generated build outputs and dependencies are excluded from source control.
